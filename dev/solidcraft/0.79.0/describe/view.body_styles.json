@@ -1,0 +1,51 @@
+[
+  {
+    "id": "view.body_styles",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Apply saved body styles or temporarily draw every body in the view's visual style.",
+      "properties": {
+        "enabled": {
+          "description": "True uses the styles saved in the design. False leaves them saved but ignores them.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "title": "BodyStylesParams",
+      "type": "object"
+    },
+    "label": "Use Body Styles",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "The window applies this setting without changing the design or the view's visual style.",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "title": "BodyStylesResult",
+      "type": "object"
+    },
+    "params": "enabled: bool \u2192 enabled. Use saved body styles when true. False applies the view style to every body without clearing saved styles",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

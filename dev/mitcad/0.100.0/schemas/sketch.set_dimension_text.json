@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Where a dimension's value is shown. Its reference: model_reference {\"command\": \"sketch.set_dimension_text\"}.",
+  "examples": [
+    {
+      "cmd": "sketch.set_dimension_text",
+      "dimension": "k3",
+      "sketch": "F1",
+      "text": [
+        10,
+        12
+      ]
+    }
+  ],
+  "oneOf": [
+    {
+      "required": [
+        "sketch"
+      ]
+    },
+    {
+      "required": [
+        "drawing_sketch"
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "sketch.set_dimension_text"
+    },
+    "dimension": {
+      "description": "The dimension (k<n>)",
+      "type": "string"
+    },
+    "drawing_sketch": {
+      "additionalProperties": false,
+      "description": "In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both",
+      "properties": {
+        "drawing": {
+          "description": "The drawing by uid or name",
+          "type": "string"
+        },
+        "sketch": {
+          "description": "The sketch's number in the view (the add_drawing_sketch result's sketch)",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "view": {
+          "description": "The view's number on the drawing",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "drawing",
+        "view",
+        "sketch"
+      ],
+      "type": "object"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "text": {
+      "description": "Where: [x, y] in mm, sketch coordinates (numbers only)",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "dimension",
+    "text"
+  ],
+  "title": "sketch.set_dimension_text",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

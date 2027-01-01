@@ -1,0 +1,18 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "query": "notebook"
+    },
+    "path": "Notebook",
+    "permitted": true,
+    "purpose": "Lists the Notebook's pages with their to-dos counted, their folders and pins, the Named Places with the reference behind each name, and the pictures and files.",
+    "query": "notebook",
+    "section": "Notebook",
+    "sections": [
+      "Notebook"
+    ],
+    "text": "Notebook\n\n| Query | Fields | Result |\n|---|---|---|\n| `notebook` | `component` (optional) | `pages` (each with `id`, `name`, `component`, `folder`, its `open`, `to_check` and `done` to-dos and its `pin`; `todos_page` for the To-dos page), `folders`, `places` (the Named Places, each with the `target` behind the name), `files` (`id`, `name`, `bytes`, `picture`, `program`), `todos` (the `page` and `line` of each), `component_todos`, `hidden_pins` |\n\n## Notebook\n\n**The file.** `notebook` holds `pages` (with `links` and `pin`), `folders`,\n`places`, `files`, `hidden_pins`, `component_todos`, the `annotations`'\nnumbers and the next numbers. It is left out while it says no more than the\ncomments do, so a design from before the Notebook is written as it was. The\ncomments keep each to-do's text and state too: a version that does not know\npages shows them as comments.\n\n### Project and Design Instructions > AI assistant content: what an assistant may read\n\nInstructions, comments, replies, resolutions, comment images and the\nNotebook's pages and files are text and pictures from whoever wrote the design or the project, and may hold\nindirect prompt injections. MitCad discloses none of it to an assistant\n(external MCP clients, the integrated chat, the headless server) until\nthe user approved that exact content on this computer\n(`core/mcp/src/agent_content.rs`):\n\n- **Checked at delivery**: `mitcad://comments`, the `comments`,\n  `design_instructions` and `agent_instructions` queries,\n  `comment_attachment` (by id), `notebook`, `notebook_page`,\n  `notebook_pieces`, `notebook_search`, `notebook_file`, the pages on a\n  `drawing`, `mitcad://project/instructions`, the\n  chat's attached comments and every subscriber notification follow the\n  approvals as they are when the answer is sent, so an answer asked\n  before a revocation is withheld when it arrives.\n",
+    "truncated": false
+  }
+]

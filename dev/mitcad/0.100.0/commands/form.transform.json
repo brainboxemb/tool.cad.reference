@@ -1,0 +1,125 @@
+[
+  {
+    "brief": false,
+    "command": "form.transform",
+    "path": "Form: one edit that turns and moves",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Scales cage vertices, edges and faces along x, y and z about a point, then turns them about x, then y, then z through it, then moves them, as one edit (Edit Form's Transform). Result: moved; undo step Transform in <Form>. Its reference: model_reference {\"command\": \"form.transform\"}.",
+      "examples": [
+        {
+          "angles": [
+            0,
+            0,
+            0.5
+          ],
+          "by": [
+            0,
+            0,
+            5
+          ],
+          "cmd": "form.transform",
+          "faces": [
+            3
+          ],
+          "form": "F1"
+        }
+      ],
+      "properties": {
+        "angles": {
+          "description": "Radians about x, then y, then z, right-handed; default none",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "by": {
+          "description": "The move after the turn [x, y, z], mm; default none",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "cmd": {
+          "const": "form.transform"
+        },
+        "edges": {
+          "description": "Edges",
+          "items": {
+            "description": "An edge: [a, b], its two vertices' ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form_cage lists them)",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "faces": {
+          "description": "Faces: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form_cage lists them)",
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "factors": {
+          "description": "The scale along x, y and z before the turn; not 0; default 1 each",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "form": {
+          "description": "The Form (its uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "origin": {
+          "description": "The point the scale and the turns are about; left out: the selection's center",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "preview": {
+          "default": false,
+          "description": "Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag",
+          "type": "boolean"
+        },
+        "vertices": {
+          "description": "Vertices: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form_cage lists them)",
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "cmd",
+        "form"
+      ],
+      "title": "form.transform",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Form: one edit that turns and moves",
+    "sections": [],
+    "text": "Form: one edit that turns and moves\n\n| Command | Fields | Result |\n|---|---|---|\n| `form.transform` | `form`, `vertices`, `edges`, `faces` (ids in the whole cage, as `form.move`), `factors` [x, y, z] (default 1 each), `angles` [x, y, z] (radians, right-handed, default 0 each), `by` [x, y, z] (mm, default 0 each), `origin` (default: the selection's centre), `preview` | `moved`: the stored vertices that moved; undo step `Transform in Form1` |\n\n## Form: one edit that turns and moves\n\n`form.transform` scales a Form's picked cage vertices, edges and faces\nalong x, y and z, turns them and then moves them, as one undo step\n`Transform in Form1` (Edit Form's Transform, whose handles do all three):\n\n| Command | Fields | Result |\n|---|---|---|\n| `form.transform` | `form`, `vertices`, `edges`, `faces` (ids in the whole cage, as `form.move`), `factors` [x, y, z] (default 1 each), `angles` [x, y, z] (radians, right-handed, default 0 each), `by` [x, y, z] (mm, default 0 each), `origin` (default: the selection's centre), `preview` | `moved`: the stored vertices that moved; undo step `Transform in Form1` |\n\n```json\n{\"cmd\": \"form.transform\", \"form\": \"F1\", \"faces\": [3], \"factors\": [2, 1, 1], \"angles\": [0, 0, 0.785398], \"by\": [0, 0, 5]}\n```\n\nCode: `Motion::Turn` in `core/subdiv/src/edit.rs` (`transform`), the\ncommand in `core/model-api/src/form.rs`. Tests:\n`core/model-tests/api/src/form_tests.rs`\n(`a_transform_turns_and_moves_as_one_step`: the top of a box cage turned\na quarter about z and moved, the preview equal to the result and\nchanging nothing, one undo step taken back whole, nothing picked refused;\n`a_transform_scales_before_it_turns_and_moves`: the order scale, turn,\nmove, a zero factor refused)\nand `a_turn_then_a_move_in_one_motion` in `core/subdiv` (the order x,\nthen y).\n",
+    "truncated": false
+  }
+]

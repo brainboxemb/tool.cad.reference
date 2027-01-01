@@ -1,0 +1,51 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.explode_text",
+    "path": "Sketch commands > Texts in exported files",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Explode Text: a text or QR code becomes plain, unconstrained sketch curves where it is laid out now, one line per straight piece of its outlines and one spline (degree 2 or 3, by its control points) per Bezier piece, the pieces of a contour sharing their end points; its frame or path curve stays. Later features' names of its pieces (regions, side faces, edges) are rewritten to the new curves; a name that cannot be mapped is a warning. Result: the editing commands' fields, made (the new curves in order), rewritten ({uid, name} of each feature), warnings. Its reference: model_reference {\"command\": \"sketch.explode_text\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.explode_text",
+          "sketch": "F1",
+          "text": "t2"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.explode_text"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "text": {
+          "description": "The text (t<n>, the sketch query's texts)",
+          "pattern": "^t[0-9]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "text"
+      ],
+      "title": "sketch.explode_text",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Texts in exported files",
+    "sections": [],
+    "text": "Sketch commands > Texts in exported files\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.explode_text` | `text` (`t5`: a text or a QR code) | the text becomes plain, unconstrained, not construction lines and splines (degree 2 or 3, by their control points) where it is laid out at the command, the pieces of each contour sharing their end points; its frame or path curve stays; later features' names of its pieces rewritten to the new curves (a name that cannot be mapped is a warning); result: the editing commands' fields (`entities`, `removed`: the text), `made` (the new curves in order: contour by contour, piece by piece), `rewritten` (`{\"uid\", \"name\"}` of each feature changed), `warnings`; undo step `Explode Text in Sketch1`; refused in words for a text that does not exist or has no outlines; see [Explode Text](#explode-text) |\n\n### Sketch commands > Sketch texts and QR codes\n\nA sketch text (`sketch.add_text`, `sketch.edit_text`) and a QR code (a\ntext with `code`, `sketch.add_code`, `sketch.edit_code`) are kept in the\nsketch's `texts` (see the sketch definition) and laid out at every solve;\ntheir glyph contours bound profiles, but they are no sketch geometry:\nTrim, Offset and the other sketch tools do not take them until\n`sketch.explode_text` turns them into curves ([Explode\nText](#explode-text)). A text's place moves with `sketch.move`'s `texts`\n([Moving and copying texts](#moving-and-copying-texts)).\n\n#### Sketch commands > Sketch texts and QR codes > Explode Text\n\nThe outline pieces of a text or QR code are straight lines and quadratic\nor cubic Bézier curves; each is exactly a sketch `line` or a `spline` of\ndegree 2 or 3 by its control points with the default clamped knots on\n[0, 1], so the DXF export ([Texts in exported\nfiles](#texts-in-exported-files)) and Explode Text lose nothing. The\nmapping is one (`core/sketch/src/text_explode.rs`, `piece`).\n`sketch.explode_text` replaces a text by plain sketch curves where it is\nlaid out at the command:\n\n- One `line` per straight piece and one `spline` per Bézier piece (its\n  control points as points). The pieces of a contour share their end\n  points, so each contour stays a closed chain and the same profile\n  regions come out (the same areas). The curves are unconstrained and\n  not construction. A text's frame rectangle or path curve stays as it\n  is. A contour whose pieces do not join (the sketch's \"not closed\"\n  warning) is left out, with a warning.\n\n- A text that follows a text parameter is exploded with its current\n  string; the parameter stays in the design (only the text's link to it\n  goes).\n\n- One undo step `Explode Text in Sketch1` and a work step `explode_text`\n  ([work steps](#the-work-steps-of-a-sketch)). The app logs `Exploded\n  text t2 in Sketch1: 46 curves`.\n\n- **Later features keep working.** The names later features use for the\n  text's pieces are rewritten to the new curves' ids, as the 3D sketch\n  conversion rewrites later features' paths: a profile region whose key\n  names the text's contours (`r{t5.g2.c0}`, in a feature's profile of\n  this sketch) takes the key of the region with the same area and centre\n  after the explode; the faces, edges and vertices of the features that\n  sweep the sketch's profiles take the new segments (`F3:side(t5.g2.c0)`\n  becomes `F3:side(c12[c11,c13])`, `F3:end(r{t5.g2.c0})` the new region's\n  cap; names in keys, a fillet's edge, the same way). A side face\n  numbered `#k` among the pieces of one contour (the pieces of a split\n  face are numbered in geometric order) takes the piece whose middle it\n  passes nearest to, on the bodies before the explode. A face without\n  `#k` means every piece: in a list (a fillet's `edges`) it becomes every\n  piece's, and an edge numbered `#k` between such faces is the k-th\n  piece's, in the order the old loop ran. The source of a later sketch's\n  projection follows the same way. The result's `rewritten` lists\n  the features changed; the rewrite is part of the one undo step.\n\n- A name that cannot be mapped stays as it was and is a warning, as for\n  the other sketch edits that change the name of a region a later feature\n  uses: `Fillet2 uses the edge E{…}, whose name changes: check it`;\n  nothing is refused for it.\n\n- Refused in words for a text that does not exist or has no outlines (a\n  text of spaces).\n\n### CAM: an operation's fields > Tool and inputs\n\n- `inputs`:\n  - `{\"kind\": \"stock\"}`;\n  - `{\"kind\": \"face\", \"body\", \"face\"}`: a planar face level with the work\n    plane, its loops at its height (a 3-axis operation's boundary takes a\n    face of any shape: [CAM: 3-axis\n    operations](#cam-3-axis-operations));\n  - `{\"kind\": \"region\", \"sketch\", \"region\"}`: a sketch profile;\n  - `{\"kind\": \"edges\", \"body\", \"edges\"}`;\n  - `{\"kind\": \"curves\", \"sketch\", \"curves\": [\"c3\"]}`: the sketch's curves\n    by id. A sketch text's id is refused with `A CAM operation cannot\n    follow a sketch text: Explode Text turns it into sketch curves to pick\n    instead.` (`sketch.explode_text` makes a text curves), any other name\n    that is no curve's id with `An input of sketch curves names the\n    sketch's curves by their ids, as the sketch query lists them.`\n    (`text_outline_2588_tests`);\n  - `{\"kind\": \"point\", \"at\"}`: a hole, a point reference or a cylindrical\n    face's axis; for a [Helical Bore](#cam-helical-bore) a hole's wall, a\n    circular edge or a sketch circle. A point on a part's sketch or\n    construction point becomes `{\"point\": [x, y, z]}` where it was when the\n    part's component is taken in ([Replace with a Link and Flatten](assemblies.md)),\n    with `copies_of`, the bodies the part gave: on a nest's sheet the point\n    goes with their copies. A typed text keeps it too. An edit that gives\n    the same point without `copies_of` keeps it;\n  - `{\"kind\": \"body\", \"body\", \"occurrence\"}`: the 3-axis operations'.\n  - `{\"kind\": \"avoid\", \"body\", \"face\", \"occurrence\"}`: a face Slope\n    Finishing keeps away from.\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Saves the display as it is now as a Display State in the design: View > Show's kinds (the whole design's and each occurrence's), the folders' eyes, Isolate, the Origin folder and the light bulbs of features, bodies and occurrences. One undo step unless nothing changes. Result: name. Its reference: model_reference {\"command\": \"add_display_state\"}.",
+  "examples": [
+    {
+      "cmd": "add_display_state",
+      "name": "Review"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "add_display_state"
+    },
+    "name": {
+      "description": "Its name; the next free DisplayState<n> when left out",
+      "type": "string"
+    },
+    "replace": {
+      "default": false,
+      "description": "Replace a state of the same name instead of refusing",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "add_display_state",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

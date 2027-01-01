@@ -1,0 +1,24 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "bodies": [
+        "F2.b0"
+      ],
+      "pull": {
+        "body": "F2.b0",
+        "face": "F2:end_a"
+      },
+      "query": "draft_analysis",
+      "triangles": false
+    },
+    "path": "Draft analysis",
+    "permitted": true,
+    "purpose": "Analyzes the draft angles of the faces of bodies for a pull direction and gives the areas with too little draft.",
+    "query": "draft_analysis",
+    "section": "Draft analysis",
+    "sections": [],
+    "text": "Draft analysis\n\n| Query | Fields | Result |\n|---|---|---|\n| `draft_analysis` | `bodies` (all at the marker when empty or left out), `pull`, `occurrence`, `flip`, `angle` (1), `refinement` (`\"medium\"`) as above, `deviation` (mm; replaces the refinement's surface deviation), `triangles` (true; false: the areas only) | `pull` (unit, design coordinates), `angle`, `bodies`: [{`body`, `name`, `area`, `positive_area`, `under_area`, `negative_area` (mm²), `positive_share`, `under_share`, `negative_share` (0 to 1), `triangles`: {`positive`, `under`, `negative`: [[x, y, z, x, y, z, x, y, z], …]}, `triangle_faces`: {`positive`, `under`, `negative`: [the face each triangle lies on, by its place among the body's faces, …]}, `mesh` (true for a mesh body, whose one face has every triangle; else left out)}], and `area`, the three areas and the three shares of all of them |\n\n## Long live queries as model jobs\n\nA live `model_query` (docs/mcp.md) reads the window's document on its UI\nthread. The analyses that check exact geometry across many bodies or many\npositions run on the model's worker as a model job instead, as the\napplication's own analyses do: `interference`, `assembly_path`,\n`contact_check`, `print_overhangs`, `print_thickness`, `print_min_gap`,\n`draft_analysis`, `point_cloud_deviation`, `min_radius_analysis`,\n`accessibility_analysis`, `thickness_analysis` and `manufacturing_check`\n(unless its `check` is `false`)\n(`mitcad_mcp::query_jobs::JOB_QUERIES`; the bridge's `mcp_query_job`\nnames the job of a checked query, empty for one read inline). So does\n`sheet_folding` when it looks for a collision (`\"collision\": true`); a\nstage alone is read inline. Their\nresult is the same as read inline; quick reads stay inline, since a job\nstops the background evaluation while it runs.\n\n## Silhouette Curve from a draft analysis\n\n- A body or a pull reference that is gone answers `{\"error\": ...}`, as\n  `draft_analysis` does.\n\n## Linear and radial dimension of a body's faces\n\n- The size a body has is `measure`'s `between.offset` of two faces and\n  `a.circle.radius` of one ([Measure in the\n  design](construction-measure.md#measure-in-the-design)). The draft of the\n  edited faces along a pull direction is the `draft_analysis` query.\n",
+    "truncated": false
+  }
+]

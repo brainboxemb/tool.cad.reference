@@ -1,0 +1,51 @@
+[
+  {
+    "brief": false,
+    "command": "restore_mass_properties",
+    "path": "Mass property overrides",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Takes the mass override of a body, a component's definition or an occurrence away (Restore Automatic): the calculated values from the current geometry and materials, or an override above it, count again; the material assignments are untouched. One undo step, none when it had none. Result: target (with name), changed. Its reference: model_reference {\"command\": \"restore_mass_properties\"}.",
+      "examples": [
+        {
+          "cmd": "restore_mass_properties",
+          "component": "Battery"
+        }
+      ],
+      "properties": {
+        "body": {
+          "description": "A body (F2.b0): its override counts wherever it is placed, or only at `occurrence` when that is given",
+          "pattern": "^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "cmd": {
+          "const": "restore_mass_properties"
+        },
+        "component": {
+          "description": "A placed component by uid (C2) or name: its definition's override, for every occurrence of it with all it holds",
+          "type": "string"
+        },
+        "occurrence": {
+          "description": "An occurrence path by uids (O1/O4) or names (Arm:1): that occurrence's own override, or with `body` the body's at that placement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "restore_mass_properties",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Mass property overrides",
+    "sections": [],
+    "text": "Mass property overrides\n\n| Command | Fields | Result |\n|---|---|---|\n| `restore_mass_properties` | the target, as above | `target`, `changed`; undo step `Restore Mass Properties of <name>`, none without an override |\n\n## Mass property overrides\n\n- **Linked designs.** The overrides of a linked design count here, at any\n  depth (`core/model/src/document/linked_masses.rs`): its\n  own and those that the designs it links give it. They stand for the\n  body, component or occurrence here that the link made for theirs, and\n  the linked component takes those of the one component its design\n  stands for. An override of this design for the same target counts\n  before them, and `restore_mass_properties` takes only that one away:\n  the linked design's counts again, as it is now. They are never written\n  into `mass_overrides` of this design. A design linked without its\n  components (a library part, a part with options) has the override of a\n  component inside it for the bodies that came in through that component:\n  `target` is the linked component with these `bodies`. Given centers and\n  moments lie where the linked design places them. An override of a\n  component counts only where the whole component came in (`parts`), and\n  one part of a library design of several parts takes only its bodies'.\n  The link takes them at insert and with each changed file\n  ([Materials of inserted\n  components](linked-designs.md#materials-of-inserted-components)).\n",
+    "truncated": false
+  }
+]

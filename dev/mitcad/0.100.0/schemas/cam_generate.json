@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Computes the toolpaths of a setup (every setup when left out) and records each operation's fingerprint. Result: setups (each with its operations' state, cut_length, duration, moves and error, resolved_bottom and bottom_source for milling contours and drilling, optional warnings, and the machine check's findings). Its reference: model_reference {\"command\": \"cam_generate\"}.",
+  "examples": [
+    {
+      "cmd": "cam_generate"
+    },
+    {
+      "cmd": "cam_generate",
+      "setup": 1
+    },
+    {
+      "cmd": "cam_generate",
+      "operations": [
+        4
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "cam_generate"
+    },
+    "operations": {
+      "description": "Only these operations of one milling setup (their ids), each with every earlier operation of it; the later ones are not computed. Refused on a lathe setup or with an unknown operation",
+      "items": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "setup": {
+      "description": "The setup; every setup when left out, the one the operations are in when they are given: its id (a number) or its name",
+      "type": [
+        "integer",
+        "string"
+      ]
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "cam_generate",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Toolpaths are not saved; the cam_toolpaths and cam_post queries compute them again.",
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

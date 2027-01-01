@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"align\", \"bodies\": [\"F2.b0\"],\n \"from\": {\"type\": \"plane\", \"plane\": {\"body\": \"F2.b0\", \"face\": \"F2:start(…)\"}},\n \"to\": {\"type\": \"plane\", \"plane\": \"xy\"}, \"flip\": false, \"angle\": 0}",
+    "feature": "align",
+    "path": "Feature definitions > align",
+    "permitted": true,
+    "section": "align",
+    "text": "### align\n\nAn align moves bodies rigidly so that a point, an axis or a plane of\ntheirs lands on another; it keeps the geometry, so the alignment follows\nedits.\n\n```json\n{\"type\": \"align\", \"bodies\": [\"F2.b0\"],\n \"from\": {\"type\": \"plane\", \"plane\": {\"body\": \"F2.b0\", \"face\": \"F2:start(…)\"}},\n \"to\": {\"type\": \"plane\", \"plane\": \"xy\"}, \"flip\": false, \"angle\": 0}\n```\n\n- `bodies`: the bodies to move.\n- `from`, `to`: each `{\"type\": \"point\", \"point\": …}`, `{\"type\": \"axis\",\n  \"axis\": …}` or `{\"type\": \"plane\", \"plane\": …}`:\n  - a point goes onto a point, onto the nearest point of a line, or onto\n    a plane along the plane's normal only, so that it does not move\n    sideways;\n  - an axis goes onto an axis: the direction turns onto the target\n    direction and the axis's point onto the target line (circle centres\n    meet);\n  - a plane goes onto a plane with the normals opposite (faces against\n    each other) and the origins together (a face's origin is its middle,\n    its axes the face's usual ones).\n- `flip` (default false): turns the moved geometry over (directions and\n  normals the same way).\n- `angle` (radians, optional): turns the bodies about the target axis or\n  normal.\n\nAn align moves the whole way; to move along one axis only, use a `move`\nby `point_to_point` with `along` ([Point to Point along one\naxis](#point-to-point-along-one-axis)). Like a move without copy, an\nalign places the bodies as a location on their own shapes and turns their\nown directions with them ([Directions of a moved\nbody](#directions-of-a-moved-body)).\n",
+    "truncated": false
+  }
+]

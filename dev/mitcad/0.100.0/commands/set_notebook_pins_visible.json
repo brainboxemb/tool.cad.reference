@@ -1,0 +1,46 @@
+[
+  {
+    "brief": false,
+    "command": "set_notebook_pins_visible",
+    "path": "Notebook",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "The eye of a component's Notebook: shows or hides its pins. Result: changed. Its reference: model_reference {\"command\": \"set_notebook_pins_visible\"}.",
+      "examples": [
+        {
+          "cmd": "set_notebook_pins_visible",
+          "visible": false
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_notebook_pins_visible"
+        },
+        "component": {
+          "description": "The component whose Notebook it is (C2); left out: the root's",
+          "type": "string"
+        },
+        "visible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cmd",
+        "visible"
+      ],
+      "title": "set_notebook_pins_visible",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Notebook",
+    "sections": [],
+    "text": "Notebook\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_notebook_pins_visible` | `visible`, `component` | `changed` |",
+    "truncated": false
+  }
+]

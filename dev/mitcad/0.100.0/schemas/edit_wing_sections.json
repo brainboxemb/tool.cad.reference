@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Edits the sections of a Wing, each a panel and the station at its outer end, keeping the formulas, parameters and names of what the edit does not touch. A wing with one panel in span and tip_chord becomes one with sections, its panel p1. add: a section outside the last; insert: one before `section`, at half its span; split: the panel in two at at_ratio, the shape kept (each part has its part of an elliptical chord distribution), `section` the outer part; remove; duplicate: a copy after it with values of its own; rename: name and station_name; move: to the place `to`; copy_profile: an own airfoil with the values of the station `from`; reset_profile: the airfoil of the previous station or the root again. An edit the wing cannot have is refused and changes nothing. One undo step. Result: section (the one to go on with: the new one, the one edited, or the neighbor of one removed), parameters, and user_parameters, notes and warnings when there are any. Its reference: model_reference {\"command\": \"edit_wing_sections\"}.",
+  "examples": [
+    {
+      "cmd": "edit_wing_sections",
+      "op": "add",
+      "uid": "F1"
+    }
+  ],
+  "properties": {
+    "at_ratio": {
+      "default": 0.5,
+      "description": "split: where, as a share of the panel's span from its inner end: 0.25, \"25 %\" or an expression",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "cmd": {
+      "const": "edit_wing_sections"
+    },
+    "from": {
+      "description": "copy_profile: the station whose airfoil is copied",
+      "pattern": "^(root|p[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "name": {
+      "description": "rename: the panel's name; empty: the automatic one again",
+      "type": "string"
+    },
+    "op": {
+      "description": "The edit",
+      "enum": [
+        "add",
+        "insert",
+        "split",
+        "remove",
+        "duplicate",
+        "rename",
+        "move",
+        "copy_profile",
+        "reset_profile"
+      ],
+      "type": "string"
+    },
+    "profile": {
+      "description": "reset_profile: the station whose airfoil the section follows",
+      "enum": [
+        "previous",
+        "root"
+      ],
+      "type": "string"
+    },
+    "section": {
+      "description": "The section by its id (p2); every edit but add needs it. The root only to rename its station",
+      "pattern": "^(root|p[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "station_name": {
+      "description": "rename: the station's name; empty: the automatic one again",
+      "type": "string"
+    },
+    "to": {
+      "description": "move: the section's place in the order, 0 next to the root",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "uid": {
+      "description": "The wing, by uid (F2)",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "uid",
+    "op"
+  ],
+  "title": "edit_wing_sections",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Moves, turns or copies points and curves once, rigidly; the relations are kept. Give by, from and to, or rotate. Result: made (the copies), held (what stopped the move short). Its reference: model_reference {\"command\": \"sketch3d.move\"}.",
+  "examples": [
+    {
+      "by": [
+        0,
+        0,
+        10
+      ],
+      "cmd": "sketch3d.move",
+      "entities": [
+        "c1",
+        "c2"
+      ],
+      "sketch": "F1"
+    },
+    {
+      "cmd": "sketch3d.move",
+      "copy": true,
+      "entities": [
+        "c1"
+      ],
+      "rotate": {
+        "angle": 1.5,
+        "axis": {
+          "reference": {
+            "curve": "c2",
+            "sketch": "F1"
+          }
+        }
+      },
+      "sketch": "F1"
+    }
+  ],
+  "properties": {
+    "by": {
+      "description": "The offset in mm; a move is read once and cannot follow parameters: [x, y, z] in the sketch's frame (numbers only)",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "cmd": {
+      "const": "sketch3d.move"
+    },
+    "copy": {
+      "default": false,
+      "description": "Copies instead of moving, with the relations among the copied entities",
+      "type": "boolean"
+    },
+    "entities": {
+      "description": "p<n>, c<n>: points and lines, arcs, circles and splines; a curve's points go with it",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "from": {
+      "description": "Point to Point: from: an existing point \"p<n>\", or [x, y, z] in the sketch's frame (numbers: it is read once and cannot follow parameters)",
+      "oneOf": [
+        {
+          "pattern": "^p[0-9]+$",
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      ]
+    },
+    "rotate": {
+      "additionalProperties": false,
+      "description": "A right-handed turn about an axis, read before the move",
+      "properties": {
+        "angle": {
+          "description": "Radians",
+          "type": "number"
+        },
+        "axis": {
+          "description": "The axis, also a straight line of this sketch that is not among the entities; the sketch's Z axis when left out: {\"frame\": \"x\"|\"y\"|\"z\"} (the sketch's own axis, or for a mirror the plane square to it) or {\"reference\": …} (a plane or axis of the component as features take it: \"yz\", \"z\", \"F5\", {\"body\", \"edge\"}, {\"body\", \"face\"}, another sketch's {\"sketch\", \"curve\"})",
+          "type": "object"
+        }
+      },
+      "required": [
+        "angle"
+      ],
+      "type": "object"
+    },
+    "sketch": {
+      "description": "The 3D sketch (its uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "to": {
+      "description": "Point to Point: to: an existing point \"p<n>\", or [x, y, z] in the sketch's frame (numbers: it is read once and cannot follow parameters)",
+      "oneOf": [
+        {
+          "pattern": "^p[0-9]+$",
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "entities"
+  ],
+  "title": "sketch3d.move",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

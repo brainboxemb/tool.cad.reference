@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>sheet_cut – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; sheet_cut
+Native reference text sheet_cut Sheet Cut removes material of a sheet-metal body through its thickness. Its mode (the panel’s Type) is one of four:
+developed (the default; Type Profiles): closed regions of sketches cut through the sheet with the named bends developed, so the cut follows the material across bends; straight (Type Straight): an extrusion’s cut, the profiles swept along the sketch’s normal and cut from the folded sheet; plane (Type To Plane): the free ends of flat faces trimmed to a plane; projected (Type Projected): the profiles projected along the sketch’s normal onto the folded sheet and cut there square to the material (Sheet Cut: Projected ). {&#34;type&#34;:&#34;sheet_cut&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;stationary&#34;:{&#34;feature&#34;:&#34;F3&#34;,&#34;slot&#34;:0}, &#34;open_bends&#34;:[{&#34;feature&#34;:&#34;F4&#34;,&#34;slot&#34;:0}], &#34;profiles&#34;:[{&#34;sketch&#34;:&#34;F8&#34;,&#34;region&#34;:&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}]} Field Meaning body the sheet-metal body mode developed (default), straight, plane or projected profiles closed regions of sketches (developed: of one or several sketches; straight and projected: of one sketch) stationary developed, needed: the flat panel that stays fixed while the bends are developed second_stationary developed, optional, saved only when set: a second flat panel cut from the same profiles open_bends developed: the bends developed for the cut (bends already open stay open) extent straight and projected, needed: {&#34;type&#34;: &#34;distance&#34;, &#34;distance&#34;: d}, {&#34;type&#34;: &#34;through_all&#34;} or {&#34;type&#34;: &#34;symmetric&#34;} flip straight and projected: sweep against the sketch’s normal; plane: take away the other side of the plane plane plane, needed: an origin or construction plane or a planar face panels plane, needed: the flat faces to trim, at least one, each once surface projected: the surface the profiles meet, front (default), middle or back Refused for every mode by the definition’s check, in words: no profiles (no profiles selected) outside the mode plane; a plane or panels outside it (only a sheet cut to a plane names a plane and faces to trim)." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.100.0/features/sheet_cut.html" itemprop="url" />
+
+<meta property="og:title" content="sheet_cut">
+<meta
+  property="og:description"
+  content="
+    
+      Features · headless MCP
+Native JSON
+
+Feature definitions &gt; sheet_cut
+Native reference text
+    sheet_cut
+    Sheet Cut removes material of a sheet-metal body through its thickness. Its
+mode (the panel&rsquo;s Type) is one of four:
+
+developed (the default; Type Profiles): closed regions of sketches cut
+through the sheet with the named bends developed, so the cut follows the
+material across bends;
+straight (Type Straight): an extrusion&rsquo;s cut, the profiles swept along
+the sketch&rsquo;s normal and cut from the folded sheet;
+plane (Type To Plane): the free ends of flat faces trimmed to a plane;
+projected (Type Projected): the profiles projected along the sketch&rsquo;s
+normal onto the folded sheet and cut there square to the material
+(Sheet Cut: Projected
+).
+
+
+
+{&#34;type&#34;:&#34;sheet_cut&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;stationary&#34;:{&#34;feature&#34;:&#34;F3&#34;,&#34;slot&#34;:0},
+ &#34;open_bends&#34;:[{&#34;feature&#34;:&#34;F4&#34;,&#34;slot&#34;:0}],
+ &#34;profiles&#34;:[{&#34;sketch&#34;:&#34;F8&#34;,&#34;region&#34;:&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}]}
+  
+    
+
+  
+
+
+
+	
+			
+					Field
+					Meaning
+			
+	
+	
+			
+					body
+					the sheet-metal body
+			
+			
+					mode
+					developed (default), straight, plane or projected
+			
+			
+					profiles
+					closed regions of sketches (developed: of one or several sketches; straight and projected: of one sketch)
+			
+			
+					stationary
+					developed, needed: the flat panel that stays fixed while the bends are developed
+			
+			
+					second_stationary
+					developed, optional, saved only when set: a second flat panel cut from the same profiles
+			
+			
+					open_bends
+					developed: the bends developed for the cut (bends already open stay open)
+			
+			
+					extent
+					straight and projected, needed: {&quot;type&quot;: &quot;distance&quot;, &quot;distance&quot;: d}, {&quot;type&quot;: &quot;through_all&quot;} or {&quot;type&quot;: &quot;symmetric&quot;}
+			
+			
+					flip
+					straight and projected: sweep against the sketch&rsquo;s normal; plane: take away the other side of the plane
+			
+			
+					plane
+					plane, needed: an origin or construction plane or a planar face
+			
+			
+					panels
+					plane, needed: the flat faces to trim, at least one, each once
+			
+			
+					surface
+					projected: the surface the profiles meet, front (default), middle or back
+			
+	
+
+Refused for every mode by the definition&rsquo;s check, in words: no profiles
+(no profiles selected) outside the mode plane; a plane or panels
+outside it (only a sheet cut to a plane names a plane and faces to trim).
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.100.0/features/sheet_cut.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="sheet_cut">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; sheet_cut
+Native reference text sheet_cut Sheet Cut removes material of a sheet-metal body through its thickness. Its mode (the panel’s Type) is one of four:
+developed (the default; Type Profiles): closed regions of sketches cut through the sheet with the named bends developed, so the cut follows the material across bends; straight (Type Straight): an extrusion’s cut, the profiles swept along the sketch’s normal and cut from the folded sheet; plane (Type To Plane): the free ends of flat faces trimmed to a plane; projected (Type Projected): the profiles projected along the sketch’s normal onto the folded sheet and cut there square to the material (Sheet Cut: Projected ). {&#34;type&#34;:&#34;sheet_cut&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;stationary&#34;:{&#34;feature&#34;:&#34;F3&#34;,&#34;slot&#34;:0}, &#34;open_bends&#34;:[{&#34;feature&#34;:&#34;F4&#34;,&#34;slot&#34;:0}], &#34;profiles&#34;:[{&#34;sketch&#34;:&#34;F8&#34;,&#34;region&#34;:&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}]} Field Meaning body the sheet-metal body mode developed (default), straight, plane or projected profiles closed regions of sketches (developed: of one or several sketches; straight and projected: of one sketch) stationary developed, needed: the flat panel that stays fixed while the bends are developed second_stationary developed, optional, saved only when set: a second flat panel cut from the same profiles open_bends developed: the bends developed for the cut (bends already open stay open) extent straight and projected, needed: {&#34;type&#34;: &#34;distance&#34;, &#34;distance&#34;: d}, {&#34;type&#34;: &#34;through_all&#34;} or {&#34;type&#34;: &#34;symmetric&#34;} flip straight and projected: sweep against the sketch’s normal; plane: take away the other side of the plane plane plane, needed: an origin or construction plane or a planar face panels plane, needed: the flat faces to trim, at least one, each once surface projected: the surface the profiles meet, front (default), middle or back Refused for every mode by the definition’s check, in words: no profiles (no profiles selected) outside the mode plane; a plane or panels outside it (only a sheet cut to a plane names a plane and faces to trim).">
+	<meta itemprop="wordCount" content="3466">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="sheet_cut">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Feature definitions &gt; sheet_cut
+Native reference text sheet_cut Sheet Cut removes material of a sheet-metal body through its thickness. Its mode (the panel’s Type) is one of four:
+developed (the default; Type Profiles): closed regions of sketches cut through the sheet with the named bends developed, so the cut follows the material across bends; straight (Type Straight): an extrusion’s cut, the profiles swept along the sketch’s normal and cut from the folded sheet; plane (Type To Plane): the free ends of flat faces trimmed to a plane; projected (Type Projected): the profiles projected along the sketch’s normal onto the folded sheet and cut there square to the material (Sheet Cut: Projected ). {&#34;type&#34;:&#34;sheet_cut&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;stationary&#34;:{&#34;feature&#34;:&#34;F3&#34;,&#34;slot&#34;:0}, &#34;open_bends&#34;:[{&#34;feature&#34;:&#34;F4&#34;,&#34;slot&#34;:0}], &#34;profiles&#34;:[{&#34;sketch&#34;:&#34;F8&#34;,&#34;region&#34;:&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}]} Field Meaning body the sheet-metal body mode developed (default), straight, plane or projected profiles closed regions of sketches (developed: of one or several sketches; straight and projected: of one sketch) stationary developed, needed: the flat panel that stays fixed while the bends are developed second_stationary developed, optional, saved only when set: a second flat panel cut from the same profiles open_bends developed: the bends developed for the cut (bends already open stay open) extent straight and projected, needed: {&#34;type&#34;: &#34;distance&#34;, &#34;distance&#34;: d}, {&#34;type&#34;: &#34;through_all&#34;} or {&#34;type&#34;: &#34;symmetric&#34;} flip straight and projected: sweep against the sketch’s normal; plane: take away the other side of the plane plane plane, needed: an origin or construction plane or a planar face panels plane, needed: the flat faces to trim, at least one, each once surface projected: the surface the profiles meet, front (default), middle or back Refused for every mode by the definition’s check, in words: no profiles (no profiles selected) outside the mode plane; a plane or panels outside it (only a sheet cut to a plane names a plane and faces to trim).">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.100.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.100.0/" aria-current="true">0.100.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-commands"><span>commands</span><small>662</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-features" aria-current="true"><span>features</span><small>182</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-queries"><span>queries</span><small>405</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.100.0/">0.100.0</a></nav>
+  <h1>sheet_cut</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.100.0/features/sheet_cut.json">Native JSON</a>
+</p>
+<p>Feature definitions &gt; sheet_cut</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="sheet_cut">sheet_cut<span class="hx:absolute hx:-mt-20" id="sheet_cut"></span>
+    <a href="#sheet_cut" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Sheet Cut removes material of a sheet-metal body through its thickness. Its
+<code>mode</code> (the panel&rsquo;s Type) is one of four:</p>
+<ul>
+<li><code>developed</code> (the default; Type Profiles): closed regions of sketches cut
+through the sheet with the named bends developed, so the cut follows the
+material across bends;</li>
+<li><code>straight</code> (Type Straight): an extrusion&rsquo;s cut, the profiles swept along
+the sketch&rsquo;s normal and cut from the folded sheet;</li>
+<li><code>plane</code> (Type To Plane): the free ends of flat faces trimmed to a plane;</li>
+<li><code>projected</code> (Type Projected): the profiles projected along the sketch&rsquo;s
+normal onto the folded sheet and cut there square to the material
+(<a href="#sheet-cut-projected">Sheet Cut: Projected</a>
+).</li>
+</ul>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_cut&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;stationary&#34;</span>:{<span style="color:#f92672">&#34;feature&#34;</span>:<span style="color:#e6db74">&#34;F3&#34;</span>,<span style="color:#f92672">&#34;slot&#34;</span>:<span style="color:#ae81ff">0</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;open_bends&#34;</span>:[{<span style="color:#f92672">&#34;feature&#34;</span>:<span style="color:#e6db74">&#34;F4&#34;</span>,<span style="color:#f92672">&#34;slot&#34;</span>:<span style="color:#ae81ff">0</span>}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;profiles&#34;</span>:[{<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F8&#34;</span>,<span style="color:#f92672">&#34;region&#34;</span>:<span style="color:#e6db74">&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;</span>}]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>body</code></td>
+					<td>the sheet-metal body</td>
+			</tr>
+			<tr>
+					<td><code>mode</code></td>
+					<td><code>developed</code> (default), <code>straight</code>, <code>plane</code> or <code>projected</code></td>
+			</tr>
+			<tr>
+					<td><code>profiles</code></td>
+					<td>closed regions of sketches (<code>developed</code>: of one or several sketches; <code>straight</code> and <code>projected</code>: of one sketch)</td>
+			</tr>
+			<tr>
+					<td><code>stationary</code></td>
+					<td><code>developed</code>, needed: the flat panel that stays fixed while the bends are developed</td>
+			</tr>
+			<tr>
+					<td><code>second_stationary</code></td>
+					<td><code>developed</code>, optional, saved only when set: a second flat panel cut from the same profiles</td>
+			</tr>
+			<tr>
+					<td><code>open_bends</code></td>
+					<td><code>developed</code>: the bends developed for the cut (bends already open stay open)</td>
+			</tr>
+			<tr>
+					<td><code>extent</code></td>
+					<td><code>straight</code> and <code>projected</code>, needed: <code>{&quot;type&quot;: &quot;distance&quot;, &quot;distance&quot;: d}</code>, <code>{&quot;type&quot;: &quot;through_all&quot;}</code> or <code>{&quot;type&quot;: &quot;symmetric&quot;}</code></td>
+			</tr>
+			<tr>
+					<td><code>flip</code></td>
+					<td><code>straight</code> and <code>projected</code>: sweep against the sketch&rsquo;s normal; <code>plane</code>: take away the other side of the plane</td>
+			</tr>
+			<tr>
+					<td><code>plane</code></td>
+					<td><code>plane</code>, needed: an origin or construction plane or a planar face</td>
+			</tr>
+			<tr>
+					<td><code>panels</code></td>
+					<td><code>plane</code>, needed: the flat faces to trim, at least one, each once</td>
+			</tr>
+			<tr>
+					<td><code>surface</code></td>
+					<td><code>projected</code>: the surface the profiles meet, <code>front</code> (default), <code>middle</code> or <code>back</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>Refused for every mode by the definition&rsquo;s check, in words: no profiles
+(<code>no profiles selected</code>) outside the mode <code>plane</code>; a <code>plane</code> or <code>panels</code>
+outside it (<code>only a sheet cut to a plane names a plane and faces to trim</code>).</p>
+<h4 data-hextra-search-id="sheet-cut-a-developed-cut-across-bends">Sheet Cut: a developed cut across bends<span class="hx:absolute hx:-mt-20" id="sheet-cut-a-developed-cut-across-bends"></span>
+    <a href="#sheet-cut-a-developed-cut-across-bends" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Each profile&rsquo;s sketch lies on the <code>stationary</code> panel or on any plane
+parallel to it: in front of it, behind it, inside the material or between
+two walls (<code>core/model/src/sheet/folded/cut.rs</code>, <code>sketch_parallel_map</code>).
+Its profiles are projected along the panel&rsquo;s normal into the panel&rsquo;s chart,
+the same map a sketch on the face has, so a cut from a parallel plane takes
+exactly what the same profiles drawn on the face take, across bends too;
+moving the sketch&rsquo;s plane along the normal (an offset edit) leaves the cut
+as it is. A sketch not parallel to the face is refused: <code>the cut's sketch is not parallel to the face it cuts: draw it on that face or on a plane parallel to it</code>. A region whose key a sketch edit removed
+resolves as for extrusions, to all pieces of a region the edit split, with
+a warning (<a href="sketch-projections.md#profile-references-after-a-sketch-change">Profile references after a sketch
+change</a>
+).
+Regions may have holes, and several contours may overlap.</p>
+<p>The listed <code>open_bends</code> are developed while <code>stationary</code> stays fixed. Every
+chart developed into that plane is trimmed in one operation whose seams are
+the registered ports, so a contour crossing a tangent line splits both
+sides of the seam at the same axial position, and a strip can keep several
+material pieces under one bend identity. A contour ending exactly on a
+tangent line removes material on one side only: that interval stops being
+a seam and becomes a free edge of the other side, also at the seam of a
+bend that is not developed, when the panel&rsquo;s boundary keeps one stretch of
+it. The input configuration is then restored: charts keep their
+coordinates, so the cut is folded with the material and survives a later
+Unfold or Refold, rule edits and sketch edits that change which seams it
+crosses. The Flat Pattern, Unfold and Refold follow a developed cut.
+Fragments of one boundary curve get distinct <code>piece</code> numbers ordered by
+their midpoints.</p>
+<p><strong>A second face.</strong> <code>second_stationary</code> names a second flat panel, such as
+the other flange of a U-channel. The same profiles are projected onto it
+along its normal and cut there after the first face, in the second
+panel&rsquo;s developed plane. Each bend of <code>open_bends</code> is developed with the
+face nearer to it through the sheet&rsquo;s seams (counted in material domains
+crossed; the first face on a tie or when neither reaches it,
+<code>bends_by_panel</code>), so a channel&rsquo;s flanges each open the bend that joins
+them to the web. Every sketch must be parallel to both faces. Refused:</p>
+<ul>
+<li>the same panel twice (<code>the sheet cut's two faces are the same face</code>);</li>
+<li>two faces in one plane (<code>the sheet cut's two faces lie in one plane: one of them cuts both</code>);</li>
+<li>a first face&rsquo;s cut that takes the second face away (<code>the cut on its first face takes away its second face whole</code>);</li>
+<li>a second face on a lofted flange&rsquo;s sheet (<code>a sheet cut on a lofted flange's sheet cuts one face: a second face is not taken</code>);</li>
+<li><code>second_stationary</code> with the modes <code>straight</code> and <code>plane</code>.</li>
+</ul>
+<p>Profiles that reach one face only warn <code>the cut profiles do not reach the material of one of its two faces</code>.</p>
+<p><strong>Pieces and removed domains.</strong> A domain the profiles cover completely is
+removed with its ports; a removed bend also loses its record and its open
+state, so a later Unfold or Refold of it fails (<code>not a bend of this sheet</code>). When the cut disconnects the material, every connected piece
+becomes a body with its own sheet state (its charts, ports, bends, open
+bends and lineage): the first piece in geometric order (centre of mass,
+then the lower corner of the bounding box) keeps the body&rsquo;s id, the others
+become the Cut&rsquo;s bodies <code>F&lt;cut&gt;.b0</code>, <code>F&lt;cut&gt;.b1</code>, … in the same component.
+A Flat Pattern item stays with the original body id.</p>
+<p><strong>Refused</strong> (besides the above): no <code>stationary</code> (<code>a developed sheet cut names its stationary panel</code>); an <code>extent</code> or <code>flip</code> (<code>a developed sheet cut goes through the material; it has no extent or flip</code>); a cut that
+reaches a seam to material that is not developed (<code>the cut reaches the seam between … and …; open that bend for it</code>, or <code>open the bend between them</code>); profiles removing all material (<code>the cut removes all material of the sheet</code>). Profiles that touch no material warn <code>the cut profiles do not reach the sheet material</code>.</p>
+<p><strong>Patterns and mirrors.</strong> A <code>rectangular_pattern</code> or <code>mirror</code> whose objects
+are a developed <code>sheet_cut</code>, whatever plane its sketch lies on, with
+<code>stationary</code> alone or with <code>second_stationary</code>, repeats it on the sheet as
+every developed cut is repeated (<code>core/model/src/sheet/replay.rs</code>,
+<code>repeat</code>): the material the cut removed, moved by each copy&rsquo;s transform,
+is cut from the current sheet, and the sheet&rsquo;s domains are re-derived
+across the bends the copy touches (<code>sheet/rederive.rs</code>, <code>rederive_change</code>:
+<code>sheet/rederive_bends.rs</code>&rsquo;s <code>across_bends</code> first, as the adapter
+re-derives an ordinary cut across bends, then the planar charts; a
+two-face copy develops both flanges and their bends into one plane; a
+Straight cut&rsquo;s copy tries <code>rederive_from</code>, the planar charts, first). Each
+copy removes what the original removed, in the walls and in the bends; a
+mirror about a channel&rsquo;s mid-plane carries a one-flange cut onto the other
+flange; the sheet stays valid and the Flat Pattern holds every copy&rsquo;s
+cutout at the original&rsquo;s developed size, also after a reopen.</p>
+<p>Tests: <code>core/model/src/sheet/folded/cut_parallel_4772_tests.rs</code> (the map
+at the offsets 0, the thickness, between, between two walls and outside,
+the same as the on-surface map where that applies; a sketch facing the
+other way; a sketch not parallel; the bends shared between two faces);
+<code>cli.sheet_cut_parallel</code> (<code>tools/cli/ctests/sheet-cut-parallel.cmake</code>: a
+U-channel cut from its
+mid-plane, from an off-centre plane, from a wall&rsquo;s face and from outside
+it, on one wall and on both, previewed, mirrored, its plane moved, a sketch
+square to the walls refused, the Flat Pattern&rsquo;s cutouts, reopened);
+<code>cli.sheet_cut_parallel_patterns</code>
+(<code>tools/cli/ctests/sheet-cut-parallel-patterns.cmake</code>: a U-channel, a
+10 x 3 cut from its mid-plane across one flange&rsquo;s bend patterned along the
+bends, mirrored across them and mirrored onto the other flange, a cut on
+both flanges patterned and mirrored, each copy&rsquo;s volume, the sheet&rsquo;s
+validity and the Flat Pattern&rsquo;s area and cutouts, reopened).</p>
+<h4 data-hextra-search-id="sheet-cut-straight">Sheet Cut: Straight<span class="hx:absolute hx:-mt-20" id="sheet-cut-straight"></span>
+    <a href="#sheet-cut-straight" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>With <code>&quot;mode&quot;: &quot;straight&quot;</code> the cut is an extrusion&rsquo;s: the profiles of one
+sketch, anywhere, swept along the sketch&rsquo;s normal (<code>&quot;flip&quot;: true</code> against
+it) from the sketch&rsquo;s plane as far as <code>extent</code>, are cut from the folded
+sheet. It has no <code>stationary</code>, <code>second_stationary</code> or <code>open_bends</code>.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_cut&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;mode&#34;</span>:<span style="color:#e6db74">&#34;straight&#34;</span>,<span style="color:#f92672">&#34;extent&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;through_all&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;flip&#34;</span>:<span style="color:#66d9ef">true</span>,<span style="color:#f92672">&#34;profiles&#34;</span>:[{<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F7&#34;</span>,<span style="color:#f92672">&#34;region&#34;</span>:<span style="color:#e6db74">&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;</span>}]}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_cut&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;mode&#34;</span>:<span style="color:#e6db74">&#34;straight&#34;</span>,<span style="color:#f92672">&#34;extent&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;symmetric&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;profiles&#34;</span>:[{<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F6&#34;</span>,<span style="color:#f92672">&#34;region&#34;</span>:<span style="color:#e6db74">&#34;r{c1}&#34;</span>}]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><code>distance</code> and <code>through_all</code> sweep to one side of the sketch&rsquo;s plane
+(<code>flip</code> chooses which). <code>through_all</code> reaches past the sheet&rsquo;s bounding
+box projected on the sketch&rsquo;s normal: past its farthest point by a
+quarter more and 1 mm, at least 1 mm off the plane.</li>
+<li><code>symmetric</code> sweeps through all on both sides of the sketch&rsquo;s plane, each
+side by the rule of <code>through_all</code>, so one sketch between two walls (a
+channel&rsquo;s flanges, a bracket&rsquo;s or a tube&rsquo;s sides), in their middle or
+not, cuts both. <code>flip</code> makes no difference to it; the application neither
+shows nor saves it.</li>
+<li>The copies a pattern or mirror makes, one by one or cut at once, take the
+same rule from the copy of the sketch&rsquo;s plane: a pattern of a symmetric
+cut repeats the holes in both walls. A pattern whose copies are all of one
+straight <code>sheet_cut</code> cuts the copies clear of the bends&rsquo; seams in one
+operation and the others one by one after them: the same result as one
+copy after another.</li>
+</ul>
+<p>Where the result is still the sheet&rsquo;s material changed through its
+thickness, the domains are re-derived from it as for an ordinary feature.
+Where the cut crosses a bend or an inclined panel its walls follow the
+sweep, which the domains cannot hold: the cut is kept in
+<code>sheet_state.overlays</code> (its profiles, frame, direction, extent with the
+sweep&rsquo;s <code>start</code> and <code>end</code>, and the volume it removed) and is cut again from
+the solid every later sheet feature rebuilds. A rebuild in which it would
+remove more material than it did (material added later in its way) is
+refused (<code>&lt;cut&gt; would also change material added after it (… mm3 more)</code>).
+Unfold, Refold, Fold, Bend and the Flat Pattern of a sheet with such a cut
+are refused, as its developed form does not exist (<code>&lt;the operation&gt; needs the sheet's developed form, which &lt;cut&gt; does not have (a straight cut through a bend or an inclined panel)</code>); the overlays of a Punch and a Bead
+keep the developed form.</p>
+<p>Refused: no extent (<code>a straight sheet cut needs an extent</code>); a <code>stationary</code>,
+<code>second_stationary</code> or <code>open_bends</code> (<code>a straight sheet cut opens no bends and holds no panel</code>); profiles of several sketches (<code>a straight sheet cut's profiles lie in one sketch</code>); a distance not above zero (<code>a straight sheet cut's distance must be positive</code>); a cut that leaves several pieces (<code>the straight cut leaves &lt;n&gt; pieces of the sheet</code>).</p>
+<p>Code: <code>core/model/src/features/sheet_cut.rs</code> (<code>SheetCutExtent::Symmetric</code>),
+<code>core/model/src/sheet/folded/cut.rs</code> (<code>straight_range</code>, used by
+<code>straight_cut_on</code> and <code>straight_cuts_at_once</code>; <code>with_overlays</code>). Tests:
+<code>core/model/src/sheet/folded/straight_range_4697_tests.rs</code> (the sweep of
+All, flipped or not, Symmetric from off the middle, the middle and outside
+the sheet, a Distance; saved as <code>{&quot;type&quot;:&quot;symmetric&quot;}</code>),
+<code>cli.sheet_cut_straight_symmetric</code>
+(<code>tools/cli/ctests/sheet-cut-straight-symmetric.cmake</code>: a U-channel with
+walls of different heights; circles on the YZ plane and on a plane in the
+channel&rsquo;s middle cut both walls, previewed and added; a pattern of three
+along y cut at once, a pattern of one copy and a mirror repeat both holes;
+All cuts the taller wall and, flipped, reaches no material; the Flat
+Pattern holds the 13 holes).</p>
+<h4 data-hextra-search-id="sheet-cut-on-a-lofted-flanges-sheet">Sheet Cut: on a lofted flange&rsquo;s sheet<span class="hx:absolute hx:-mt-20" id="sheet-cut-on-a-lofted-flanges-sheet"></span>
+    <a href="#sheet-cut-on-a-lofted-flanges-sheet" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_cut&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F5.b0&#34;</span>,<span style="color:#f92672">&#34;stationary&#34;</span>:{<span style="color:#f92672">&#34;feature&#34;</span>:<span style="color:#e6db74">&#34;F5&#34;</span>,<span style="color:#f92672">&#34;slot&#34;</span>:<span style="color:#ae81ff">0</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;profiles&#34;</span>:[{<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F7&#34;</span>,<span style="color:#f92672">&#34;region&#34;</span>:<span style="color:#e6db74">&#34;r{…}&#34;</span>}]}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_cut&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F5.b0&#34;</span>,<span style="color:#f92672">&#34;mode&#34;</span>:<span style="color:#e6db74">&#34;straight&#34;</span>,<span style="color:#f92672">&#34;extent&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;through_all&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;profiles&#34;</span>:[{<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F12&#34;</span>,<span style="color:#f92672">&#34;region&#34;</span>:<span style="color:#e6db74">&#34;r{c1}&#34;</span>}]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>On the sheet of a <a href="#sheet_lofted_flange">sheet_lofted_flange</a>
+ the lofted
+flange is the fixed panel (<code>stationary</code> names it, also when it comes from a
+pick of any of its front or back faces: <a href="#sheet_reference">sheet_reference</a>
+;
+left out with <code>straight</code>), and <code>open_bends</code> must be empty. A developed cut&rsquo;s sketch lies on
+the front or the back of a flat facet (else refused: <code>the cut's sketch does not lie on the front or the back of a flat facet of the lofted flange</code>), and
+its profiles are cut through the thickness at right angles to that facet. A
+straight cut sweeps the profiles along the sketch&rsquo;s normal, as on any sheet.
+Either way the sheet follows the result as for an ordinary feature&rsquo;s cut
+(holes, cut-outs, notches, walls at right angles through the sheet; the
+notch rules are in the <code>sheet_lofted_flange</code> entry, &ldquo;Lofted Flange: holes,
+cuts and notches&rdquo;); a cut the sheet does not take is refused in words, never
+kept as an overlay. A cut across a fold onto the next facet has slanted
+walls there and is refused. A second face is not taken (see &ldquo;A second
+face&rdquo; above).</p>
+<p>Code: <code>core/model/src/sheet/folded/lofted_cut.rs</code>. Tests:
+<code>lofted_cut_tests.rs</code>, <code>cli.sheet_lofted_flange_sheet_features</code> (a developed
+and a straight Sheet Cut on a press brake rectangle to a circle against the
+facets less the cut-outs; a cut on no facet refused).</p>
+<h4 data-hextra-search-id="sheet-cut-on-a-contour-rolls-sheet">Sheet Cut: on a contour roll&rsquo;s sheet<span class="hx:absolute hx:-mt-20" id="sheet-cut-on-a-contour-rolls-sheet"></span>
+    <a href="#sheet-cut-on-a-contour-rolls-sheet" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_cut&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;stationary&#34;</span>:{<span style="color:#f92672">&#34;feature&#34;</span>:<span style="color:#e6db74">&#34;F3&#34;</span>,<span style="color:#f92672">&#34;slot&#34;</span>:<span style="color:#ae81ff">0</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;profiles&#34;</span>:[{<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F6&#34;</span>,<span style="color:#f92672">&#34;region&#34;</span>:<span style="color:#e6db74">&#34;r{c1}&#34;</span>}]}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_cut&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;mode&#34;</span>:<span style="color:#e6db74">&#34;straight&#34;</span>,<span style="color:#f92672">&#34;extent&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;through_all&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;profiles&#34;</span>:[{<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F8&#34;</span>,<span style="color:#f92672">&#34;region&#34;</span>:<span style="color:#e6db74">&#34;r{c1}&#34;</span>}]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>On the sheet of a <a href="#sheet_contour_roll">sheet_contour_roll</a>
+ of its own (not
+joined to a sheet&rsquo;s edge) the roll is the fixed panel (<code>stationary</code> names
+it, as a pick of its front or back face gives it; left out with
+<code>straight</code>). The sheet follows the cut as a lofted flange&rsquo;s does: the body is
+the cut&rsquo;s result, and the cut&rsquo;s walls met on the front are laid into the
+rolled blank by the chart&rsquo;s map (a straight edge as a line, others as a
+spline), so <a href="#flat_pattern">flat_pattern</a>
+ and <code>export_flat_pattern_dxf</code> show
+them. Holes and cuts of ordinary features through the roll&rsquo;s thickness
+(Hole, a cutting Extrude) are taken the same way.</p>
+<ul>
+<li>A developed cut&rsquo;s sketch lies on the front or the back plane of a flat
+region of the roll, where a line of the profile lies at right angles to
+the axis (along a path, to the path&rsquo;s plane); its profiles are cut through
+the thickness at right angles to it. A sketch on a curved region is
+wrapped onto it (&ldquo;Sheet Cut: on a contour roll&rsquo;s curved regions&rdquo; below);
+a sketch on neither is refused.</li>
+<li><code>open_bends</code> names arcs of the roll&rsquo;s profile the cut crosses
+(<a href="#across-bends-on-flanges-and-rolls">Across Bends on flanges and
+rolls</a>
+); a second face
+and a <code>stationary</code> of another feature are refused (<code>… cuts the roll: pick a face of the roll</code>).</li>
+<li>The cut&rsquo;s walls run through the thickness at right angles to the sheet
+(0.01 mm), else <code>a cut in a contour roll's sheet runs through its thickness at right angles to it: this one is slanted, or does not go through</code>; a cut that adds material, parts the sheet or takes it all is
+refused in words.</li>
+</ul>
+<p>Code: <code>core/model/src/sheet/folded/lofted_cut.rs</code> (<code>Developed</code>,
+<code>rolled_cut</code>), <code>core/model/src/sheet/folded/roll.rs</code> (<code>flat_side</code>,
+<code>is_rolled</code>), <code>core/model/src/sheet/folded/mod.rs</code> (<code>read_rolled</code>),
+<code>core/model/src/sheet/rederive.rs</code> (<code>adapted</code>). Tests: <code>roll_tests.rs</code>,
+<code>lofted_cut_tests.rs</code>, <code>cli.sheet_contour_roll_cut</code> (a flat ring rolled a
+quarter turn: a developed Sheet Cut, a straight one and an Extrude&rsquo;s hole,
+each a loop of the blank of the area the chart&rsquo;s map gives; a sketch off
+the flat regions and a slanted cut refused).</p>
+<h4 data-hextra-search-id="sheet-cut-on-a-contour-rolls-curved-regions">Sheet Cut: on a contour roll&rsquo;s curved regions<span class="hx:absolute hx:-mt-20" id="sheet-cut-on-a-contour-rolls-curved-regions"></span>
+    <a href="#sheet-cut-on-a-contour-rolls-curved-regions" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>A developed <code>sheet_cut</code> on a contour roll of its own also takes a sketch
+on a curved region of the roll: the cylinder a line of the profile along
+the axis turns into, or the cone a slanted line turns into (a roll about
+an axis; along a path only the flat regions). The sketch lies on a plane
+touching that region&rsquo;s front or back along one of its lines within the
+roll&rsquo;s turn, or on that curved face itself (a sketch on a cylindrical or
+conical face, whose surface is the region&rsquo;s). Each region of the profile
+is wrapped onto the touched surface as an emboss&rsquo;s wrap lays it (lengths
+and angles on the surface the sketch&rsquo;s: a cone by its development laid
+against it along the touching line), sunk through the thickness and a
+little past it along the surface&rsquo;s normals and raised a little out of it,
+so its walls are square to the sheet; the sheet is re-derived from the
+result as for any cut (the front edges laid into the blank by the roll&rsquo;s
+map).</p>
+<ul>
+<li>A profile that reaches past its region (onto an arc of the profile)
+without that arc in <code>open_bends</code> is refused: <code>the cut reaches past the curved region of the contour roll its sketch lies on: …</code>; with it, the
+cut is carried across (<a href="#across-bends-on-flanges-and-rolls">Across Bends on flanges and
+rolls</a>
+).</li>
+<li>A sketch on neither a flat nor a curved region: <code>the cut's sketch does not lie on the front or the back of the contour roll: draw it on a flat region (…), on a plane touching a curved region (…) along one of its lines, or on that curved face</code>.</li>
+<li>A straight cut through a curved region is slanted to the sheet and
+refused as on the flat regions.</li>
+<li><code>open_bends</code> on a lofted flange&rsquo;s sheet names folds the cut crosses
+(<a href="#across-bends-on-flanges-and-rolls">Across Bends on flanges and
+rolls</a>
+). A roll joined
+to a sheet&rsquo;s edge takes cuts on the roll and on the sheet&rsquo;s flat faces
+together (<a href="#a-contour-roll-joined-to-a-sheet-its-cuts">A contour roll joined to a sheet: its
+cuts</a>
+).</li>
+</ul>
+<p>Code: <code>core/model/src/sheet/folded/roll.rs</code> (<code>curved_side</code>,
+<code>CurvedSide</code>), <code>core/model/src/sheet/folded/lofted_cut.rs</code> (<code>Through</code>,
+<code>wrapped_tool</code>, <code>cut_through</code>). Tests: <code>roll_tests.rs</code>
+(<code>a_sketch_touching_a_curved_region_wraps_onto_it</code>),
+<code>cli.sheet_contour_roll_curved_cut</code> (a U section rolled about an axis:
+circles on planes touching its cylinder and its cone, each a loop of the
+blank of the area worked out apart from the model; a cut past its region
+refused).</p>
+<h4 data-hextra-search-id="sheet-cut-to-plane">Sheet Cut: To Plane<span class="hx:absolute hx:-mt-20" id="sheet-cut-to-plane"></span>
+    <a href="#sheet-cut-to-plane" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_cut&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;mode&#34;</span>:<span style="color:#e6db74">&#34;plane&#34;</span>,<span style="color:#f92672">&#34;plane&#34;</span>:<span style="color:#e6db74">&#34;F8&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;panels&#34;</span>:[{<span style="color:#f92672">&#34;feature&#34;</span>:<span style="color:#e6db74">&#34;F4&#34;</span>,<span style="color:#f92672">&#34;slot&#34;</span>:<span style="color:#ae81ff">0</span>},{<span style="color:#f92672">&#34;feature&#34;</span>:<span style="color:#e6db74">&#34;F5&#34;</span>,<span style="color:#f92672">&#34;slot&#34;</span>:<span style="color:#ae81ff">0</span>}]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Mode <code>plane</code> trims the free ends of flat faces (panels) of a sheet to a
+plane: <code>plane</code> is an origin or construction plane or a planar face,
+<code>panels</code> the faces to trim, and the material on the side the plane&rsquo;s
+normal points to is taken away (<code>&quot;flip&quot;: true</code>: the other side). It trims
+only the free ends of planar panels.</p>
+<p>Each panel is cut along one straight line of its chart, so its cut wall
+stands at right angles to its material, and the line lies where the plane
+meets the surface that reaches further past it: both the front and the
+back keep to the plane&rsquo;s kept side. On a wall inclined to the plane one
+surface&rsquo;s edge lies on the plane and the other&rsquo;s is short of it by the
+thickness times the cosine of the angle between the wall and the plane&rsquo;s
+normal (a 1 mm wall at 70 degrees to a horizontal plane: 0.342 mm); a wall
+at right angles to the plane is cut on the plane on both surfaces. The cut
+is an edit of the panel&rsquo;s chart, as a developed cut&rsquo;s, so the sheet stays
+valid, later sheet features work on it, and the Flat Pattern holds the trimmed
+outline. Editing the plane (a construction plane&rsquo;s offset) moves the cuts.</p>
+<p>Refused in words by the definition&rsquo;s check: <code>profiles</code>, <code>stationary</code>,
+<code>second_stationary</code>, <code>open_bends</code> or an <code>extent</code> (<code>a sheet cut to a plane takes no profiles, fixed face, bends or extent</code>); no plane (<code>a sheet cut to a plane needs its plane</code>); no panels (<code>a sheet cut to a plane needs the flat faces to trim</code>); a panel twice (<code>a face to trim is selected more than once</code>). Refused when it is built, with the face painted: a plane whose
+taken side reaches the panel&rsquo;s bend (<code>the plane would cut into the bend of a selected face; Sheet Cut to a plane trims only the free ends of flat faces, so pick a plane that leaves the bend whole, or turn Flip to keep the bend's side of it</code>) or a seam to another panel (<code>the plane would cut where a selected face joins the rest of the sheet; Sheet Cut to a plane trims only the free ends of flat faces</code>), and a plane that would leave a panel
+nothing, such as a panel parallel to the plane past it or through its
+thickness (<code>the plane would remove a selected face whole; Sheet Cut to a plane trims only the free ends of flat faces, so turn Flip to keep the face's side of the plane, or pick another plane</code>). A panel the plane does
+not reach, or one parallel to it on its kept side, stays as it is with a
+warning (<code>the plane does not reach the material of a selected face; it stays as it is</code>, <code>a selected face lies parallel to the plane on its kept side; it stays as it is</code>).</p>
+<p>The command: Sheet Cut&rsquo;s Type To Plane (<code>app/COMMANDS.md</code>). Code:
+<code>core/model/src/sheet/folded/plane_trim.rs</code> (<code>chart_cut</code>, <code>plane_trim</code>),
+<code>core/model/src/features/sheet_cut.rs</code> (<code>check_plane</code>). Tests: <code>core.model</code>
+(<code>plane_trim_tests.rs</code>: the line on both surfaces of an inclined wall,
+flipped, a wall at right angles, a parallel panel),
+<code>core/model-tests/sheet</code> (<code>sheet_cut_plane_tests.rs</code>: the definition&rsquo;s
+refusals, a parallel panel refused whole or left with a warning, the round
+trip), <code>cli.sheet_cut_plane</code> (four flanges at 70 degrees trimmed to z = 30
+by one cut: the cut faces square to the walls with their edges at 30 and
+30 - 0.342, the Flat Pattern&rsquo;s blank, the plane moved to 25, flanges of the
+trimmed length the same volume, a 90-degree flange, the refusals).</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

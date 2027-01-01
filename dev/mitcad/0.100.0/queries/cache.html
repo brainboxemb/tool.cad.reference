@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>cache – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Caches &gt; Memory cache and diagnostics
+Upstream example (not replay-verified) { &#34;disk&#34;: true, &#34;query&#34;: &#34;cache&#34; } Native reference text Caches &gt; Memory cache and diagnostics" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.100.0/queries/cache.html" itemprop="url" />
+
+<meta property="og:title" content="cache">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+Caches &gt; Memory cache and diagnostics
+Upstream example (not replay-verified)
+    
+
+{
+  &#34;disk&#34;: true,
+  &#34;query&#34;: &#34;cache&#34;
+}
+  
+    
+
+  
+
+
+Native reference text
+    Caches &gt; Memory cache and diagnostics
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.100.0/queries/cache.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="cache">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Caches &gt; Memory cache and diagnostics
+Upstream example (not replay-verified) { &#34;disk&#34;: true, &#34;query&#34;: &#34;cache&#34; } Native reference text Caches &gt; Memory cache and diagnostics">
+	<meta itemprop="wordCount" content="2529">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="cache">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Caches &gt; Memory cache and diagnostics
+Upstream example (not replay-verified) { &#34;disk&#34;: true, &#34;query&#34;: &#34;cache&#34; } Native reference text Caches &gt; Memory cache and diagnostics">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.100.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.100.0/" aria-current="true">0.100.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-commands"><span>commands</span><small>662</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-features"><span>features</span><small>182</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-queries" aria-current="true"><span>queries</span><small>405</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.100.0/">0.100.0</a></nav>
+  <h1>cache</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.100.0/queries/cache.json">Native JSON</a>
+</p>
+<p>Caches &gt; Memory cache and diagnostics</p>
+<h2 data-hextra-search-id="upstream-example-not-replay-verified">Upstream example (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-example-not-replay-verified"></span>
+    <a href="#upstream-example-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;disk&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;cache&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Caches &gt; Memory cache and diagnostics</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command / query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cache</code> query</td>
+					<td><code>disk</code> (default false: also read what the store&rsquo;s files hold)</td>
+					<td><code>memory</code>: <code>bytes</code>, <code>budget</code> (null for none), <code>used</code> (bytes / budget), <code>results</code>, <code>features</code>, <code>lookups</code>, <code>hits</code>, <code>misses</code>, <code>restored</code> (from the store), <code>evicted</code>, <code>evicted_bytes</code>, <code>by_feature</code> (<code>uid</code>, <code>name</code>, <code>type</code>, <code>results</code>, <code>bytes</code>; the largest first), <code>by_type</code> (<code>type</code>, <code>features</code>, <code>results</code>, <code>bytes</code>); <code>store</code> (null without one): <code>dir</code>, <code>build_id</code> and what the stores of this process did: <code>lookups</code>, <code>hits</code>, <code>misses</code>, <code>damaged</code>, <code>other_build</code>, <code>read_bytes</code>, <code>read_ms</code>, <code>writes</code>, <code>write_bytes</code>, <code>write_ms</code>, <code>write_errors</code>, and with <code>disk</code> its <code>disk</code>: <code>files</code>, <code>bytes</code>, <code>other_builds</code> {<code>files</code>, <code>bytes</code>}, <code>damaged</code>, <code>by_document</code> (<code>document</code>, <code>features</code>, <code>results</code>, <code>bytes</code>), <code>by_feature</code> (<code>document</code>, <code>uid</code>, <code>name</code>, <code>type</code>, <code>results</code>, <code>bytes</code>), <code>by_type</code>, the largest first; <code>last_recompute</code>: <code>evaluated</code>, <code>restored</code>, <code>cached</code>, <code>evaluate_ms</code>, <code>restore_ms</code>, <code>features</code> in timeline order (<code>uid</code>, <code>name</code>, <code>type</code>, <code>source</code>: <code>evaluated</code>, <code>store</code>, <code>cache</code>, <code>suppressed</code> or <code>rolled_back</code>; <code>ms</code>: how long it took now; <code>evaluated_ms</code>: how long its evaluation took)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="queries">Queries<span class="hx:absolute hx:-mt-20" id="queries"></span>
+    <a href="#queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Other queries: <code>sketch</code> (<a href="sketch-geometry.md#sketch-queries">Sketch queries</a>
+),
+<a href="construction-measure.md">analysis</a>
+, <a href="assemblies.md#component-commands-and-queries">components</a>
+,
+<code>dxf_info</code> (<a href="import-export.md#dxf-into-sketches">DXF</a>
+), <code>cache</code> (<a href="#caches">Caches</a>
+),
+<code>tangent_chains</code> (<a href="#tangent-chains">Tangent chains</a>
+), <code>placement_features</code>
+(<a href="#features-that-insert-move-or-join">Features that insert, move or
+join</a>
+), <code>discard_history</code>
+(<a href="#discard-history">Discard History</a>
+), <code>feature_inputs</code> (<a href="#feature-inputs">Feature
+inputs</a>
+), <code>policy</code>, <code>policies</code>, <code>sketch_supports</code>
+(<a href="#design-policy">Design policy</a>
+), <code>project_policy</code> (<a href="#a-projects-policy-and-presets">A project&rsquo;s policy
+and presets</a>
+), <code>measurements</code> and
+<code>annotations</code>
+(<a href="construction-measure.md#measurement-objects">Measurement objects</a>
+, <a href="drawing-annotations.md#annotations">Annotations</a>
+).</p>
+<h3 data-hextra-search-id="caches--memory-cache-and-diagnostics">Caches &gt; Memory cache and diagnostics<span class="hx:absolute hx:-mt-20" id="caches--memory-cache-and-diagnostics"></span>
+    <a href="#caches--memory-cache-and-diagnostics" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The bridge&rsquo;s <code>query</code> adds to the <code>cache</code> answer <code>process</code>: <code>resident</code>,
+<code>peak_resident</code> and <code>heap</code> bytes (<code>geometry::process_memory</code>, OCCT&rsquo;s
+<code>OSD_MemInfo</code>). <code>mitcad-cli info &lt;file&gt; --diagnostics</code> prints it
+(<code>Cache: {...}</code>, with <code>disk</code>). Tests: <code>core/model-tests/api/src/cache_tests.rs</code>,
+ctest <code>cli.store_diagnostics</code>.</p>
+<h2 data-hextra-search-id="libraries-for-a-newer-mitcad">Libraries for a newer MitCad<span class="hx:absolute hx:-mt-20" id="libraries-for-a-newer-mitcad"></span>
+    <a href="#libraries-for-a-newer-mitcad" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Where <code>library_info</code> reads it.</strong> From the version&rsquo;s <code>min_mitcad</code> when the
+service gives it; else from the library cache&rsquo;s manifest of that version,
+when <code>cache</code> names the folder; else from <code>GET /libraries/{ref}/versions/{version}</code>, whose answer has the manifest without
+the files. A version is asked for once while MitCad runs, and one that could
+not be read stops nothing: the download then says it.</p>
+<h2 data-hextra-search-id="pipe-ends">Pipe ends<span class="hx:absolute hx:-mt-20" id="pipe-ends"></span>
+    <a href="#pipe-ends" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>The piping libraries.</strong> <code>library_piping</code> (a library command) lists the
+libraries on this computer with piping components, each at the version that
+this MitCad uses (one that has only versions for a newer MitCad is left out,
+as in <code>build_piping_choices</code>): <code>libraries</code>, each with its <code>id</code> and <code>closed</code>
+(true for one for Pro or Enterprise subscribers), and <code>designs_read</code>, how many
+designs of libraries were read for their ends since the program started (an
+index has them, so none is). With <code>offers</code> false it also forgets what
+<code>piping_libraries</code> kept.
+<code>piping_libraries</code> (a MitCad Cloud command; <code>service</code>, <code>cache</code>: the library
+cache&rsquo;s folder) asks which of MitCad Cloud&rsquo;s the account may download: those
+with a component in the curated group Piping and a version that it can fetch
+and this MitCad can use, the newest such one. It answers <code>shown</code> (one of them
+is for Pro or Enterprise) and <code>libraries</code> (each <code>library</code>, <code>name</code>, <code>version</code>,
+<code>access</code>, <code>on_computer</code>), and keeps the components of those that are not on
+this computer in the cache (<code>mitcad-piping-offers.json</code>), from their manifests
+and indexes alone, so that <code>build_piping_choices</code> lists them
+(<code>picked.offered</code>: the version to get with <code>community_library_fetch</code> before it
+is placed). While <code>subscriber_libraries_shown</code> is false it answers <code>shown</code>
+false and offers nothing. A library without an index is not offered.</p>
+<h2 data-hextra-search-id="simulation-studies">Simulation studies<span class="hx:absolute hx:-mt-20" id="simulation-studies"></span>
+    <a href="#simulation-studies" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>add_simulation_study</code></td>
+					<td><code>name</code> (when left out, the next free name of its <code>kind</code>: <code>Static1</code>, <code>Modal1</code>, <code>Buckling1</code>, <code>Thermal1</code>, <code>ThermalStress1</code>, <code>Nonlinear1</code>, <code>Topology1</code>, <code>Aircraft1</code> for <code>aerodynamics</code>, <code>DropTest1</code> for <code>drop</code>; <code>Thermal2</code> when <code>Thermal1</code> exists), <code>kind</code>, <code>bodies</code> (uids or names, or <code>{body, occurrence}</code>: the body in a placement, <a href="#simulation-a-component-placed-repeatedly">a component placed more than once</a>
+), <code>materials</code> (<code>{body, material}</code>, the body by uid or name), <code>supports</code>, <code>loads</code>, <code>load_cases</code>, <code>mesh</code>, <code>solver</code>, <code>contact_tolerance</code> (each in the file form above)</td>
+					<td><code>name</code>; undo step <code>Add Bracket</code></td>
+			</tr>
+			<tr>
+					<td><code>edit_simulation_study</code></td>
+					<td><code>name</code>, <code>new_name</code>, and any of the parts of <code>add_simulation_study</code>: each one given replaces the study&rsquo;s</td>
+					<td><code>name</code>, and <code>settings_off</code> when <a href="#simulation-bodies-taken-off-a-study">bodies taken off</a>
+ had settings; undo step <code>Edit Bracket</code> (none when nothing changes)</td>
+			</tr>
+			<tr>
+					<td><code>delete_simulation_study</code></td>
+					<td><code>name</code></td>
+					<td>undo step <code>Delete Bracket</code></td>
+			</tr>
+			<tr>
+					<td><code>copy_simulation_study</code></td>
+					<td><code>name</code>, <code>new_name</code> (<code>&lt;name&gt; Copy</code>, numbered when taken, when left out)</td>
+					<td><code>name</code>; the study&rsquo;s type, bodies, settings, materials, supports, loads, contacts and probes, without its mesh and results; undo step <code>Add Bracket Copy</code></td>
+			</tr>
+			<tr>
+					<td><code>solve_simulation_study</code></td>
+					<td><code>name</code>, <code>cache</code> (a results folder: current results are taken from it, new ones written to it), <code>vtk</code> (a <code>.vtu</code> file of one load case: the mesh with the displacement, von Mises, stress and strain averaged at the nodes, the shear strains the tensor&rsquo;s components, half of the engineering ones, the body per cell), <code>load_case</code> (the VTK file&rsquo;s; the first when left out)</td>
+					<td><code>study</code>, <code>from_cache</code>, <code>file</code> (the results file written), <code>vtk</code>, and the results in brief as <code>simulation_results</code> gives them; refused in words while the check finds problems</td>
+			</tr>
+			<tr>
+					<td><code>clear_simulation_cache</code></td>
+					<td><code>cache</code> (the folder)</td>
+					<td><code>removed</code>: the results files removed</td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>simulation_studies</code></td>
+					<td></td>
+					<td>each study in its file form, with <code>body_names</code>; a study this version of MitCad cannot open has only <code>name</code>, <code>identity</code>, <code>available</code> (false) and <code>why</code> (in words): it stays in the design as it is, and <code>delete_simulation_study</code> alone takes it</td>
+			</tr>
+			<tr>
+					<td><code>simulation_check</code></td>
+					<td><code>study</code></td>
+					<td><code>study</code>, <code>ready</code>, <code>problems</code> (in words), <code>notes</code> (in words, not problems)</td>
+			</tr>
+			<tr>
+					<td><code>simulation_results</code></td>
+					<td><code>study</code>, <code>load_case</code> (one; all when left out), <code>at</code> (a point to probe, mm)</td>
+					<td><code>solved</code> (false when the session has no results of the study), <code>current</code> (whether they are of the design as it is now), <code>key</code>, <code>bodies</code>, <code>mesh</code> (<code>nodes</code>, <code>elements</code>, and <code>bodies</code>: per meshed body the checks after meshing: <code>body</code>, <code>nodes</code>, <code>elements</code>, <code>size</code> (the largest element, mm), <code>volume</code> and <code>body_volume</code> (mm³) with <code>volume_difference</code> (the mesh&rsquo;s over the body&rsquo;s, minus 1), <code>node_distance</code> (the largest distance of a boundary node from its face&rsquo;s surface, mm), <code>missing_faces</code> (faces left without a boundary triangle), <code>straightened</code> (curved edges kept straight, or curved part of the way, to keep their elements valid and not nearly flat), <code>unsnapped</code> (boundary nodes left short of their surface for the same reason), <code>quality</code> (<code>min_dihedral</code>, <code>max_dihedral</code> in degrees, <code>min_radius_ratio</code>, <code>mean_radius_ratio</code>, <code>min_scaled_jacobian</code>, <code>min_jacobian_ratio</code> (the curved elements&rsquo; smallest Jacobian over their straight-sided shape&rsquo;s: 1 when all are straight, near 0 for one folded nearly flat; the mesher keeps at least 0.1), <code>slivers</code>, <code>radius_ratios</code>: the elements counted by radius ratio in tenths, 0 to 1), <code>coarse_curves</code> (rounded faces with fewer elements than the <code>curvature</code> asks for, the smallest element being too large for them), <code>notes</code> (the mesher&rsquo;s stages that stopped early); and <code>warnings</code>: what the mesh makes less sure in the results, in words: elements too large for how a thermal stress study&rsquo;s temperature curves through them, a volume more than 1 % off, faces left out, a mesh that ran out of elements, too few elements on small rounded faces, a nearly flat element at a body&rsquo;s largest stress, which may then read too high, and in a modal or buckling study elements more than 8 times as long as a body&rsquo;s walls are thick, which make its frequencies or multipliers read too high; and, only when there is such an element, <code>flat_at_peak</code>: per load case and body its most stressed node&rsquo;s place <code>at</code> (mm), <code>body</code>, <code>load_case</code> and its <code>jacobian_ratio</code>), <code>solver</code> (<code>method</code>, <code>dofs</code>, <code>memory</code> in bytes, <code>device</code>: what the solves ran on), <code>units</code>, <code>cases</code> (each <code>name</code>, <code>max_displacement</code> and <code>max_von_mises</code> with their <code>value</code> and the node&rsquo;s place <code>at</code>, <code>min_safety_factor</code> (yield strength over von Mises, bodies with a yield strength only), <code>reactions</code> per support (<code>force</code>, <code>moment</code> about the origin), <code>iterations</code>), <code>probe</code> (with <code>at</code>: the <code>body</code> and per case the <code>displacement</code>, <code>von_mises</code>, <code>principal</code>, <code>stress</code> and <code>strain</code> there, as the colors show them, or <code>outside</code>; both lists are xx, yy, zz, xy, yz, zx, and a shear strain in it is the tensor&rsquo;s component, half of the engineering shear strain <code>simulation_field</code> gives: G is the shear stress over twice it)</td>
+			</tr>
+			<tr>
+					<td><code>simulation_cache</code></td>
+					<td><code>cache</code> (the folder)</td>
+					<td><code>files</code>, <code>bytes</code></td>
+			</tr>
+			<tr>
+					<td><code>simulation_field</code></td>
+					<td><code>study</code>, <code>load_case</code> (the first when left out), <code>quantity</code> (<code>displacement</code> by default, <code>displacement_x</code>, <code>displacement_y</code>, <code>displacement_z</code>, <code>von_mises</code>, <code>max_principal</code>, <code>min_principal</code>, <code>tresca</code>), <code>scale</code> (the deformed shape&rsquo;s displacement scale; 0: undeformed; left out: the largest displacement a twentieth of the mesh&rsquo;s size)</td>
+					<td><code>solved</code>, <code>current</code>, <code>load_case</code>, <code>quantity</code>, <code>unit</code> (<code>mm</code> or <code>MPa</code>), <code>scale</code>, <code>min</code>, <code>max</code>, and the outside of the mesh as <code>points</code> (x, y, z after each other), <code>values</code> (one per point, stresses averaged at the nodes) and <code>triangles</code> (three point indices each, counter-clockwise from outside): the results view&rsquo;s colour contours</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="simulation-results-read-from-a-folder">Simulation: results read from a folder<span class="hx:absolute hx:-mt-20" id="simulation-results-read-from-a-folder"></span>
+    <a href="#simulation-results-read-from-a-folder" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>simulation_results</code> takes <code>cache</code> (a results folder, as
+<code>solve_simulation_study</code> takes it): when the session has no current
+results of the study, current ones the folder holds are read and kept in
+the session, as Solve takes them, without solving; with neither the
+answer is <code>solved: false</code> as before, and so it is for a study added in this
+session <a href="#simulation-whose-results-they-are">before its first solve</a>
+.
+A study&rsquo;s eye in the Browser reads
+a design&rsquo;s results this way after the design is opened again. With
+<code>cache</code> the query reads files (file IO, as
+<code>simulation_cache</code>).</p>
+<h2 data-hextra-search-id="simulation-propeller-performance">Simulation: propeller performance<span class="hx:absolute hx:-mt-20" id="simulation-propeller-performance"></span>
+    <a href="#simulation-propeller-performance" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>solve_simulation_study</code> calculates it (with <code>cache</code> and <code>report</code>; it has no
+mesh to write with <code>vtk</code>), <code>simulation_check</code> names a rotation speed not set
+and bodies that are gone, and <code>simulation_results</code> gives:</p>
+<ul>
+<li>
+<p><code>thrust</code> (N), <code>torque</code> (N·m) and <code>power</code> (W); in flight <code>efficiency</code> (0 to
+1), standing still <code>figure_of_merit</code> (the other is null); the coefficients
+<code>ct</code> = T/(ρ n² D⁴) and <code>cp</code> = P/(ρ n³ D⁵) and the <code>advance_ratio</code> V/(n D);</p>
+</li>
+<li>
+<p><code>tip_mach</code>, <code>reynolds</code> (at 75 % of the radius) and <code>stalled</code> (the share of
+the blades&rsquo; length whose air has separated);</p>
+</li>
+<li>
+<p><code>rotation_speed</code>, <code>flight_speed</code> and <code>air</code> (<code>density</code> kg/m³, <code>viscosity</code>
+Pa·s, <code>speed_of_sound</code> m/s);</p>
+</li>
+<li>
+<p><code>blades</code>, <code>diameter</code>, <code>blade_start</code>, <code>rotation</code>, <code>axis</code>,
+<code>thrust_direction</code> and <code>notes</code>, as <code>simulation_blade</code> gives them;</p>
+</li>
+<li>
+<p><code>stations</code>: 50 rings of a blade, each with its <code>from</code>, <code>to</code> and <code>radius</code>
+(mm), <code>thrust_per_length</code> and <code>drag_per_length</code> (N/m of one blade, along
+the axis and against the rotation), <code>angle_of_attack</code> (degrees),
+<code>reynolds</code> and <code>stalled</code>;</p>
+</li>
+<li>
+<p><code>curve</code>: 40 rows from standing still to the speed where the thrust ends,
+each <code>flight_speed</code>, <code>advance_ratio</code>, <code>thrust</code>, <code>torque</code>, <code>power</code>, <code>ct</code>,
+<code>cp</code>, <code>efficiency</code>; <code>end_speed</code> is that speed, null when the blade tips
+reach the method&rsquo;s limit first;</p>
+</li>
+<li>
+<p><code>warnings</code>, what makes these numbers less sure (much of the blade stalled,
+a low Reynolds number, a propeller that brakes), and <code>limits</code>, what the
+method leaves out, in words.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="simulation-aerodynamics-of-an-aircraft">Simulation: aerodynamics of an aircraft<span class="hx:absolute hx:-mt-20" id="simulation-aerodynamics-of-an-aircraft"></span>
+    <a href="#simulation-aerodynamics-of-an-aircraft" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>solve_simulation_study</code> calculates it (with <code>cache</code> and <code>report</code>; it has no
+mesh to write with <code>vtk</code>), <code>simulation_check</code> names a missing wing and
+bodies that are gone, and <code>simulation_results</code> gives:</p>
+<ul>
+<li>
+<p><code>mass</code>, <code>center_of_gravity</code>, <code>inertia</code>, <code>density</code> (of the air), <code>speed</code>
+(the speed the stability, the curves by angle and the strips belong to),
+<code>reference</code> (the wing&rsquo;s <code>area</code>, <code>span</code> and mean <code>chord</code>) and <code>axes</code>;</p>
+</li>
+<li>
+<p><code>stall</code>: <code>speed</code>, <code>lift</code> (the highest lift coefficient of the balanced
+aircraft), <code>angle</code>, <code>first</code> (where the wing stalls first, in words) and
+<code>elevator_ends</code> (the elevator&rsquo;s largest deflection, 25°, ends slow flight
+before the wing stalls);</p>
+</li>
+<li>
+<p><code>level</code> (at <code>speed</code>) and <code>best_glide</code> (with the highest lift-to-drag
+ratio), and <code>speeds</code>, a row for each of up to 16 speeds: <code>speed</code>, <code>angle</code>,
+<code>elevator</code> (degrees, trailing edge down positive), <code>drag</code> (N: the thrust
+level flight needs), <code>lift_to_drag</code>, <code>sink_rate</code> and <code>glide_angle</code> without
+thrust, and <code>used</code>, the most any section uses of its highest lift;</p>
+</li>
+<li>
+<p><code>neutral_point</code> (in the design), <code>ahead_of_neutral_point</code> (mm the center
+of gravity lies in front of it), <code>stability_margin</code> (the same by the mean
+chord), <code>stable</code>, <code>fuselage_margin</code> (what the fuselage takes from it) and
+<code>usual_center</code>, the foremost and the rearmost center of gravity that model
+aircraft usually fly well with (a margin of 15 and 5 %);</p>
+</li>
+<li>
+<p><code>section_data</code>, for each <code>surface</code> the <code>source</code> of its sections'
+coefficients: <code>model</code>, <code>estimate</code> or <code>table</code>;</p>
+</li>
+<li>
+<p><code>neutral_spread</code>, how far the neutral point is uncertain: the same flight
+with every section by the trained model (<code>by_model</code>) and with every one by
+the estimate (<code>by_estimate</code>), the <code>front</code> and the <code>rear</code> one of these and of
+<code>neutral_point</code> (all in the design), and how far these are <code>apart</code> (mm). Null
+when they lie within 3 % of the mean chord. Else <code>warnings</code> say so, and
+<code>usual_center</code> and <code>balance_advice</code> are counted from the <code>front</code> one, the
+safe side;</p>
+</li>
+<li>
+<p><code>balance_advice</code>, what gives the study&rsquo;s <code>target_margin</code>:
+<code>center_of_gravity</code>, where it must be (in the design), and <code>aft</code>, how far
+toward the tail that is (mm; toward the nose negative); <code>move_mass</code>, the
+added mass to move, with its <code>name</code>, <code>mass</code>, <code>aft</code> (mm) and its place then,
+<code>to</code>: the one named battery, else the heaviest that stays between the
+fuselage&rsquo;s ends; <code>enough</code> (false when no single added mass is enough, null
+when nobody can tell: no added mass, or no fuselage); and all of it in
+words in <code>text</code>, with a <code>note</code> when it is counted from the front one of
+several neutral points. Null without a mass and when the results are not
+current;</p>
+</li>
+<li>
+<p><code>angles</code>: by <code>angle</code> of attack until past the stall, the coefficients
+<code>lift</code>, <code>induced_drag</code>, <code>profile_drag</code>, <code>body_drag</code>, <code>drag</code> and <code>moment</code>
+(about the center of gravity, nose up), and <code>lift_to_drag</code>;</p>
+</li>
+<li>
+<p><code>derivatives</code> (per radian) and <code>controls</code> (each one&rsquo;s <code>lift</code>, <code>side</code>,
+<code>roll</code>, <code>pitch</code> and <code>yaw</code> for a degree; roll to the right and yaw with the
+nose to the right are positive);</p>
+</li>
+<li>
+<p><code>flight</code> and <code>at_stall</code>: their <code>speed</code>, <code>angle</code> and <code>strips</code>, each with its
+<code>surface</code>, <code>at</code> (in the design), <code>width</code>, <code>chord</code>, <code>lift_per_span</code> (N/m),
+<code>lift</code>, <code>drag</code>, <code>moment</code>, <code>angle</code>, <code>reynolds</code>, <code>stall_margin</code> (the part of
+its highest lift it has left) and <code>trusted</code>;</p>
+</li>
+<li>
+<p><code>notes</code>, <code>warnings</code> (what makes these numbers less sure, or an aircraft
+that is not stable or cannot be balanced) and <code>limits</code>, what the method
+leaves out, in words.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="simulation-parameters-and-kept-results">Simulation: parameters and kept results<span class="hx:absolute hx:-mt-20" id="simulation-parameters-and-kept-results"></span>
+    <a href="#simulation-parameters-and-kept-results" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>set_simulation_parameters</code></td>
+					<td><code>name</code>, <code>parameters</code> (names, at most 20, in place of those listed)</td>
+					<td><code>parameters</code></td>
+			</tr>
+			<tr>
+					<td><code>change_simulation_parameters</code></td>
+					<td><code>name</code>, <code>values</code> (<code>{&quot;Pitch&quot;: &quot;160 mm&quot;}</code>: a number in mm, radians or without a unit, or a text with units)</td>
+					<td><code>changed</code></td>
+			</tr>
+			<tr>
+					<td><code>keep_simulation_result</code></td>
+					<td><code>name</code>, <code>result</code> (its name; the next free <code>Result 1</code> when left out)</td>
+					<td><code>result</code></td>
+			</tr>
+			<tr>
+					<td><code>rename_simulation_result</code></td>
+					<td><code>name</code>, <code>result</code>, <code>new_name</code></td>
+					<td><code>result</code></td>
+			</tr>
+			<tr>
+					<td><code>delete_simulation_result</code></td>
+					<td><code>name</code>, <code>result</code></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>use_simulation_values</code></td>
+					<td><code>name</code>, and either <code>result</code> or <code>step</code> (of the last range, from 1)</td>
+					<td><code>changed</code></td>
+			</tr>
+			<tr>
+					<td><code>solve_simulation_range</code></td>
+					<td><code>name</code>, <code>parameters</code> (one or two of <code>{parameter, first, last, steps}</code>), <code>cache</code>, <code>gpu</code> (true)</td>
+					<td>as <code>simulation_range</code></td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><strong>A range</strong> is solved on a copy of the design: the design, its undo history
+and the study&rsquo;s present result stay as they are. Each parameter takes 2 to
+50 evenly spaced values, at most 200 steps in all, the first parameter the
+slower one. The steps are solved one at a time, for an airflow too. A step
+whose design fails, or that cannot be solved, is a row with its <code>failure</code>.
+A cancelled range keeps its finished steps (<code>ended</code>: <code>running</code>, <code>done</code>,
+<code>cancelled</code>). The session keeps the last range of each study; it is not
+saved. With <code>cache</code> each step&rsquo;s results are read from the folder when it has
+them, and written to it. A step with the design an airflow study is already
+solved for in this session takes that result and is not solved again.</li>
+</ul>
+<h2 data-hextra-search-id="simulation-whose-results-they-are">Simulation: whose results they are<span class="hx:absolute hx:-mt-20" id="simulation-whose-results-they-are"></span>
+    <a href="#simulation-whose-results-they-are" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The session keeps results by the study they were solved for, not by its
+name: the results of every kind of study, the load steps of a nonlinear
+study while it is solved, the mesh of <code>mesh_simulation_study</code> and
+the range of <code>solve_simulation_range</code>. <code>simulation_studies</code> gives each study&rsquo;s
+<code>identity</code>, a whole number:</p>
+<ul>
+<li>A study added or copied in this session is <code>solved: false</code> before its first
+solve, also with <code>cache</code> and results of the same inputs in the folder:
+<code>solve_simulation_study</code> with <code>cache</code> takes those (<code>from_cache: true</code>). The
+studies of an opened design read theirs with <code>cache</code> as above.</li>
+</ul>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

@@ -1,0 +1,65 @@
+[
+  {
+    "brief": false,
+    "command": "delete_drawing_annotation",
+    "path": "Drawing annotations' commands and queries > `delete_drawing_annotation`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Deletes annotations (one, or several at once). Its reference: model_reference {\"command\": \"delete_drawing_annotation\"}.",
+      "examples": [
+        {
+          "annotation": 3,
+          "cmd": "delete_drawing_annotation",
+          "drawing": "D1"
+        },
+        {
+          "annotations": [
+            3,
+            4
+          ],
+          "cmd": "delete_drawing_annotation",
+          "drawing": "D1"
+        }
+      ],
+      "properties": {
+        "annotation": {
+          "description": "One annotation by its id",
+          "type": "integer"
+        },
+        "annotations": {
+          "description": "Instead of annotation: several by their ids",
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "cmd": {
+          "const": "delete_drawing_annotation"
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing"
+      ],
+      "title": "delete_drawing_annotation",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`delete_drawing_annotation`",
+    "sections": [
+      "`delete_drawing_annotation`"
+    ],
+    "text": "Drawing annotations' commands and queries > `delete_drawing_annotation`\n\n| Command | Fields | Result |\n|---|---|---|\n| `delete_drawing_annotation` | `drawing`, `annotation` or `annotations` | `deleted`; undo step `Delete annotation 3 of Drawing1` |\n\n### Lines, arcs, texts and centre patterns > Lines, arcs and texts outside the model\n\n`add_drawing_annotation` takes `\"type\": \"line\"` (`points`: its two ends),\n`\"arc\"` (`points`: its centre, its start and its end, counter-clockwise\nfrom the start; an end the way the start lies makes a whole circle) and\n`\"text\"` with a `view` (`at`, `text`, `height`), each with a pen (below;\nnot a text's) and, instead of a view, a `sheet` (0): points are sheet\nmillimetres. On the sheet they are kept in sheet millimetres (a text on\nthe sheet is a text note); in a view in its coordinates (model\nmillimetres in the view's plane), so that they move, scale and turn with\nthe view; they pick nothing of the model and follow nothing else. Their\nids are the drawing's annotation ids: `edit_drawing_annotation` takes\n`points` (as when added), `pen`, `width`, `pattern`, `text`, `height`,\n`at` (a text's place) and `move` (a drag on the sheet), undo steps `Add\nline 4 to Drawing1`, `Move arc 5 of Drawing1`, `Edit text 6 of\nDrawing1`; `delete_drawing_annotation` deletes them, and a view's\ndeletion takes its own along. The `drawing` query lists them among the\nsheet's `annotations` in their file form (`type`, `id`, `from` and `to`;\n`center`, `radius`, `start`, `end` in radians; `text`, `at`, `height`;\n`pen`) with `view` (null on the sheet), `label` (a text's lines joined by\n` / `, else `line` or `arc`) and `box`; a view lists their ids under\n`sketch`. Group: `sketch` (`A<id>`). Files: a sheet's and a view's\n`sketch`, left out when empty. Refused: other annotations' fields on\nthem, a line of no length, an arc of no size or turning backwards, a\ntext without its text or place, a pen for a text, `points` or `pen` for\nother annotations, a text in a sheet's `sketch` in a file.\n\n# Drawing annotations\n\nEach command and query of this topic has one entry, a heading with its\nname: [`add_annotation`](#add_annotation), [`edit_annotation`](#edit_annotation),\n[`delete_annotation`](#delete_annotation), [`annotations`](#annotations-1),\n[`next_datum_letter`](#next_datum_letter),\n[`geometric_characteristics`](#geometric_characteristics),\n[`set_annotation_text_height`](#set_annotation_text_height),\n[`annotation_text_height`](#annotation_text_height) (the model's\nannotations); [`add_drawing_annotation`](#add_drawing_annotation),\n[`edit_drawing_annotation`](#edit_drawing_annotation),\n[`delete_drawing_annotation`](#delete_drawing_annotation),\n[`propose_drawing_welds`](#propose_drawing_welds),\n[`drawing_pick`](#drawing_pick), [`drawing_snap`](#drawing_snap),\n[`drawing`](#drawing) (a drawing's annotations, picks and sheets);\n[`edit_drawing_sheet`](#edit_drawing_sheet),\n[`edit_drawing_title_block`](#edit_drawing_title_block) (sheets and title\nblocks); [`sheet_metal_list`](#sheet_metal_list). The sections before\nthe entries say what the entries share: the annotations' fields, the\npicks on a drawing's views, the annotation types and how they are drawn.\n\n## Annotations on drawing views\n\nDimensions, centre marks and centrelines, leader notes, datum labels,\nfeature control frames, surface finish, weld and edge break symbols, hole\ncallouts, tables and balloons on a drawing's views, lines, arcs, texts and\nhatches drawn in them, and text notes, symbols, lines and texts on its\nsheets (`core/model/src/drawing/annotate_def.rs`,\n`core/model-drawing/src/annotate.rs`, `api/drawing_annotations.rs`). One\nengine with the [annotations of the model](#annotations): a dimension's\nvalue is written by the same code, with its prefix (Ø, R), decimals, own\ntext (`format`: `decimals`, `prefix`, `before`, `after`, `replace`, and\nthe length display), tolerance (`tolerance`: `symmetric`, `deviations`,\n`limits` or an ISO 286 `fit` code) and the same checks; a datum label's\nletter and a frame's `frame` are those of [Datums and feature control\nframes](#datums-and-feature-control-frames). The commands are\n[`add_drawing_annotation`](#add_drawing_annotation),\n[`edit_drawing_annotation`](#edit_drawing_annotation) and\n[`delete_drawing_annotation`](#delete_drawing_annotation); the queries\n[`drawing_pick`](#drawing_pick) (what a click picks),\n[`drawing_snap`](#drawing_snap) (where a placing click or a drag lands)\nand [`drawing`](#drawing) (the sheet as drawn).\n\n### Annotations on drawing views > Leaders and symbols\n\n**Surface finish symbols** (ISO 1302). `finish` takes `process` (`any`,\n`removal`, `no_removal`), `text` (the requirement, `Ra 1.6`), `rotation`\n(degrees counter-clockwise from upright, a whole turn at most either way)\nand `stand` (`\"left\"` or `\"right\"`: the side of its pick it stands on, by\nthe pick's own direction at the tip as its view shows it: an edge's from\nits start to its end, a circle's counter-clockwise, a round face's outline\nalong its axis). Without `rotation`, a symbol with a `stand` rises square\nto its pick at its tip on that side; with `rotation` it is turned so on\nthe sheet whatever its pick (and turns with its view when the view is\nrotated); without either (a finish on a point, one of an older file) it\nstands upright. Its requirement reads from the bottom or the right: where\nit would read from the top or the left, the symbol is drawn mirrored, its\nlong leg on the other side. A new symbol on a view gets its `stand`\nunless the command gives `rotation` or `stand`: the side its symbol was\nplaced to when `at` puts it off its tip, else the side where the view\nshows no material 1 mm of paper from the tip (inside a section's cut\nface, or inside a planar face the view sees face on), else, where both\nsides or neither show material, the side away from the view's middle;\nnone on a pick that runs no way (a point). It is worked out again when the\nsymbol's `picks` change and when an edit leaves its `finish` with neither\n`rotation` nor `stand`. **On the sheet**: `\"type\": \"finish\"` with no\n`view` makes a symbol of the sheet (a general requirement, a legend's\nsymbol): `sheet` (0), `at` (its root, sheet mm), `finish` (`process`,\n`text`, `rotation`; no `stand`), `height`; no picks, points, pen or\n`text` (`a surface finish symbol has no text of its own: its requirement\nis its finish's text`). It is kept as one of the sheet's `notes` with its\n`finish` and no `text`; the `drawing` query lists it with `\"type\":\n\"finish\"`, `\"view\": null`, its `finish` and its requirement as `label`;\nits group is `surface-finish`, upright or turned by its rotation, no\nleader. `edit_drawing_annotation` takes its `finish`, `at`, `move` and\n`height` (anything else refused, and a `finish` for a text note);\n`delete_drawing_annotation` deletes it. Undo steps `Add surface finish\nsymbol 4 to Drawing1`, `Move surface finish symbol 4 of Drawing1`, `Edit\nsurface finish symbol 4 of Drawing1`. The application: Surface Finish\nclicked on the sheet away from every view adds the sheet's symbol there;\nits panel's Rotation (°) row (empty: Auto) sends `finish` with `rotation`;\na drag that starts on a finish symbol's root (its leader's arrow once it\nhas one) or on a weld symbol's arrow slides the tip.\n\n### Annotations on drawing views > Lines, arcs, texts, rectangles and hatches\n\n- **`line`** (`points`: its two ends), **`arc`** (`points`: its centre,\n  its start and its end, counter-clockwise from the start; an end the way\n  the start lies makes a whole circle) and **`text`** (`at`, `text`,\n  `height`), each with a `view` or, instead, a `sheet` (0): points are\n  sheet millimetres. On the sheet they are kept in sheet millimetres (a\n  text on the sheet is a text note); in a view in its coordinates (model\n  millimetres in the view's plane), so that they move, scale and turn with\n  the view. Their ids are the drawing's annotation ids. Undo steps `Add\n  line 4 to Drawing1`, `Move arc 5 of Drawing1`, `Edit text 6 of\n  Drawing1`; `delete_drawing_annotation` deletes them, and a view's\n  deletion takes its own along. Refused: other annotations' fields on\n  them, a line of no length, an arc of no size or turning backwards, a\n  text without its text or place, a pen for a text, `points` or `pen` for\n  other annotations (`… no points or pen`), a text in a sheet's `sketch`\n  in a file.\n",
+    "truncated": false
+  }
+]

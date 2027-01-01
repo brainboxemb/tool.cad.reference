@@ -1,0 +1,50 @@
+[
+  {
+    "brief": false,
+    "command": "show_drawing_lines",
+    "path": "Hidden lines and center marks",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Show All Lines (mitcad#5933): every line a view's choices leave out (edit_drawing_line's shown false) drawn again, one undo step; nothing to show changes nothing. Result: drawing, view, shown (how many choices). Its reference: model_reference {\"command\": \"show_drawing_lines\"}.",
+      "examples": [
+        {
+          "cmd": "show_drawing_lines",
+          "drawing": "D1",
+          "view": 1
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "show_drawing_lines"
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        },
+        "view": {
+          "description": "The view by its id in the drawing (the drawing query lists them)",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "view"
+      ],
+      "title": "show_drawing_lines",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Hidden lines and center marks",
+    "sections": [],
+    "text": "Hidden lines and center marks\n\n| Command | Fields | Result |\n|---|---|---|\n| `show_drawing_lines` | `drawing`, `view` | `drawing`, `view`, `shown` (how many choices drew their lines again); undo step `Show all lines in view 1 of Drawing1`; none left out changes nothing |\n\n## Hidden lines and center marks\n\n- **Back again.** `show_drawing_lines` (*Show All Lines*) sets every\n  choice of the view shown; `reset` of a body's or an occurrence's choice\n  (*Reset to View Style* of Its Body or Its Component) also draws again\n  the lines of the edges (and bodies) it covers that were left out.\n\n## Hide one edge of a view\n\nAn edge given `shown` alone in `edit_drawing_line` is left out of one view,\nor drawn there again, and nothing else of its lines is chosen (the\napplication's Hide Edge and Show Edge…):\n\n- **What is kept.** The view's `lines` get a choice with `shown: false` and\n  `plain: true` (`LineStyle::plain`, written only when true): only whether\n  the lines are drawn is chosen. Shown again its choice goes (`line` null),\n  unless its body's or its component's lines are left out: then it stays,\n  so that the edge is drawn. While a plain choice is shown (after\n  `show_drawing_lines` too) the edge's lines keep the view's own pens, a\n  tangent edge's narrow one. A `width`, a `pattern` or a `color` given makes\n  it a choice of a look, as before; an edge that has one keeps it while it\n  is hidden and shown.\n",
+    "truncated": false
+  }
+]

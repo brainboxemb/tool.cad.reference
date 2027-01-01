@@ -1,0 +1,181 @@
+[
+  {
+    "brief": false,
+    "command": "drafting_edit_viewport",
+    "path": "2D drafting: the model space on a sheet > `drafting_edit_viewport`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Changes a model space viewport of a sheet (mitcad#5584), one undo step (Edit Model Space View): window (a new window, the scale kept: the frame follows about its place), scale (the window kept, the frame follows), zoom (a factor about the window's middle, the frame kept), pan (moves the window by model units), frame (a new frame on the sheet, the scale kept: the window follows, the model staying where it is on the sheet), place (moves the frame's middle), show_frame (mitcad#5813: false hides the frame's outline on the sheet, in prints, PDF and SVG, a DXF or DWG file writing it on Defpoints; true shows it again; alone its undo step is Hide or Show Model Space View Frame). A viewport whose display is locked refuses window, scale, zoom, pan and frame; place and show_frame change it. Its paper space VIEWPORT follows. Result as drafting_add_viewport's, with show_frame. Its reference: model_reference {\"command\": \"drafting_edit_viewport\"}.",
+      "examples": [
+        {
+          "cmd": "drafting_edit_viewport",
+          "drawing": "D1",
+          "scale": 0.2,
+          "view": 1
+        },
+        {
+          "cmd": "drafting_edit_viewport",
+          "drawing": "D1",
+          "frame": [
+            [
+              100,
+              100
+            ],
+            [
+              160,
+              140
+            ]
+          ],
+          "view": 1
+        },
+        {
+          "cmd": "drafting_edit_viewport",
+          "drawing": "D1",
+          "pan": [
+            10,
+            0
+          ],
+          "view": 1,
+          "zoom": 2
+        },
+        {
+          "cmd": "drafting_edit_viewport",
+          "drawing": "D1",
+          "show_frame": false,
+          "view": 1
+        }
+      ],
+      "properties": {
+        "anchor": {
+          "additionalProperties": false,
+          "description": "Instead of place or frame (mitcad#5816): the view moved, after the other changes, so that a point of the model space lies on a sheet point",
+          "properties": {
+            "at": {
+              "description": "Where it goes on the sheet, millimeters",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "model": {
+              "description": "The point of the model space, in the drawing's unit",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "model",
+            "at"
+          ],
+          "type": "object"
+        },
+        "cmd": {
+          "const": "drafting_edit_viewport"
+        },
+        "drawing": {
+          "description": "The drawing, by id (D1) or name",
+          "type": "string"
+        },
+        "frame": {
+          "description": "A new frame on the sheet (two opposite corners, millimeters)",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "pan": {
+          "description": "Moves the window by these model units",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "place": {
+          "description": "A new place of the frame's middle on the sheet, millimeters",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "scale": {
+          "description": "A new scale, sheet millimeters per model millimeter (0.1 is 1:10); or \"sheet\": the sheet's scale, followed as it changes",
+          "exclusiveMinimum": 0,
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "sheet": {
+          "description": "The sheet (from 0) the view is on; found by view when left out",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "show_frame": {
+          "description": "Show Frame: false hides the frame's outline on the sheet and in prints and files, true shows it again",
+          "type": "boolean"
+        },
+        "view": {
+          "description": "The model space viewport's view id",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "window": {
+          "description": "A new window of the model space (two opposite corners, the drawing's unit)",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "zoom": {
+          "description": "Zooms about the window's middle by this factor: 2 shows half the window twice as large",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "view"
+      ],
+      "title": "drafting_edit_viewport",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`drafting_edit_viewport`",
+    "sections": [
+      "`drafting_edit_viewport`"
+    ],
+    "text": "### `drafting_edit_viewport`\n\n```json\n{\"cmd\": \"drafting_edit_viewport\", \"drawing\": \"D1\", \"view\": 1, \"scale\": 0.2}\n{\"cmd\": \"drafting_edit_viewport\", \"drawing\": \"D1\", \"view\": 1,\n \"frame\": [[100, 100], [160, 140]]}\n{\"cmd\": \"drafting_edit_viewport\", \"drawing\": \"D1\", \"view\": 1, \"pan\": [10, 0], \"zoom\": 2}\n```\n\n- `view`: the model space viewport by its view id; `sheet` (optional)\n  must be its sheet.\n- What changes, in this order: `window` (a new window, the scale kept:\n  the frame grows or shrinks about the place), `scale` (the window kept:\n  the frame grows or shrinks about the place; `\"sheet\"`: the sheet's,\n  followed as it changes), `zoom` (a positive factor\n  about the window's middle, the frame kept: 2 shows half the window\n  twice as large), `pan` (`[dx, dy]` model units: the window moves so, the\n  model the other way on the sheet, turned as the view is), `frame` (two corners of a new frame\n  on the sheet, the scale kept: the window becomes what the new frame\n  covers, so the model stays where it is on the sheet and the place\n  becomes the frame's middle), `place` (moves the frame, and the model in\n  it, to a new middle), `anchor` (`{\"model\": [x, y], \"at\": [x, y]}`,\n  instead of `place` and `frame`: moves the view, as the other changes\n  leave it, so that that point of the model space lies on that sheet\n  point). At least one; `frame` with neither `window` nor `place`.\n- **Display Locked** refuses `window`, `scale`, `zoom`, `pan` and `frame`\n  in words (unlock it in the frame's Properties first); `place` moves a\n  locked view. One at the sheet's scale still changes with it.\n- A view at the sheet's scale stays at it through `window`, `pan`, `frame`\n  and `place`; a `scale` of its own and `zoom` end it.\n- `show_frame` (Show Frame): `false` hides the frame's\n  outline, `true` shows it again; the view keeps it as its subject's\n  `hide_frame` (`true`, left out when shown), saved with it. A hidden\n  frame's `VIEWPORT` stays, on its layer: `drafting_view` of the sheet\n  leaves it out (its `style` names the hidden frames, so that an asker\n  holding the sheet's tiles asks again), as do prints and PDF and SVG\n  files; `drafting_export_dxf` writes it on the layer `Defpoints`, which\n  is not plotted (added to the file, not to the drawing, when the\n  drawing has none), and a file read back shows it, on that layer. Alone\n  it is one undo step of its own, `Hide Model Space View Frame` or `Show\n  Model Space View Frame`, and nothing when it is as given; a display\n  locked allows it.\n- The view's `VIEWPORT` follows (its middle, width, height, view middle\n  and view height; a file's own view target stays, the `view_center`\n  measured from it); a view without one (a sheet whose `VIEWPORT`s were\n  erased) gets one, as `drafting_add_viewport` makes it.\n- One undo step, `Edit Model Space View`. Answer as\n  `drafting_add_viewport`'s. Refused in words as it is, and for a view\n  that is not a model space viewport, nothing to change, a hidden view.\n\n\n## Views at the sheet's scale\n\nThe sheet's scale is its first base view's (on a sheet without one, its\nfirst view's that is not a linked drawing's): what the title block's\n`{scale}` gives (`DrawingSheet::title_scale_view`). A view can follow it:\n\n- **Which views.** Base views (a Flat Pattern's too), projected, section,\n  auxiliary and detail views, and model space views\n  (`drafting_add_viewport` and `drafting_edit_viewport` take\n  `\"scale\": \"sheet\"`: [2D drafting](drafting.md#drafting_add_viewport)).\n  Refused in words for the view whose scale is the sheet's, for a revolved\n  cross-section (at its parent's) and for a linked drawing's view.\n\n### Leaders and offsets between a sheet's views > `drafting_viewport_snap` query\n\nA model space view is placed by one of its points too: `anchor`\n(`{\"model\": [x, y], \"at\": [x, y]}`) of `drafting_add_viewport` and\n`drafting_edit_viewport` puts that point of the model space on that\nsheet point, instead of the view's middle on `place` ([the model space\non a sheet](drafting.md#2d-drafting-the-model-space-on-a-sheet)). It\nplaces once: the view can be moved freely afterwards, unless an offset\nholds it.\n\n#### 2D drafting > The drafting view > `drafting_view`\n\n- Answer: `drawing`, `units` (the drawing's `DrawingUnits`), `style` (a\n  key of the header and tables the tiles were drawn with: when it\n  changes, every tile is to be asked for again), `chunks` (the tokens of\n  the chunks the window meets, in draw order), `tiles` (those not in\n  `known`: `token`, `position`, `entities` drawn, `groups` by pen:\n  `color` `#rrggbb` or none for the view's ink, `weight` in millimeters\n  with `$LWDISPLAY`, `alpha`, `lines` as flat `[x0, y0, x1, y1, …]`\n  polylines, `fills` as lists of rings (even-odd), `bands`, the areas\n  polylines' widths cover, as lists of overlapping rings (filled by the\n  nonzero rule), `dots`, `texts` with `at`,\n  `height`, `rotation`, `width`, `text`, and `wipeouts`), `shown`,\n  `culled`, `extents` of the whole space; for a viewport `viewport`:\n  `window`, `middle`, `place` on the sheet, `scale` (sheet\n  millimeters per unit) and `rotation` (the view's turn, degrees\n  counter-clockwise): a model point p lies on the sheet at\n  `place + (p - middle) * scale`, turned by `rotation` about `place`;\n  the tiles are the model space's, not turned; `locked`: whether the\n  view's frame `VIEWPORT` has Display Locked, as `drafting_add_viewport`\n  and `drafting_edit_viewport` answer it.\n\n## 2D drafting: details of a model space view\n\n`add_drawing_view` with `type` `detail` takes a model space viewport, or a\ndetail of one, as its `parent`:\n\n- It shows the drawing's model space inside the circle, cut to the circle,\n  and follows it. It keeps no window and no frozen layers of its own: both\n  come from the viewport it is made from, whose `drafting_viewport_layers`\n  hold in it too. `drafting_edit_viewport` and `drafting_viewport_layers`\n  refuse the detail itself.\n",
+    "truncated": false
+  }
+]

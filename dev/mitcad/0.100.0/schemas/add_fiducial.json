@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Fiducial (mitcad#6963): an inspection item's number in a triangle, placed freely on a sheet or on a view it then moves with; the inspection table's Fiducial column gives its sheet and zone, the one the sheet's frame marks there (ISO 5457 on A sizes and custom sizes, ASME Y14.1 on ANSI sizes; without zones by the same rule). One undo step. Result: drawing, annotation. Its reference: model_reference {\"command\": \"add_fiducial\"}.",
+  "examples": [
+    {
+      "at": [
+        120,
+        180
+      ],
+      "cmd": "add_fiducial",
+      "drawing": "D1",
+      "item": 2,
+      "sheet": 1
+    }
+  ],
+  "properties": {
+    "at": {
+      "description": "Its middle: [x, y] in sheet mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "cmd": {
+      "const": "add_fiducial"
+    },
+    "drawing": {
+      "description": "The drawing: its id (D1) or name",
+      "type": "string"
+    },
+    "item": {
+      "description": "The inspection item by its number",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "sheet": {
+      "default": 0,
+      "description": "The sheet by its index",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "view": {
+      "description": "The view by its id in the drawing (the drawing query lists them)",
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "item",
+    "at"
+  ],
+  "title": "add_fiducial",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

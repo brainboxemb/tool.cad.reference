@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sets a drawing's snaps (mitcad#4738) in one undo step: whether the running object snaps are on and which run, object snap tracking, polar tracking and its increment angle, ortho, and snapping to the grid with its spacing. They hold in the drawing's model space and its sheets' paper spaces, for clicks in the view and the drafting_snap query. Fields left out keep theirs. Result: drawing, snaps. Its reference: model_reference {\"command\": \"drafting_snap_settings\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_snap_settings",
+      "drawing": "D1",
+      "polar_angle": 0.5235987755982988,
+      "running": [
+        "endpoint",
+        "midpoint",
+        "intersection"
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drafting_snap_settings"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "grid": {
+      "description": "The grid's spacing along x and y, in the space's unit",
+      "items": {
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "grid_snap": {
+      "description": "Snap to the grid where nothing else holds",
+      "type": "boolean"
+    },
+    "object_snaps": {
+      "description": "The running object snaps are on",
+      "type": "boolean"
+    },
+    "ortho": {
+      "description": "Ortho: points held to the axes through the base point",
+      "type": "boolean"
+    },
+    "polar": {
+      "description": "Polar tracking from the base point",
+      "type": "boolean"
+    },
+    "polar_angle": {
+      "description": "The polar increment angle, radians",
+      "exclusiveMinimum": 0,
+      "type": "number"
+    },
+    "running": {
+      "description": "The running object snaps",
+      "items": {
+        "enum": [
+          "endpoint",
+          "midpoint",
+          "center",
+          "node",
+          "quadrant",
+          "intersection",
+          "apparent_intersection",
+          "extension",
+          "insertion",
+          "perpendicular",
+          "tangent",
+          "nearest",
+          "parallel",
+          "origin"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "tracking": {
+      "description": "Object snap tracking: points acquired by resting on them send horizontal and vertical paths",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing"
+  ],
+  "title": "drafting_snap_settings",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

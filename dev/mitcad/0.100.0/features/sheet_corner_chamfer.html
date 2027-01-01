@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>sheet_corner_chamfer – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; sheet_corner_chamfer
+Native reference text sheet_corner_chamfer Corner Chamfer bevels corners of a sheet’s panels through the thickness, in the developed outline; sheet_corner_round (Corner Round) takes the same corners and rounds them with radius instead of distances.
+{&#34;type&#34;:&#34;sheet_corner_chamfer&#34;,&#34;body&#34;:&#34;F3.b0&#34;, &#34;corners&#34;:[{&#34;panel&#34;:{&#34;feature&#34;:&#34;F3&#34;,&#34;slot&#34;:0}, &#34;incoming&#34;:{&#34;type&#34;:&#34;sketch&#34;,&#34;sketch&#34;:&#34;F2&#34;,&#34;segment&#34;:&#34;c1[c4,c2]&#34;}, &#34;outgoing&#34;:{&#34;type&#34;:&#34;sketch&#34;,&#34;sketch&#34;:&#34;F2&#34;,&#34;segment&#34;:&#34;c2[c1,c3]&#34;}}], &#34;distances&#34;:{&#34;first&#34;:2,&#34;second&#34;:3}} Corners. Each corner is {panel, incoming, outgoing}: two boundaries that follow the directed material contour and meet at one vertex (sheet_corner_edges and sheet_reference answer them for picked edges). Optional incoming_piece / outgoing_piece disambiguate source pieces. All corners of one feature are found on its input sheet. Sizes. distances is {&#34;first&#34;, &#34;second&#34;} or {&#34;first&#34;, &#34;angle&#34;}, exactly one of second and angle. first measures away from the vertex along incoming, second along outgoing. With angle (slot distances.angle) the bevel leaves the incoming boundary first from the vertex at that angle; at a corner whose boundaries leave it beta apart the distance along the outgoing boundary is first sin(angle) / sin(angle &#43; beta) (corners::chamfer_second). The angle must be more than 0 (A corner chamfer&#39;s angle must be more than 0 degrees.) and stay under 180 degrees with beta (The chamfer&#39;s angle is too large for this corner: with the corner&#39;s own angle it must stay under 180 degrees.). A round’s radius must be above 0 (sheet corner radius must be positive). Boundaries. A chamfer needs two straight boundaries. A round also takes a straight side and an arc of a circle (a round notch meeting a panel’s straight end): the round’s circle is tangent to the straight side within it and to the arc’s circle within the arc, in the smaller angle the two leave the corner at (outside the arc’s circle where the material lies outside it, inside where it lies inside); refused where no single such circle fits (sheet corner exceeds its adjacent material boundaries). A corner may take a whole adjacent boundary, to its far vertex; a longer one is refused, unless the contour continues on an arc beyond it: then a round takes that side whole and is tangent to the arc. Material. Convex corners remove material; concave hole corners add the bounded wedge and reduce the void. Oversized, degenerate or ambiguous corners fail. A corner beside a bend, where one boundary is the panel’s tangent line to a bend (a wall’s side or a face’s side meeting the bend line at another angle than 90 degrees), is a corner of the developed outline: the bend is opened into the panel’s plane, the corner is the one between the panel’s other boundary and the bend’s side, and the round or bevel is removed from every chart in that plane as sheet_cut removes regions; the bend then folds again. The bend’s side (and the side of the panel beyond the bend, where it runs on in line) is trimmed with the panel’s, and the Flat Pattern has the rounded outline. Refused in words when it is larger than that straight side allows (The corner beside the bend is larger than the bend&#39;s straight side allows; make it smaller.), for an inside corner (it would add material across the bend), between two bends (Corner Relief’s), where the bend’s side is not straight there, and where it would remove a whole wall or bend. Other tangent-port corners (a seam between coplanar panels) are refused. A round there whose other side is an arc is tangent to the bend’s side and to the arc. A side square to the bend line runs on straight into the bend’s side, so the flat outline has no corner there: refused in words. A corner at a bend’s end, where the panel’s side runs on along the bend line past the end of a bend over part of the edge (a Flange at Edge with offsets; a Tear’s slit between them, whose corners are this corner), is the inside corner of the developed outline between that side and the bend’s side. Its round or bevel adds material to the bend beyond its end and joins it to the panel’s side over the stretch the round takes (the slit there closed), as a sheet_cut across the bend with a rounded corner leaves it; the Flat Pattern has it. Refused in words when it takes more than the panel’s side or the bend’s side allows. Refusals are worded with the feature’s name, what limits the corner and what to change (Corner Round1 cannot round a corner of the sheet through its thickness: the round is larger than the sides of the corner allow; make it smaller.), as an ordinary Fillet’s on sheet corners. Saved corner_slots keep removed selections as tombstones, so reordering or adding a corner again does not change its provenance. An ordinary Fillet or Chamfer on a sheet’s thickness edges at panel corners rounds or bevels them the same way (Fillet and Chamfer on sheet corners away from bends )." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.100.0/features/sheet_corner_chamfer.html" itemprop="url" />
+
+<meta property="og:title" content="sheet_corner_chamfer">
+<meta
+  property="og:description"
+  content="
+    
+      Features · headless MCP
+Native JSON
+
+Feature definitions &gt; sheet_corner_chamfer
+Native reference text
+    sheet_corner_chamfer
+    Corner Chamfer bevels corners of a sheet&rsquo;s panels through the thickness, in
+the developed outline; sheet_corner_round (Corner Round) takes the same
+corners and rounds them with radius instead of distances.
+
+
+{&#34;type&#34;:&#34;sheet_corner_chamfer&#34;,&#34;body&#34;:&#34;F3.b0&#34;,
+ &#34;corners&#34;:[{&#34;panel&#34;:{&#34;feature&#34;:&#34;F3&#34;,&#34;slot&#34;:0},
+   &#34;incoming&#34;:{&#34;type&#34;:&#34;sketch&#34;,&#34;sketch&#34;:&#34;F2&#34;,&#34;segment&#34;:&#34;c1[c4,c2]&#34;},
+   &#34;outgoing&#34;:{&#34;type&#34;:&#34;sketch&#34;,&#34;sketch&#34;:&#34;F2&#34;,&#34;segment&#34;:&#34;c2[c1,c3]&#34;}}],
+ &#34;distances&#34;:{&#34;first&#34;:2,&#34;second&#34;:3}}
+  
+    
+
+  
+
+
+
+Corners. Each corner is {panel, incoming, outgoing}: two boundaries
+that follow the directed material contour and meet at one vertex
+(sheet_corner_edges and sheet_reference answer them for picked
+edges). Optional incoming_piece / outgoing_piece disambiguate source
+pieces. All corners of one feature are found on its input sheet.
+Sizes. distances is {&quot;first&quot;, &quot;second&quot;} or {&quot;first&quot;, &quot;angle&quot;},
+exactly one of second and angle. first measures away from the
+vertex along incoming, second along outgoing. With angle (slot
+distances.angle) the bevel leaves the incoming boundary first from
+the vertex at that angle; at a corner whose boundaries leave it beta
+apart the distance along the outgoing boundary is first sin(angle) / sin(angle &#43; beta) (corners::chamfer_second). The angle must be more
+than 0 (A corner chamfer&#39;s angle must be more than 0 degrees.) and stay
+under 180 degrees with beta (The chamfer&#39;s angle is too large for this corner: with the corner&#39;s own angle it must stay under 180 degrees.).
+A round&rsquo;s radius must be above 0 (sheet corner radius must be positive).
+Boundaries. A chamfer needs two straight boundaries. A round also
+takes a straight side and an arc of a circle (a round notch meeting a
+panel&rsquo;s straight end): the round&rsquo;s circle is tangent to the straight side
+within it and to the arc&rsquo;s circle within the arc, in the smaller angle
+the two leave the corner at (outside the arc&rsquo;s circle where the material
+lies outside it, inside where it lies inside); refused where no single
+such circle fits (sheet corner exceeds its adjacent material boundaries). A corner may take a whole adjacent boundary, to
+its far vertex; a longer one is refused, unless the contour continues on
+an arc beyond it: then a round takes that side whole and is tangent to
+the arc.
+Material. Convex corners remove material; concave hole corners add
+the bounded wedge and reduce the void. Oversized, degenerate or ambiguous
+corners fail.
+A corner beside a bend, where one boundary is the panel&rsquo;s tangent
+line to a bend (a wall&rsquo;s side or a face&rsquo;s side meeting the bend line at
+another angle than 90 degrees), is a corner of the developed outline: the
+bend is opened into the panel&rsquo;s plane, the corner is the one between the
+panel&rsquo;s other boundary and the bend&rsquo;s side, and the round or bevel is
+removed from every chart in that plane as sheet_cut removes regions;
+the bend then folds again. The bend&rsquo;s side (and the side of the panel
+beyond the bend, where it runs on in line) is trimmed with the panel&rsquo;s,
+and the Flat Pattern has the rounded outline. Refused in words when it is
+larger than that straight side allows (The corner beside the bend is larger than the bend&#39;s straight side allows; make it smaller.), for an
+inside corner (it would add material across the bend), between two bends
+(Corner Relief&rsquo;s), where the bend&rsquo;s side is not straight there, and where
+it would remove a whole wall or bend. Other tangent-port corners (a seam
+between coplanar panels) are refused. A round there whose other side is
+an arc is tangent to the bend&rsquo;s side and to the arc. A side
+square to the bend line runs on straight into the bend&rsquo;s side, so the
+flat outline has no corner there: refused in words.
+A corner at a bend&rsquo;s end, where the panel&rsquo;s side runs
+on along the bend line past the end of a bend over part of the edge (a
+Flange at Edge with offsets; a Tear&rsquo;s slit between them, whose corners
+are this corner), is the inside corner of the developed outline between
+that side and the bend&rsquo;s side. Its round or bevel adds material to the
+bend beyond its end and joins it to the panel&rsquo;s side over the stretch the
+round takes (the slit there closed), as a sheet_cut across the bend
+with a rounded corner leaves it; the Flat Pattern has it. Refused in
+words when it takes more than the panel&rsquo;s side or the bend&rsquo;s side allows.
+Refusals are worded with the feature&rsquo;s name, what limits the corner
+and what to change (Corner Round1 cannot round a corner of the sheet through its thickness: the round is larger than the sides of the corner allow; make it smaller.), as an ordinary Fillet&rsquo;s on sheet corners.
+Saved corner_slots keep removed selections as tombstones, so reordering
+or adding a corner again does not change its provenance.
+
+An ordinary Fillet or Chamfer on a sheet&rsquo;s thickness edges at panel corners
+rounds or bevels them the same way
+(Fillet and Chamfer on sheet corners away from bends
+).
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.100.0/features/sheet_corner_chamfer.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="sheet_corner_chamfer">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; sheet_corner_chamfer
+Native reference text sheet_corner_chamfer Corner Chamfer bevels corners of a sheet’s panels through the thickness, in the developed outline; sheet_corner_round (Corner Round) takes the same corners and rounds them with radius instead of distances.
+{&#34;type&#34;:&#34;sheet_corner_chamfer&#34;,&#34;body&#34;:&#34;F3.b0&#34;, &#34;corners&#34;:[{&#34;panel&#34;:{&#34;feature&#34;:&#34;F3&#34;,&#34;slot&#34;:0}, &#34;incoming&#34;:{&#34;type&#34;:&#34;sketch&#34;,&#34;sketch&#34;:&#34;F2&#34;,&#34;segment&#34;:&#34;c1[c4,c2]&#34;}, &#34;outgoing&#34;:{&#34;type&#34;:&#34;sketch&#34;,&#34;sketch&#34;:&#34;F2&#34;,&#34;segment&#34;:&#34;c2[c1,c3]&#34;}}], &#34;distances&#34;:{&#34;first&#34;:2,&#34;second&#34;:3}} Corners. Each corner is {panel, incoming, outgoing}: two boundaries that follow the directed material contour and meet at one vertex (sheet_corner_edges and sheet_reference answer them for picked edges). Optional incoming_piece / outgoing_piece disambiguate source pieces. All corners of one feature are found on its input sheet. Sizes. distances is {&#34;first&#34;, &#34;second&#34;} or {&#34;first&#34;, &#34;angle&#34;}, exactly one of second and angle. first measures away from the vertex along incoming, second along outgoing. With angle (slot distances.angle) the bevel leaves the incoming boundary first from the vertex at that angle; at a corner whose boundaries leave it beta apart the distance along the outgoing boundary is first sin(angle) / sin(angle &#43; beta) (corners::chamfer_second). The angle must be more than 0 (A corner chamfer&#39;s angle must be more than 0 degrees.) and stay under 180 degrees with beta (The chamfer&#39;s angle is too large for this corner: with the corner&#39;s own angle it must stay under 180 degrees.). A round’s radius must be above 0 (sheet corner radius must be positive). Boundaries. A chamfer needs two straight boundaries. A round also takes a straight side and an arc of a circle (a round notch meeting a panel’s straight end): the round’s circle is tangent to the straight side within it and to the arc’s circle within the arc, in the smaller angle the two leave the corner at (outside the arc’s circle where the material lies outside it, inside where it lies inside); refused where no single such circle fits (sheet corner exceeds its adjacent material boundaries). A corner may take a whole adjacent boundary, to its far vertex; a longer one is refused, unless the contour continues on an arc beyond it: then a round takes that side whole and is tangent to the arc. Material. Convex corners remove material; concave hole corners add the bounded wedge and reduce the void. Oversized, degenerate or ambiguous corners fail. A corner beside a bend, where one boundary is the panel’s tangent line to a bend (a wall’s side or a face’s side meeting the bend line at another angle than 90 degrees), is a corner of the developed outline: the bend is opened into the panel’s plane, the corner is the one between the panel’s other boundary and the bend’s side, and the round or bevel is removed from every chart in that plane as sheet_cut removes regions; the bend then folds again. The bend’s side (and the side of the panel beyond the bend, where it runs on in line) is trimmed with the panel’s, and the Flat Pattern has the rounded outline. Refused in words when it is larger than that straight side allows (The corner beside the bend is larger than the bend&#39;s straight side allows; make it smaller.), for an inside corner (it would add material across the bend), between two bends (Corner Relief’s), where the bend’s side is not straight there, and where it would remove a whole wall or bend. Other tangent-port corners (a seam between coplanar panels) are refused. A round there whose other side is an arc is tangent to the bend’s side and to the arc. A side square to the bend line runs on straight into the bend’s side, so the flat outline has no corner there: refused in words. A corner at a bend’s end, where the panel’s side runs on along the bend line past the end of a bend over part of the edge (a Flange at Edge with offsets; a Tear’s slit between them, whose corners are this corner), is the inside corner of the developed outline between that side and the bend’s side. Its round or bevel adds material to the bend beyond its end and joins it to the panel’s side over the stretch the round takes (the slit there closed), as a sheet_cut across the bend with a rounded corner leaves it; the Flat Pattern has it. Refused in words when it takes more than the panel’s side or the bend’s side allows. Refusals are worded with the feature’s name, what limits the corner and what to change (Corner Round1 cannot round a corner of the sheet through its thickness: the round is larger than the sides of the corner allow; make it smaller.), as an ordinary Fillet’s on sheet corners. Saved corner_slots keep removed selections as tombstones, so reordering or adding a corner again does not change its provenance. An ordinary Fillet or Chamfer on a sheet’s thickness edges at panel corners rounds or bevels them the same way (Fillet and Chamfer on sheet corners away from bends ).">
+	<meta itemprop="wordCount" content="836">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="sheet_corner_chamfer">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Feature definitions &gt; sheet_corner_chamfer
+Native reference text sheet_corner_chamfer Corner Chamfer bevels corners of a sheet’s panels through the thickness, in the developed outline; sheet_corner_round (Corner Round) takes the same corners and rounds them with radius instead of distances.
+{&#34;type&#34;:&#34;sheet_corner_chamfer&#34;,&#34;body&#34;:&#34;F3.b0&#34;, &#34;corners&#34;:[{&#34;panel&#34;:{&#34;feature&#34;:&#34;F3&#34;,&#34;slot&#34;:0}, &#34;incoming&#34;:{&#34;type&#34;:&#34;sketch&#34;,&#34;sketch&#34;:&#34;F2&#34;,&#34;segment&#34;:&#34;c1[c4,c2]&#34;}, &#34;outgoing&#34;:{&#34;type&#34;:&#34;sketch&#34;,&#34;sketch&#34;:&#34;F2&#34;,&#34;segment&#34;:&#34;c2[c1,c3]&#34;}}], &#34;distances&#34;:{&#34;first&#34;:2,&#34;second&#34;:3}} Corners. Each corner is {panel, incoming, outgoing}: two boundaries that follow the directed material contour and meet at one vertex (sheet_corner_edges and sheet_reference answer them for picked edges). Optional incoming_piece / outgoing_piece disambiguate source pieces. All corners of one feature are found on its input sheet. Sizes. distances is {&#34;first&#34;, &#34;second&#34;} or {&#34;first&#34;, &#34;angle&#34;}, exactly one of second and angle. first measures away from the vertex along incoming, second along outgoing. With angle (slot distances.angle) the bevel leaves the incoming boundary first from the vertex at that angle; at a corner whose boundaries leave it beta apart the distance along the outgoing boundary is first sin(angle) / sin(angle &#43; beta) (corners::chamfer_second). The angle must be more than 0 (A corner chamfer&#39;s angle must be more than 0 degrees.) and stay under 180 degrees with beta (The chamfer&#39;s angle is too large for this corner: with the corner&#39;s own angle it must stay under 180 degrees.). A round’s radius must be above 0 (sheet corner radius must be positive). Boundaries. A chamfer needs two straight boundaries. A round also takes a straight side and an arc of a circle (a round notch meeting a panel’s straight end): the round’s circle is tangent to the straight side within it and to the arc’s circle within the arc, in the smaller angle the two leave the corner at (outside the arc’s circle where the material lies outside it, inside where it lies inside); refused where no single such circle fits (sheet corner exceeds its adjacent material boundaries). A corner may take a whole adjacent boundary, to its far vertex; a longer one is refused, unless the contour continues on an arc beyond it: then a round takes that side whole and is tangent to the arc. Material. Convex corners remove material; concave hole corners add the bounded wedge and reduce the void. Oversized, degenerate or ambiguous corners fail. A corner beside a bend, where one boundary is the panel’s tangent line to a bend (a wall’s side or a face’s side meeting the bend line at another angle than 90 degrees), is a corner of the developed outline: the bend is opened into the panel’s plane, the corner is the one between the panel’s other boundary and the bend’s side, and the round or bevel is removed from every chart in that plane as sheet_cut removes regions; the bend then folds again. The bend’s side (and the side of the panel beyond the bend, where it runs on in line) is trimmed with the panel’s, and the Flat Pattern has the rounded outline. Refused in words when it is larger than that straight side allows (The corner beside the bend is larger than the bend&#39;s straight side allows; make it smaller.), for an inside corner (it would add material across the bend), between two bends (Corner Relief’s), where the bend’s side is not straight there, and where it would remove a whole wall or bend. Other tangent-port corners (a seam between coplanar panels) are refused. A round there whose other side is an arc is tangent to the bend’s side and to the arc. A side square to the bend line runs on straight into the bend’s side, so the flat outline has no corner there: refused in words. A corner at a bend’s end, where the panel’s side runs on along the bend line past the end of a bend over part of the edge (a Flange at Edge with offsets; a Tear’s slit between them, whose corners are this corner), is the inside corner of the developed outline between that side and the bend’s side. Its round or bevel adds material to the bend beyond its end and joins it to the panel’s side over the stretch the round takes (the slit there closed), as a sheet_cut across the bend with a rounded corner leaves it; the Flat Pattern has it. Refused in words when it takes more than the panel’s side or the bend’s side allows. Refusals are worded with the feature’s name, what limits the corner and what to change (Corner Round1 cannot round a corner of the sheet through its thickness: the round is larger than the sides of the corner allow; make it smaller.), as an ordinary Fillet’s on sheet corners. Saved corner_slots keep removed selections as tombstones, so reordering or adding a corner again does not change its provenance. An ordinary Fillet or Chamfer on a sheet’s thickness edges at panel corners rounds or bevels them the same way (Fillet and Chamfer on sheet corners away from bends ).">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.100.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.100.0/" aria-current="true">0.100.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-commands"><span>commands</span><small>662</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-features" aria-current="true"><span>features</span><small>182</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-queries"><span>queries</span><small>405</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.100.0/">0.100.0</a></nav>
+  <h1>sheet_corner_chamfer</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.100.0/features/sheet_corner_chamfer.json">Native JSON</a>
+</p>
+<p>Feature definitions &gt; sheet_corner_chamfer</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="sheet_corner_chamfer">sheet_corner_chamfer<span class="hx:absolute hx:-mt-20" id="sheet_corner_chamfer"></span>
+    <a href="#sheet_corner_chamfer" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Corner Chamfer bevels corners of a sheet&rsquo;s panels through the thickness, in
+the developed outline; <code>sheet_corner_round</code> (Corner Round) takes the same
+corners and rounds them with <code>radius</code> instead of <code>distances</code>.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_corner_chamfer&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;corners&#34;</span>:[{<span style="color:#f92672">&#34;panel&#34;</span>:{<span style="color:#f92672">&#34;feature&#34;</span>:<span style="color:#e6db74">&#34;F3&#34;</span>,<span style="color:#f92672">&#34;slot&#34;</span>:<span style="color:#ae81ff">0</span>},
+</span></span><span style="display:flex;"><span>   <span style="color:#f92672">&#34;incoming&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sketch&#34;</span>,<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F2&#34;</span>,<span style="color:#f92672">&#34;segment&#34;</span>:<span style="color:#e6db74">&#34;c1[c4,c2]&#34;</span>},
+</span></span><span style="display:flex;"><span>   <span style="color:#f92672">&#34;outgoing&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sketch&#34;</span>,<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F2&#34;</span>,<span style="color:#f92672">&#34;segment&#34;</span>:<span style="color:#e6db74">&#34;c2[c1,c3]&#34;</span>}}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;distances&#34;</span>:{<span style="color:#f92672">&#34;first&#34;</span>:<span style="color:#ae81ff">2</span>,<span style="color:#f92672">&#34;second&#34;</span>:<span style="color:#ae81ff">3</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><strong>Corners.</strong> Each corner is <code>{panel, incoming, outgoing}</code>: two boundaries
+that follow the directed material contour and meet at one vertex
+(<code>sheet_corner_edges</code> and <code>sheet_reference</code> answer them for picked
+edges). Optional <code>incoming_piece</code> / <code>outgoing_piece</code> disambiguate source
+pieces. All corners of one feature are found on its input sheet.</li>
+<li><strong>Sizes.</strong> <code>distances</code> is <code>{&quot;first&quot;, &quot;second&quot;}</code> or <code>{&quot;first&quot;, &quot;angle&quot;}</code>,
+exactly one of <code>second</code> and <code>angle</code>. <code>first</code> measures away from the
+vertex along <code>incoming</code>, <code>second</code> along <code>outgoing</code>. With <code>angle</code> (slot
+<code>distances.angle</code>) the bevel leaves the incoming boundary <code>first</code> from
+the vertex at that angle; at a corner whose boundaries leave it <code>beta</code>
+apart the distance along the outgoing boundary is <code>first sin(angle) / sin(angle + beta)</code> (<code>corners::chamfer_second</code>). The angle must be more
+than 0 (<code>A corner chamfer's angle must be more than 0 degrees.</code>) and stay
+under 180 degrees with <code>beta</code> (<code>The chamfer's angle is too large for this corner: with the corner's own angle it must stay under 180 degrees.</code>).
+A round&rsquo;s <code>radius</code> must be above 0 (<code>sheet corner radius must be positive</code>).</li>
+<li><strong>Boundaries.</strong> A chamfer needs two straight boundaries. A round also
+takes a straight side and an arc of a circle (a round notch meeting a
+panel&rsquo;s straight end): the round&rsquo;s circle is tangent to the straight side
+within it and to the arc&rsquo;s circle within the arc, in the smaller angle
+the two leave the corner at (outside the arc&rsquo;s circle where the material
+lies outside it, inside where it lies inside); refused where no single
+such circle fits (<code>sheet corner exceeds its adjacent material boundaries</code>). A corner may take a whole adjacent boundary, to
+its far vertex; a longer one is refused, unless the contour continues on
+an arc beyond it: then a round takes that side whole and is tangent to
+the arc.</li>
+<li><strong>Material.</strong> Convex corners remove material; concave hole corners add
+the bounded wedge and reduce the void. Oversized, degenerate or ambiguous
+corners fail.</li>
+<li><strong>A corner beside a bend</strong>, where one boundary is the panel&rsquo;s tangent
+line to a bend (a wall&rsquo;s side or a face&rsquo;s side meeting the bend line at
+another angle than 90 degrees), is a corner of the developed outline: the
+bend is opened into the panel&rsquo;s plane, the corner is the one between the
+panel&rsquo;s other boundary and the bend&rsquo;s side, and the round or bevel is
+removed from every chart in that plane as <code>sheet_cut</code> removes regions;
+the bend then folds again. The bend&rsquo;s side (and the side of the panel
+beyond the bend, where it runs on in line) is trimmed with the panel&rsquo;s,
+and the Flat Pattern has the rounded outline. Refused in words when it is
+larger than that straight side allows (<code>The corner beside the bend is larger than the bend's straight side allows; make it smaller.</code>), for an
+inside corner (it would add material across the bend), between two bends
+(Corner Relief&rsquo;s), where the bend&rsquo;s side is not straight there, and where
+it would remove a whole wall or bend. Other tangent-port corners (a seam
+between coplanar panels) are refused. A round there whose other side is
+an arc is tangent to the bend&rsquo;s side and to the arc. A side
+square to the bend line runs on straight into the bend&rsquo;s side, so the
+flat outline has no corner there: refused in words.</li>
+<li><strong>A corner at a bend&rsquo;s end</strong>, where the panel&rsquo;s side runs
+on along the bend line past the end of a bend over part of the edge (a
+Flange at Edge with offsets; a Tear&rsquo;s slit between them, whose corners
+are this corner), is the inside corner of the developed outline between
+that side and the bend&rsquo;s side. Its round or bevel adds material to the
+bend beyond its end and joins it to the panel&rsquo;s side over the stretch the
+round takes (the slit there closed), as a <code>sheet_cut</code> across the bend
+with a rounded corner leaves it; the Flat Pattern has it. Refused in
+words when it takes more than the panel&rsquo;s side or the bend&rsquo;s side allows.</li>
+<li><strong>Refusals</strong> are worded with the feature&rsquo;s name, what limits the corner
+and what to change (<code>Corner Round1 cannot round a corner of the sheet through its thickness: the round is larger than the sides of the corner allow; make it smaller.</code>), as an ordinary Fillet&rsquo;s on sheet corners.</li>
+<li>Saved <code>corner_slots</code> keep removed selections as tombstones, so reordering
+or adding a corner again does not change its provenance.</li>
+</ul>
+<p>An ordinary Fillet or Chamfer on a sheet&rsquo;s thickness edges at panel corners
+rounds or bevels them the same way
+(<a href="dress-ups.md#sheet-corners-away-from-bends">Fillet and Chamfer on sheet corners away from bends</a>
+).</p>
+<p>Code: <code>core/model/src/features/sheet_folded.rs</code> (definitions),
+<code>core/model/src/sheet/folded/corners.rs</code> (<code>chamfer_second</code>,
+<code>round_line_arc</code>). Tests: <code>core/model/src/sheet/folded/flange_refs_tests.rs</code>
+(the chamfer&rsquo;s second distance and its refusal),
+<code>core/model-tests/sheet/src/sheet_options_tests.rs</code>,
+<code>tools/cli/tests/sheet_flange_picks.json</code> (<code>cli.sheet_flange_picks</code>: the
+chamfer by distance and angle).</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

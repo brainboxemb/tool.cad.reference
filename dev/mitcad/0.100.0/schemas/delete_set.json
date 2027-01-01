@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Deletes components, bodies, features and Build operations together in one undo step, or nothing when one of them cannot be deleted here. A Build part goes with its caps, screws and holes, a mounted component with its mount, a feature with the features that use it; a Build operation (an id of the build_operations query) goes with what its tool made and leaves the parts it worked on. Nothing is deleted twice. Result: delete, along (what went with them and why), stays (parts changed by it), components, features, notices. The delete_set_plan query tells the same first. model_reference {\"section\": \"Deleting Build operations\"}. Its reference: model_reference {\"command\": \"delete_set\"}.",
+  "examples": [
+    {
+      "cmd": "delete_set",
+      "components": [
+        "O4"
+      ],
+      "operations": [
+        "mount:C7"
+      ]
+    }
+  ],
+  "properties": {
+    "bodies": {
+      "description": "Bodies, taken out by a Remove Body feature",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "cmd": {
+      "const": "delete_set"
+    },
+    "components": {
+      "description": "Occurrences (path, uid or name)",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "features": {
+      "description": "Features, with those that use them",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "operations": {
+      "description": "Build operations, by the ids of build_operations",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "delete_set",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

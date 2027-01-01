@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Switches a board that a Bend Board bent to flat or bent at the timeline marker, in one undo step: it adds a Flatten Board or a Bend Again, or takes the last one back when nothing has used the board since. Result: added (the feature's uid), status and its warnings, or removed (the uid of the switch taken back). A switch that would fail is refused and changes nothing. Its reference: model_reference {\"command\": \"switch_board\"}.",
+  "examples": [
+    {
+      "body": "F1.b0",
+      "cmd": "switch_board",
+      "to": "flat"
+    },
+    {
+      "body": "F1.b0",
+      "cmd": "switch_board",
+      "to": "bent"
+    }
+  ],
+  "properties": {
+    "body": {
+      "description": "The board's body uid (F1.b0; a name is refused), as board_states lists it",
+      "minLength": 1,
+      "type": "string"
+    },
+    "cmd": {
+      "const": "switch_board"
+    },
+    "to": {
+      "description": "The shape to give it",
+      "enum": [
+        "flat",
+        "bent"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "body",
+    "to"
+  ],
+  "title": "switch_board",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

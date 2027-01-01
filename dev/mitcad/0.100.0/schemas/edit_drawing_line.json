@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A width, a pattern, a color and whether they are drawn for the lines of an edge, a body or an occurrence in one view, or (reset) the view's own lines again; several edges at once with edges, one undo step (mitcad#5933). A new choice starts as its lines are drawn. An edge given only shown is hidden or drawn again and nothing else (Hide Edge, Show Edge…); the drawing query's view lists such edges in hidden_edges. Not on a cut sheet. Its reference: model_reference {\"command\": \"edit_drawing_line\"}.",
+  "examples": [
+    {
+      "at": [
+        110,
+        140
+      ],
+      "cmd": "edit_drawing_line",
+      "drawing": "D1",
+      "of": "body",
+      "view": 1,
+      "width": "thick"
+    }
+  ],
+  "properties": {
+    "at": {
+      "description": "A point on the view: the edge a click there picks: [x, y] in sheet mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "body": {
+      "description": "Instead of at: the body (F2.b0)",
+      "type": "string"
+    },
+    "cmd": {
+      "const": "edit_drawing_line"
+    },
+    "color": {
+      "description": "The visible lines' color; auto: the sheet's ink",
+      "enum": [
+        "auto",
+        "red",
+        "yellow",
+        "green",
+        "cyan",
+        "blue",
+        "magenta",
+        "gray"
+      ],
+      "type": "string"
+    },
+    "drawing": {
+      "description": "The drawing: its id (D1) or name",
+      "type": "string"
+    },
+    "edge": {
+      "description": "With body: the edge's topological name",
+      "type": "string"
+    },
+    "edges": {
+      "description": "Instead of at, body, occurrence and edge: several edges of the view, each by its body, occurrence and topological name, given the same choice (result: lines)",
+      "items": {
+        "properties": {
+          "body": {
+            "type": "string"
+          },
+          "edge": {
+            "type": "string"
+          },
+          "occurrence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "body",
+          "edge"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "occurrence": {
+      "description": "With body: the occurrence path that places it (O1/O4)",
+      "type": "string"
+    },
+    "of": {
+      "description": "What of the edge picked at at: its lines (the default), its body's or its occurrence's",
+      "enum": [
+        "edge",
+        "body",
+        "component"
+      ],
+      "type": "string"
+    },
+    "pattern": {
+      "description": "The lines' pattern",
+      "enum": [
+        "continuous",
+        "dashed",
+        "chain",
+        "phantom"
+      ],
+      "type": "string"
+    },
+    "reset": {
+      "default": false,
+      "description": "The view's own lines again: the choice removed (of a body or an occurrence: the lines of its edges left out drawn again too)",
+      "type": "boolean"
+    },
+    "shown": {
+      "default": true,
+      "description": "Whether the lines are drawn: false leaves them out of the view (its hidden lines too), on the sheet, in print and in the exported files",
+      "type": "boolean"
+    },
+    "view": {
+      "description": "The view by its id in the drawing (the drawing query lists them)",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "width": {
+      "description": "The lines' width",
+      "enum": [
+        "thin",
+        "thick",
+        "extra_thick"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "view"
+  ],
+  "title": "edit_drawing_line",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

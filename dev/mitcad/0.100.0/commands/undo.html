@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>undo – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Commands &gt; Undo, revisions and the saved state
+Schema-only JSON Native command JSON Schema Undoes the last undo step. Result: label (null when there was none). Its reference: model_reference {“command”: “undo”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+Field Type Required here Description Constraints cmd &#34;undo&#34; Yes keep_redo boolean No False drops the step undone instead of keeping it for redo (an action taken back as if it had not been made); the redo steps already there stay default: true Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;undo&#34; }, { &#34;cmd&#34;: &#34;undo&#34;, &#34;keep_redo&#34;: false } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Undoes the last undo step. Result: label (null when there was none). Its reference: model_reference {\&#34;command\&#34;: \&#34;undo\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;undo&#34; }, { &#34;cmd&#34;: &#34;undo&#34;, &#34;keep_redo&#34;: false } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;undo&#34; }, &#34;keep_redo&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;False drops the step undone instead of keeping it for redo (an action taken back as if it had not been made); the redo steps already there stay&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;undo&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Runs alone, not in a model_command array.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;}, or inside a text as {\&#34;ref\&#34;: \&#34;&lt;a.part&gt;:mount(end_b)\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.100.0/commands/undo.html" itemprop="url" />
+
+<meta property="og:title" content="undo">
+<meta
+  property="og:description"
+  content="
+    
+      Commands · headless MCP
+Native JSON
+
+Commands &gt; Undo, revisions and the saved state
+Schema-only JSON
+
+Native command JSON Schema
+    Undoes the last undo step. Result: label (null when there was none). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;undo&rdquo;}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description
+					Constraints
+			
+	
+	
+			
+					cmd
+					&quot;undo&quot;
+					Yes
+					
+					
+			
+			
+					keep_redo
+					boolean
+					No
+					False drops the step undone instead of keeping it for redo (an action taken back as if it had not been made); the redo steps already there stay
+					default: true
+			
+	
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;undo&#34;
+  },
+  {
+    &#34;cmd&#34;: &#34;undo&#34;,
+    &#34;keep_redo&#34;: false
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Undoes the last undo step. Result: label (null when there was none). Its reference: model_reference {\&#34;command\&#34;: \&#34;undo\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;undo&#34;
+    },
+    {
+      &#34;cmd&#34;: &#34;undo&#34;,
+      &#34;keep_redo&#34;: false
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;undo&#34;
+    },
+    &#34;keep_redo&#34;: {
+      &#34;default&#34;: true,
+      &#34;description&#34;: &#34;False drops the step undone instead of keeping it for redo (an action taken back as if it had not been made); the redo steps already there stay&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;
+  ],
+  &#34;title&#34;: &#34;undo&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Runs alone, not in a model_command array.&#34;,
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;}, or inside a text as {\&#34;ref\&#34;: \&#34;&lt;a.part&gt;:mount(end_b)\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.100.0/commands/undo.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="undo">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Commands &gt; Undo, revisions and the saved state
+Schema-only JSON Native command JSON Schema Undoes the last undo step. Result: label (null when there was none). Its reference: model_reference {“command”: “undo”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+Field Type Required here Description Constraints cmd &#34;undo&#34; Yes keep_redo boolean No False drops the step undone instead of keeping it for redo (an action taken back as if it had not been made); the redo steps already there stay default: true Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;undo&#34; }, { &#34;cmd&#34;: &#34;undo&#34;, &#34;keep_redo&#34;: false } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Undoes the last undo step. Result: label (null when there was none). Its reference: model_reference {\&#34;command\&#34;: \&#34;undo\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;undo&#34; }, { &#34;cmd&#34;: &#34;undo&#34;, &#34;keep_redo&#34;: false } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;undo&#34; }, &#34;keep_redo&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;False drops the step undone instead of keeping it for redo (an action taken back as if it had not been made); the redo steps already there stay&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;undo&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Runs alone, not in a model_command array.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;}, or inside a text as {\&#34;ref\&#34;: \&#34;&lt;a.part&gt;:mount(end_b)\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="4710">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="undo">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Commands &gt; Undo, revisions and the saved state
+Schema-only JSON Native command JSON Schema Undoes the last undo step. Result: label (null when there was none). Its reference: model_reference {“command”: “undo”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+Field Type Required here Description Constraints cmd &#34;undo&#34; Yes keep_redo boolean No False drops the step undone instead of keeping it for redo (an action taken back as if it had not been made); the redo steps already there stay default: true Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;undo&#34; }, { &#34;cmd&#34;: &#34;undo&#34;, &#34;keep_redo&#34;: false } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Undoes the last undo step. Result: label (null when there was none). Its reference: model_reference {\&#34;command\&#34;: \&#34;undo\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;undo&#34; }, { &#34;cmd&#34;: &#34;undo&#34;, &#34;keep_redo&#34;: false } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;undo&#34; }, &#34;keep_redo&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;False drops the step undone instead of keeping it for redo (an action taken back as if it had not been made); the redo steps already there stay&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;undo&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Runs alone, not in a model_command array.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;}, or inside a text as {\&#34;ref\&#34;: \&#34;&lt;a.part&gt;:mount(end_b)\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.100.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.100.0/" aria-current="true">0.100.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-commands" aria-current="true"><span>commands</span><small>662</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-features"><span>features</span><small>182</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-queries"><span>queries</span><small>405</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.100.0/">0.100.0</a></nav>
+  <h1>undo</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.100.0/commands/undo.json">Native JSON</a>
+</p>
+<p>Commands &gt; Undo, revisions and the saved state</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.100.0/schemas/undo.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Undoes the last undo step. Result: label (null when there was none). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;undo&rdquo;}.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;undo&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>keep_redo</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>False drops the step undone instead of keeping it for redo (an action taken back as if it had not been made); the redo steps already there stay</td>
+					<td>default: <code>true</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;undo&#34;</span>
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;undo&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;keep_redo&#34;</span>: <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Undoes the last undo step. Result: label (null when there was none). Its reference: model_reference {\&#34;command\&#34;: \&#34;undo\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;undo&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;undo&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;keep_redo&#34;</span>: <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;undo&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;keep_redo&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;False drops the step undone instead of keeping it for redo (an action taken back as if it had not been made); the redo steps already there stay&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;undo&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Runs alone, not in a model_command array.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;}, or inside a text as {\&#34;ref\&#34;: \&#34;&lt;a.part&gt;:mount(end_b)\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Commands &gt; Undo, revisions and the saved state</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>undo</code></td>
+					<td>optional <code>keep_redo</code> (default true)</td>
+					<td><code>label</code>: the label of the step taken back, or null when there is none. The state before the step becomes the state again and the step goes on the redo stack. With <code>keep_redo: false</code> the step is dropped instead of kept for <code>redo</code>, and the redo steps already there stay: an action taken back as if it had not been made (the Browser&rsquo;s eye swipe cancelled with Esc)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="commands">Commands<span class="hx:absolute hx:-mt-20" id="commands"></span>
+    <a href="#commands" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A command that brings a warning to a feature that was there before it
+says so in its result: <code>&quot;warnings&quot;</code> lists each warning such
+a feature has now and did not have before the command, as
+<code>&quot;&lt;feature's name&gt;: &lt;warning&gt;&quot;</code> in timeline order, the text the <code>feature</code>
+query gives (with the names, for agents), and <code>&quot;warning_messages&quot;</code> says
+the same in plain words. So <code>set_parameter</code>, <code>suppress_feature</code>,
+<code>set_marker</code>, <code>undo</code> and the others tell, for example, that a driven
+dimension split an extruded profile and the extrude kept its region as
+the pieces (<code>&quot;Extrude1: region r{…} found as r{…} + r{…} after a change in Sketch1&quot;</code>), without a look at the timeline; a warning that stays as it
+was is not repeated, and one that goes brings nothing. In <code>add_feature</code>
+and <code>edit_feature</code> they come after the feature&rsquo;s own warnings (which are
+without its name; no <code>&quot;warning_messages&quot;</code> there); in a sketch command
+after its own, in both lists. A feature the command added is left out
+(<code>add_feature</code> gives its own, an import reports its items). A command
+whose <code>&quot;warnings&quot;</code> say something else (an export&rsquo;s, a count) keeps them
+as they are. In every case each is also a warning among the result&rsquo;s
+<code>&quot;notices&quot;</code>, with the feature&rsquo;s uid as its <code>target</code> and its places.
+Tests: <code>core.model.sketch-refs</code> (<code>profile_selection_tests.rs</code>), <code>cli.mcp</code>
+(<code>mcp-test.py</code>, with <code>&quot;timeline&quot;: &quot;none&quot;</code>).</p>
+<h2 data-hextra-search-id="queries">Queries<span class="hx:absolute hx:-mt-20" id="queries"></span>
+    <a href="#queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>document</code></td>
+					<td></td>
+					<td><code>features</code>, <code>marker</code>, <code>bodies</code> (count), <code>undo</code>, <code>redo</code> (labels or null), <code>redo_revision</code> (the revision of the state Redo brings back, which no other state had, or null), <code>undo_depth</code>, <code>pose_undo</code> and <code>pose_redo</code> (a drag&rsquo;s pose that comes first, only while there is one: <a href="assemblies.md#the-history-of-drag-poses">The history of drag poses</a>
+), <code>units</code> {<code>length</code>, <code>angle</code>, <code>length_display</code> (<a href="#fractional-inch-display-and-input">Fractional inch display and input</a>
+), <code>sketch_length_decimals</code> (the places of sketch lengths in the design&rsquo;s unit), <code>sketch_length_decimals_by_unit</code> (the places of every length unit by its symbol, 4 for one without a choice), <code>sketch_length_trim</code>, <code>sketch_angle_decimals</code>, <code>sketch_angle_trim</code> (<code>set_units</code>)}, <code>warnings</code> (what loading the file changed, such as renamed parameters), <code>revision</code>, <code>modified</code> (not the state last marked saved), <code>names_replaced</code> (true, only while the design is modified by nothing but its opening: <a href="documents.md#undo-revisions-and-the-saved-state"><code>mark_saved</code></a>
+), <code>display</code> {<code>origin</code>, <code>isolated</code>}, <code>export_on_save</code> (the formats a save writes too, only while any is ticked: <a href="import-export.md#export-on-save">Export on Save</a>
+); with components <code>components</code>, <code>occurrences</code> (counts), <code>active_component</code></td>
+			</tr>
+			<tr>
+					<td><code>timeline</code></td>
+					<td></td>
+					<td><code>marker</code>, <code>entries</code> and <code>marker_entries</code> (when any: when components were made and copied, <a href="assemblies.md#when-components-were-made-and-copied">When components were made and copied</a>
+), <code>groups</code> (when any: <code>name</code>, <code>features</code> in timeline order, <code>folded</code> true for one the timeline shows folded at first, a frame along sketch lines&rsquo; (<a href="build.md#a-frame-along-sketch-lines">A frame along sketch lines</a>
+)) and <code>features</code>: <code>uid</code>, <code>name</code>, <code>type</code>, <code>suppressed</code>, <code>status</code> (<code>ok</code>, <code>warning</code>, <code>error</code>, <code>suppressed</code>, <code>rolled_back</code>, <code>pending</code> before the first recompute), <code>error</code> (only the error of a failed feature; null otherwise), <code>level</code> (<code>error</code>, <code>warning</code>, <code>info</code> for an import note alone, or null), <code>acknowledged</code> (true for a warning the user acknowledged, left out otherwise; see <a href="app-and-agents.md#acknowledged-warnings">Acknowledged warnings</a>
+) and <code>notices</code> (when any: the error, the warnings and the import note with their levels; see <a href="#notices">Notices</a>
+), <code>import</code> (what the importer said about it, when it did: a fallback, a partial item, a placeholder; see <a href="import-export.md#the-imports-outcomes-on-the-timeline">The import&rsquo;s outcomes on the timeline</a>
+), <code>component</code> (when not the root), <code>made_component</code> (for a feature that makes a component, a new-component operation or Component from Bodies: that component, which its bodies are in; the timeline marks the feature in its colour; see <a href="#features-that-follow-an-operation-change">Features that follow an operation change</a>
+), <code>made_components</code> (all the components the feature makes, a list also of one; <code>made_component</code> is left out when there are several, <a href="solid-features.md#new-bodies-and-new-components">New Bodies and New Components</a>
+), for a sketch before the marker <code>dof</code> (0 when fully constrained) and <code>project_again</code> (how many of its linked projections <a href="sketch-projections.md#project-again">Project Again</a>
+ repairs; left out when none), for a sketch or construction feature <code>visible</code> and <code>visible_set</code> (its light bulb was set) and <code>folder</code> (when <a href="app-and-agents.md#folders-of-sketches-and-construction">in one</a>
+), for a feature that uses sketches <code>sketches</code> (their uids in timeline order: profiles, paths, guides, curves or points it refers to, also while it is suppressed or after the marker; the browser lists the feature under each), for a <a href="sketch-3d.md#curve-features">curve feature</a>
+ <code>curve_feature</code> (true; left out otherwise)</td>
+			</tr>
+			<tr>
+					<td><code>feature</code></td>
+					<td><code>uid</code>, <code>brief</code> (optional, false: a sketch&rsquo;s <code>def</code> without what it draws, see <a href="#a-sketchs-brief-definition">A sketch&rsquo;s brief definition</a>
+; a base feature&rsquo;s without its bodies&rsquo; geometry data and control cages, see <a href="#a-base-features-brief-definition">A base feature&rsquo;s brief definition</a>
+)</td>
+					<td><code>uid</code>, <code>name</code>, <code>type</code>, <code>suppressed</code>, <code>status</code>, <code>error</code> (only a failure), <code>level</code>, <code>notices</code> (when any), <code>visible</code>, <code>visible_set</code>, <code>folder</code> (a sketch&rsquo;s or construction feature&rsquo;s, when <a href="app-and-agents.md#folders-of-sketches-and-construction">in one</a>
+), <code>warnings</code> (when any; also as notices), <code>import</code> (the import note, when any), <code>missing_profiles</code> (when any: the <code>profiles</code> references of its definition that no region of their sketch shares a curve with any more, <code>{&quot;sketch&quot;, &quot;region&quot;}</code>; an edit panel leaves them out), <code>def</code> (parameters by name)</td>
+			</tr>
+			<tr>
+					<td><code>parameters</code></td>
+					<td></td>
+					<td><code>name</code>, <code>expression</code>, <code>unit</code> (<code>&quot;&quot;</code> for unitless), <code>value</code> (mm or rad), <code>text</code> (the value in its unit, <code>&quot;12.5 mm&quot;</code>), <code>number_text</code> (the same without the unit, <code>&quot;12.5&quot;</code>; a text parameter&rsquo;s text), <code>shown_expression</code> (the expression as the parameters table shows it: the number alone when the expression is one literal in the parameter&rsquo;s own unit, <code>&quot;10&quot;</code> for <code>10 mm</code> in a millimeter parameter, else the expression as written), <code>comment</code>, <code>kind</code> (<code>user</code>, <code>model</code>, <code>reference</code>: a driven dimension&rsquo;s, read-only, <code>linked</code>: a linked skeleton&rsquo;s, read-only), <code>owner</code> (the feature of a model or reference parameter), <code>dependencies</code> (names its expression and its limits use), <code>favorite</code> and <code>published</code>, <code>type</code>, and when set <code>published_own</code>, <code>type_set</code>, the form fields, <code>overridden</code> (<a href="parameters.md#typed-parameters-and-parameter-forms">Parameter forms</a>
+), <code>group</code> (a user parameter&rsquo;s group, only when it is in one; <a href="parameters.md#parameter-groups">Parameter groups</a>
+); for a user parameter something uses <code>used_by</code> (what keeps <code>delete_parameter</code> from deleting it, in words: features, bindings, CAM setups and operations, <code>a sketch dimension of the drawing &lt;name&gt;</code> and <code>a dimensional constraint of the drawing &lt;name&gt;</code> (of a component&rsquo;s drawing with <code> in &lt;component&gt;</code>), <code>the rule &lt;name&gt;</code>, <code>the configurations</code>, and the parameters whose expressions use it, a feature&rsquo;s as <code>d1 of the feature Extrude1</code>); with limits also <code>limits</code>, <code>unclamped</code>, <code>unclamped_text</code>, <code>unclamped_number_text</code> (without the unit), <code>limited</code>, <code>limit_message</code>, <code>limit_references</code>, and <code>intrinsic</code> for a feature&rsquo;s own limits (<a href="parameters.md#parameter-limits">Parameter limits</a>
+); for a driven dimension of a linked projection of a linked design&rsquo;s circle or arc <code>source_parameter</code> and <code>source_component</code> (the parameter that drives that curve there and the linked component&rsquo;s name; <a href="linked-designs.md#linked-parameter-of-a-driven-dimension">Linked parameter of a driven dimension</a>
+); for a <code>linked</code> one <code>source_parameter</code>, <code>source_component</code> and <code>source_gone</code>, and <code>group</code> under the component&rsquo;s name (<a href="linked-designs.md#a-linked-skeletons-parameters">A linked skeleton&rsquo;s parameters</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>parameter_groups</code></td>
+					<td></td>
+					<td><code>groups</code>: every group of user parameters, a parent before its subgroups, in the order they were made: <code>path</code>, <code>name</code> (its own), <code>parent</code> (<code>&quot;&quot;</code> at the top), <code>parameters</code> (the names in it, not in its subgroups), its form fields (<a href="parameters.md#parameter-groups">Parameter groups</a>
+); <code>order</code>: the top level&rsquo;s</td>
+			</tr>
+			<tr>
+					<td><code>form</code></td>
+					<td>none: the design&rsquo;s own form; or <code>values</code> alone: the design&rsquo;s own form with these values tried, as the <code>configure</code> command takes them (<code>null</code>: the formula back); or <code>component</code> (or <code>occurrence</code>): an inserted component&rsquo;s, with optional <code>parameters</code> (values to try, as <code>set_component_parameters</code> takes them; null: the row&rsquo;s value) and <code>config</code> (a row of its source to try instead of its own); or <code>library</code> and <code>values</code> (as <code>insert_component</code>&rsquo;s <code>parameters</code>): a library part&rsquo;s before it is inserted (<a href="parameters.md#options-of-inserted-components">Options of inserted components</a>
+)</td>
+					<td>the design&rsquo;s form: <code>fields</code>, <code>sections</code>, <code>rows</code>, <code>row</code>, <code>problems</code> (<a href="parameters.md#typed-parameters-and-parameter-forms">Parameter forms</a>
+); with <code>values</code> the form they would give, with the cascade&rsquo;s <code>moves</code> and <code>refused</code> (the rule that refuses them, or null) as <code>configure</code> answers them, without computing the design; a component&rsquo;s: the source&rsquo;s form in the component&rsquo;s values, a bound field <code>driven</code> with <code>bound</code> and <code>parameter</code>, and <code>parameters</code>, <code>config</code>, <code>row</code>, <code>designation</code>, <code>error</code>, <code>variants</code>; a library part&rsquo;s: the form with <code>moves</code>, <code>refused</code>, <code>library</code>, <code>rev</code>, <code>component</code>. Nothing changes</td>
+			</tr>
+			<tr>
+					<td><code>evaluate</code></td>
+					<td><code>expression</code>, <code>kind</code>: <code>length</code> (default), <code>angle</code> or <code>unitless</code>; <code>parameter</code> (optional, <a href="parameters.md#parameter-limits">Parameter limits</a>
+)</td>
+					<td><code>value</code> (mm or rad), <code>text</code> (in the document&rsquo;s unit, <code>&quot;40 mm&quot;</code>), <code>references</code> (parameter names used), <code>expression</code> (with decimal points: <code>&quot;d1 * 1,5&quot;</code> gives <code>&quot;d1 * 1.5&quot;</code>); with <code>parameter</code> also <code>limited</code>, <code>limited_value</code>, <code>limited_text</code></td>
+			</tr>
+			<tr>
+					<td><a href="app-and-agents.md#appearances">appearances</a>
+</td>
+					<td></td>
+					<td>the library&rsquo;s and the document&rsquo;s appearances: its entry in <a href="app-and-agents.md#appearances">Appearances</a>
+</td>
+			</tr>
+			<tr>
+					<td><code>appearance_image</code></td>
+					<td><code>id</code>, <code>map</code> (<code>base_color</code> default, <code>normal</code>, <code>roughness</code>, <code>metalness</code>, <code>occlusion</code>)</td>
+					<td>an embedded image of an appearance&rsquo;s texture set: <code>data</code> (base64), <code>format</code>, <code>sha256</code> (<a href="app-and-agents.md#textures">Textures</a>
+, <a href="app-and-agents.md#texture-map-sets">Texture map sets</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>render_settings</code></td>
+					<td></td>
+					<td>the document&rsquo;s render settings, every section and field (<a href="app-and-agents.md#render-settings">Render settings</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>bodies</code></td>
+					<td><code>properties</code>, <code>volumes</code>, <code>versions</code>, <code>bbox</code>, <code>bbox_known</code></td>
+					<td><code>uid</code>, <code>name</code>, <code>component</code> (when not the root&rsquo;s), <code>visible</code>, <code>material</code>, <code>appearance</code>, <code>face_appearances</code> (<a href="app-and-agents.md#appearances-of-faces">Appearances of faces</a>
+) (when set), <code>print_appearance</code> (<a href="printing.md#print-appearances">Print appearances</a>
+) (when it has one), <code>kind</code> (<code>solid</code>, <code>sheet</code>: a surface body, faces or open shells without a closed solid, <code>mesh</code>, <code>empty</code>; for every body, by which the Browser draws a body&rsquo;s icon; none from a kernel that cannot tell), <code>mesh</code>: true for a mesh body (<a href="import-export.md#mesh-bodies-in-surface-operations">Mesh bodies in surface operations</a>
+); with <code>&quot;properties&quot;: true</code> also <code>volume</code>, <code>area</code>, <code>center</code>, <code>bbox</code> {<code>min</code>, <code>max</code>} (in the component&rsquo;s coordinates), <code>faces</code>, <code>edges</code> (counts); with <code>&quot;volumes&quot;: true</code> only <code>volume</code> (cheaper); with <code>&quot;versions&quot;: true</code> also <code>version</code>, the shape&rsquo;s version as 32 hexadecimal digits, which changes whenever the body&rsquo;s shape does (MCP&rsquo;s command results list the bodies a command changed); with <code>&quot;bbox&quot;: true</code> also <code>bbox</code> without the other properties (the boxes in MCP&rsquo;s <code>changes</code>), measured beside each other, except for the bodies <code>bbox_known</code> names ({uid: version}) at their current versions (MCP&rsquo;s snapshot after a command measures only the bodies it added or changed)</td>
+			</tr>
+			<tr>
+					<td><code>profiles</code></td>
+					<td><code>hashes</code>, <code>sketch</code> (optional: a sketch&rsquo;s uid or name, as <a href="#feature-names-are-not-unique">Feature names are not unique</a>
+ reads it; only that sketch&rsquo;s regions; a name or uid no sketch has is refused), <code>measures</code> (optional: each region&rsquo;s <code>area</code>, <code>center</code> and <code>box</code>; MCP asks for them), <code>point</code> (optional, <code>[u, v]</code> in sketch coordinates: only the region that holds it), <code>texts</code> (optional, false: which regions are the letters of a sketch text)</td>
+					<td><code>sketch</code>, <code>sketch_name</code>, <code>component</code> (the sketch&rsquo;s component, <code>C0</code> for the root&rsquo;s; the profile commands take a region by themselves only of the active component), <code>region</code>, <code>consumed</code> (an extrude uses it), <code>face_bounded</code>: true when an implicit supporting-face boundary participates; <code>outline</code> (whether the region is in its sketch&rsquo;s outline set, false for a hole&rsquo;s disc; left out for a face-bounded region and for a sketch whose closed curves cross) and <code>curves_cross</code> (true on every region of a sketch whose closed curves cross, see <a href="sketch-projections.md#the-outline-set">The outline set</a>
+); with <code>&quot;hashes&quot;: true</code> also <code>hash</code> (16 hex digits of the region&rsquo;s geometry and sketch frame: the same while the profile&rsquo;s face would be the same); with <code>&quot;measures&quot;: true</code> also <code>area</code> (mm², the outer loop less the holes, exact on its curves: lines, arcs, circles, ellipses, elliptical arcs and splines) and <code>center</code> (its centre of area, <code>[u, v]</code>, exact too) and <code>box</code> (<code>[[u, v], [u, v]]</code>, its least and greatest corner; a curved edge&rsquo;s from points along it); with <code>&quot;texts&quot;: true</code> also <code>text_ink</code> (the ids of the texts, <code>[&quot;t5&quot;]</code>, whose letters&rsquo; strokes the region is or is a piece of) and <code>text_openings</code> (those in whose letters it is an opening), each left out when there is none and for a QR code, see <a href="sketch-projections.md#a-whole-sketch-text-as-one-profile">A whole sketch text as one profile</a>
+; <code>point</code> decides on the curves themselves (a point 1e-6 mm inside a curved edge is found), see <a href="sketch-projections.md#exact-profile-measures">Exact profile measures</a>
+</td>
+			</tr>
+			<tr>
+					<td><code>faces</code></td>
+					<td><code>body</code>; <code>geometry</code>, filters <code>surface</code>, <code>min_area</code>, <code>max_area</code>, <code>normal</code>, <code>normal_tolerance</code>, and <code>offset</code>, <code>limit</code> (<a href="#faces-and-edges-with-geometry">Faces and edges with geometry</a>
+)</td>
+					<td>per face: <code>names</code>, <code>surface</code> (<code>plane</code>, <code>cylinder</code>, …), <code>area</code>; with <code>&quot;geometry&quot;: true</code> also its surface&rsquo;s geometry and <code>bbox</code>; with a filter, <code>offset</code> or <code>limit</code> an object: <code>total</code>, <code>offset</code>, <code>faces</code> (each also with <code>index</code>)</td>
+			</tr>
+			<tr>
+					<td><code>edges</code></td>
+					<td><code>body</code>; <code>geometry</code>, filters <code>curve</code>, <code>min_length</code>, <code>max_length</code>, <code>radius</code>, <code>between</code>, and <code>offset</code>, <code>limit</code> (<a href="#faces-and-edges-with-geometry">Faces and edges with geometry</a>
+)</td>
+					<td>per edge: <code>name</code>, <code>curve</code> (<code>line</code>, <code>circle</code>, …), <code>length</code>; with <code>&quot;geometry&quot;: true</code> also its curve&rsquo;s geometry and <code>bbox</code>; with a filter, <code>offset</code> or <code>limit</code> an object: <code>total</code>, <code>offset</code>, <code>edges</code> (each also with <code>index</code>)</td>
+			</tr>
+			<tr>
+					<td><code>dependents</code></td>
+					<td><code>uid</code></td>
+					<td><code>dependents</code>: <code>uid</code>, <code>name</code> of the features that refer to it, directly or through others, in timeline order (what <code>delete_feature</code> with <code>dependents</code> deletes too); a cut-scope exclusion is no reference, so a cut that only excludes the feature&rsquo;s component or body is not listed; <code>cam</code> (left out when there is none): the CAM&rsquo;s nests, setups and operations that pick the feature or one of those, <code>{&quot;cam_nest&quot;|&quot;cam_setup&quot;|&quot;cam_operation&quot;: id, name}</code>, an operation also with <code>setup</code> and <code>setup_name</code>: they stay when the features are deleted, without what they picked</td>
+			</tr>
+			<tr>
+					<td><code>can_reorder</code></td>
+					<td><code>uid</code>, <code>index</code></td>
+					<td><code>ok</code>, and <code>error</code> (the reason <code>reorder_feature</code> would give) when not</td>
+			</tr>
+			<tr>
+					<td><code>threads</code></td>
+					<td><code>cosmetic</code> (optional, false: only the cosmetic threads, the ones the view draws; a modelled thread is in the geometry, and its faces are not measured then); <code>linked</code> (optional, false: the cosmetic threads of linked bodies and library components instead of the design&rsquo;s own, <a href="linked-designs.md#the-threads-of-linked-bodies">The threads of linked bodies</a>
+) with <code>bodies</code> (optional: of these bodies only)</td>
+					<td>threads on the bodies (thread features and tapped holes): <code>feature</code>, <code>name</code>, <code>body</code>, <code>face</code>, <code>standard</code>, <code>designation</code>, <code>class</code>, <code>right_handed</code>, <code>modeled</code>, <code>major_diameter</code>, <code>minor_diameter</code>, <code>pitch</code>, a multi-start thread&rsquo;s <code>starts</code> and <code>lead</code>, a tapped hole&rsquo;s thread along part of its wall its <code>depth</code> (mm from the hole&rsquo;s start: its offset and length, as the hole&rsquo;s callout gives it; the drawing sheet&rsquo;s hole callouts write it), and from the face <code>internal</code>, <code>radius</code>, <code>start</code>, <code>end</code> (points on the axis where the thread begins and ends; a cosmetic thread&rsquo;s end chamfers move them to where their cones meet the cylinder). A modelled thread whose crest lies on its face leaves pieces of the face between its grooves, and the face at the marker is measured. A modelled thread feature whose crest lies off its face (a class&rsquo;s diameters, a radial clearance) takes or covers all of the face along its part, leaving nothing of it (over the whole face) or only what lies outside the part, which does not show where the thread runs: it is listed with the face measured on the body before the feature, as long as the faces it made from it are on the body, and its end chamfers move <code>start</code> and <code>end</code> to where their cones meet the crest. A tapped hole&rsquo;s modelled thread whose crest lies off its wall (a radial clearance) is listed on the wall as the hole measured it before cutting the thread, as long as the thread&rsquo;s faces made from it are on the body. A tapped hole&rsquo;s cosmetic thread is listed on every copy of its wall too, whatever feature made the copy: a mirror or a pattern (of the hole, of faces or of bodies), a <code>move</code> with <code>copy</code> or a <code>derive</code> (so on a mirrored component&rsquo;s body too), through copies of copies (<code>F7:inst1(F3:hole0.wall)</code>): under the hole&rsquo;s <code>feature</code> with the copy&rsquo;s <code>body</code> and <code>face</code>, its size, class, hand and part as the hole&rsquo;s, measured on the copy&rsquo;s wall from the copy&rsquo;s start; a modelled one&rsquo;s copies are in the geometry and are not listed. A copy a pattern scales (a Size per Step&rsquo;s) is listed at the size it is built with: the size of the thread&rsquo;s series at or below its major diameter times the copy&rsquo;s factor (an M10 hole&rsquo;s copies at 90 %: M9x1.25, M8x1.25, M7x1), with that size&rsquo;s <code>designation</code>, diameters and <code>pitch</code>, a custom thread&rsquo;s major diameter times the factor at its pitch, named <code>&lt;major&gt;x&lt;pitch&gt;</code>; a thread with no size that small is not listed on that copy (the pattern makes no such copy of a hole). Copies that are not scaled are listed at the hole&rsquo;s size. Where a pattern steps the thread&rsquo;s length, its offset, its starts or a custom thread&rsquo;s major diameter or pitch for a copy of the hole, or a table pattern&rsquo;s row sets them, the copy is listed with those values, as its hole callout writes them. Every thread is listed where its body is after later moves and scales, at the size it has there (<a href="#the-thread-of-a-body-scaled-after-it">The thread of a body scaled after it</a>
+). A cosmetic thread feature is listed on the copies of its faces the same way (<code>F6:inst1(F4:side(c1))</code>): under the thread&rsquo;s <code>feature</code> with the copy&rsquo;s <code>body</code> and <code>face</code>, its size, class, hand, part and end chamfers as the thread&rsquo;s, measured on the copy from the copy&rsquo;s own end, for the copies of a mirror or pattern (a table pattern too, but for a row that leaves the thread out) whose features include the thread (or a mirror or pattern that does), of a mirror or pattern of bodies or faces after the thread, and of a <code>move</code> with <code>copy</code> or a <code>derive</code> after it (so on a mirrored component&rsquo;s body too), through copies of copies; a copy made without the thread (its feature mirrored alone, the body mirrored, moved or derived before the thread) is listed under no thread. A cosmetic thread feature that a pattern or mirror repeats alone is listed on each face it puts the thread on, a face at the place of the thread&rsquo;s own moved there (another hole of an earlier pattern of the plain hole), under the thread&rsquo;s <code>feature</code> with that face&rsquo;s <code>body</code> and <code>face</code>, and on the copies of those that a later mirror or pattern of bodies or faces makes. A copy that a thread feature threads itself (a hole&rsquo;s wall&rsquo;s too) is listed under that feature only, and so are the copies made of it after that feature. Copies are listed in the order of their names</td>
+			</tr>
+			<tr>
+					<td><code>thread_sizes</code></td>
+					<td><code>standard</code> (<code>iso_metric</code>, <code>unified</code>, <code>whitworth</code>, <code>npt</code>, <code>tyre_valve</code>, <code>forming_screw</code>, <code>trapezoidal</code>, <code>iso_taper</code>, <code>iso_parallel</code> or <code>custom</code>; all when left out)</td>
+					<td><code>standards</code>, ISO metric first, then Unified, Whitworth (bolt sizes, then the pipe sizes <code>G 1/4</code>), NPT, tyre valve, forming screw and trapezoidal threads (<code>Tr8x1.5</code>, the preferred pitch first), ISO 7-1&rsquo;s taper threads (<code>R</code>, <code>Rc</code>) and its parallel internal ones (<code>Rp</code>, <code>&quot;internal_only&quot;: true</code>: for holes only), and last <code>custom</code> (<code>&quot;custom&quot;: true</code>, no sizes and no classes; its size is given): <code>standard</code>, <code>title</code> (the thread type&rsquo;s name), <code>default</code> (true for ISO metric), <code>sizes</code> (smallest first: <code>size</code> as the table names it, <code>10</code>, <code>1/4</code>, <code>#10</code>; <code>major_diameter</code> mm; <code>designations</code>, the coarse pitch or UNC first, each one <code>thread</code> and <code>hole</code> accept; <code>&quot;pitch_required&quot;: true</code> where the standard has no coarse pitch, so that the size alone, <code>M65</code>, is no designation), <code>classes_external</code>, <code>classes_internal</code>, <code>default_class_external</code> (6g, 2A, Medium, Standard, 7e), <code>default_class_internal</code> (6H, 2B, Medium, Standard, 7H); a taper pipe thread&rsquo;s size also <code>tap_drill</code> (mm: the minor diameter of the internal thread its effective length into it, NPT&rsquo;s L2 and ISO 7-1&rsquo;s gauge length); a size whose designations name the side (ISO 7-1&rsquo;s taper threads) also <code>designations_external</code> (a shaft&rsquo;s: <code>R 1/4</code>) and <code>designations_internal</code> (a hole&rsquo;s: <code>Rc 1/4</code>)</td>
+			</tr>
+			<tr>
+					<td><code>thread_chamfer</code></td>
+					<td><code>designation</code>, <code>standard</code> (<code>iso_metric</code> when left out), <code>internal</code> (false when left out); for <code>custom</code> <code>major</code> and <code>pitch</code> instead of <code>designation</code>, and optionally the <code>diameters</code> of <a href="holes-machine-elements.md#a-custom-threads-own-profile-diameters">a profile of its own</a>
+</td>
+					<td>the size&rsquo;s default end chamfer (<a href="holes-machine-elements.md#thread">thread</a>
+): <code>diameter</code> (mm, from the size table), <code>angle</code> (45, degrees to the axis)</td>
+			</tr>
+			<tr>
+					<td><code>named_views</code></td>
+					<td></td>
+					<td>in the order added: <code>name</code>, <code>eye</code>, <code>target</code>, <code>up</code>, <code>perspective</code> (when true), <code>orthographic_faces</code> (when true), <code>height</code>, <code>display_state</code> (the <a href="app-and-agents.md#display-states">Display State</a>
+ the view brings, when set)</td>
+			</tr>
+			<tr>
+					<td><code>recompute_times</code></td>
+					<td></td>
+					<td>the features the last recompute evaluated (cache hits left out), in timeline order: <code>uid</code>, <code>name</code>, <code>type</code>, <code>ms</code> (wall time of its evaluation); and <code>ms</code>, their sum</td>
+			</tr>
+			<tr>
+					<td><code>changes_since_saved</code></td>
+					<td></td>
+					<td><code>known</code> (the state last marked saved is on the undo or redo stack, or is this one), <code>steps</code>: oldest first, the labels of the undo steps made since (<code>Change d3</code>), or <code>Undo &lt;label&gt;</code> for those undone since, leaving out those that changed only what is isolated; empty when nothing else changed or not known (never saved, a step dropped by a new command after undo)</td>
+			</tr>
+			<tr>
+					<td><code>report</code></td>
+					<td></td>
+					<td><code>timeline</code> and <code>bodies</code> with properties; with components also <code>components</code> and <code>instances</code> (with properties)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="scripts">Scripts<span class="hx:absolute hx:-mt-20" id="scripts"></span>
+    <a href="#scripts" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A step <code>{&quot;query&quot;: {&quot;query&quot;: &quot;report&quot;}}</code> (any query; a step with no <code>cmd</code>)
+asks the query of the document after the steps before it. Its answer is the
+step&rsquo;s: one of <code>run_script</code>&rsquo;s <code>results</code>, and in <code>mitcad-cli run --answers</code>&rsquo;s
+file. A refused query fails the script. So one opening of a design answers
+for several changes in turn:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_parameter&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;width&#34;</span>, <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#e6db74">&#34;24 mm&#34;</span>}, {<span style="color:#f92672">&#34;query&#34;</span>: {<span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;report&#34;</span>}}, {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;undo&#34;</span>},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_parameter&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;height&#34;</span>, <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#e6db74">&#34;6 mm&#34;</span>}, {<span style="color:#f92672">&#34;query&#34;</span>: {<span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;report&#34;</span>}}, {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;undo&#34;</span>}]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Tests: <code>core/model-tests/api/src/script_query_6052_tests.rs</code>.</p>
+<h3 data-hextra-search-id="commands--undo-revisions-and-the-saved-state">Commands &gt; Undo, revisions and the saved state<span class="hx:absolute hx:-mt-20" id="commands--undo-revisions-and-the-saved-state"></span>
+    <a href="#commands--undo-revisions-and-the-saved-state" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li>
+<p>The <code>document</code> query (<a href="core.md#queries">Queries</a>
+) gives the labels of
+the steps <code>undo</code> and <code>redo</code> would take (<code>undo</code>, <code>redo</code>; null for none,
+and while a design is edited in place for a step made before the mode),
+<code>redo_revision</code> (the revision of the state <code>redo</code> brings back, which no
+other state had: it tells two redo steps with the same label apart) and
+<code>undo_depth</code> (the number of undo steps). <code>pose_undo</code> and <code>pose_redo</code> tell
+of a drag&rsquo;s pose that the application&rsquo;s Undo or Redo takes first
+(<a href="assemblies.md#the-history-of-drag-poses">The history of drag poses</a>
+).</p>
+</li>
+<li>
+<p>Over MCP, <code>undo</code> and <code>redo</code> run alone, not in a <code>model_command</code> array.</p>
+</li>
+<li>
+<p>Classes (<a href="core.md#classes-of-commands-and-queries">Classes of commands and queries</a>
+):
+<code>undo</code>, <code>redo</code> and <code>merge_undo</code> are model commands; <code>undo</code> or <code>redo</code> is
+file IO when the state it restores has a sketch text whose font file
+is not stored in the design (computing it reads the font). <code>mark_saved</code>
+is file IO; <code>begin_command</code>, <code>restore_command</code> and <code>discard_command</code>
+are internal (the application&rsquo;s own).</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="sketch-commands--paste-a-sketch-as-a-new-sketch">Sketch commands &gt; Paste a sketch as a new sketch<span class="hx:absolute hx:-mt-20" id="sketch-commands--paste-a-sketch-as-a-new-sketch"></span>
+    <a href="#sketch-commands--paste-a-sketch-as-a-new-sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>paste_sketch</code> copies a planar sketch and pastes it as a sketch of its
+own, which Redefine Sketch Plane can then move to another plane while
+the source stays where it is:</p>
+<ul>
+<li><strong>One undo step:</strong> <code>undo</code> takes the copy and its parameters away,
+<code>redo</code> brings them back.</li>
+</ul>
+<h2 data-hextra-search-id="open-ends-of-profile-curves">Open ends of profile curves<span class="hx:absolute hx:-mt-20" id="open-ends-of-profile-curves"></span>
+    <a href="#open-ends-of-profile-curves" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Example: a slot of two lines and two arcs whose upper line stops 0.1 mm
+short of its arc, and two lines on their own, has six open ends: the
+line&rsquo;s end, the arc&rsquo;s end, and the four ends of the two lines. Dragging
+the line&rsquo;s end onto the arc&rsquo;s (<code>sketch.drag</code>) leaves four, and the slot&rsquo;s
+region is there; <code>undo</code> gives six again.</p>
+<h2 data-hextra-search-id="ends-touching-a-curve-unattached">Ends touching a curve unattached<span class="hx:absolute hx:-mt-20" id="ends-touching-a-curve-unattached"></span>
+    <a href="#ends-touching-a-curve-unattached" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Example: two lines from one point, and an arc about it that ends on both
+with a <code>coincident</code> at one end only: <code>open_ends</code> has the lines&rsquo; two far
+ends, <code>touching_ends</code> the arc&rsquo;s other end. With a <code>coincident</code> there too it
+is empty; <code>undo</code> brings the end back, and dragged off the line the end is in
+<code>open_ends</code> instead.</p>
+<h3 data-hextra-search-id="assembly-poses-and-positions--assembly-pose">Assembly poses and positions &gt; Assembly Pose<span class="hx:absolute hx:-mt-20" id="assembly-poses-and-positions--assembly-pose"></span>
+    <a href="#assembly-poses-and-positions--assembly-pose" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><strong>Not the design:</strong> a pose is no undo step and no timeline feature, no
+file keeps it, and the design stays saved (<code>modified</code> false). <code>undo</code> and
+<code>redo</code> keep the poses as they are, but for what their own step did to
+them: a component whose deletion is undone comes back where it was posed,
+and an undone <code>drag_occurrence</code> gives back the pose it took. The poses
+drags gave have a history of their own
+(<a href="#the-history-of-drag-poses">The history of drag poses</a>
+). The occurrence&rsquo;s own placement
+(<code>transform</code>, what the file keeps) stays. Each command recomputes the
+design from the start with the poses and gives it a new revision; a
+cancelled recompute puts the poses back.</li>
+</ul>
+<h2 data-hextra-search-id="the-history-of-drag-poses">The history of drag poses<span class="hx:absolute hx:-mt-20" id="the-history-of-drag-poses"></span>
+    <a href="#the-history-of-drag-poses" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>pose_occurrences</code> poses several components by one motion, a drag&rsquo;s release,
+and records it: <code>undo_pose</code> and <code>redo_pose</code> take such drags back and make
+them again one by one, as many as there were. The application&rsquo;s Undo and
+Redo run them in the order the drags were made in among the design&rsquo;s steps.
+It is no step of the design&rsquo;s undo: <code>undo</code>, <code>redo</code>, <code>undo_depth</code>, <code>modified</code>
+and the timeline do not see it, no file keeps it, and each document has its
+own.</p>
+<ul>
+<li><strong>Which comes next.</strong> The <code>document</code> query has <code>pose_undo</code>, the number of
+the drag that comes before the step <code>undo</code> would take, only while there is
+one, and <code>pose_redo</code> for Redo. While it has it, <code>undo_pose</code> is next, else
+<code>undo</code>; <code>undo_pose</code> does nothing while a step of the design is newer.</li>
+</ul>
+<h2 data-hextra-search-id="remove-component-remove_component">Remove Component: remove_component<span class="hx:absolute hx:-mt-20" id="remove-component-remove_component"></span>
+    <a href="#remove-component-remove_component" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Back again.</strong> Which placements are ended follows from the features
+before the marker that are not suppressed: with the marker before the
+feature, with it suppressed or deleted, and after <code>undo</code>, the placement is
+back as it was.</li>
+</ul>
+<h2 data-hextra-search-id="simulation-whose-results-they-are">Simulation: whose results they are<span class="hx:absolute hx:-mt-20" id="simulation-whose-results-they-are"></span>
+    <a href="#simulation-whose-results-they-are" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The session keeps results by the study they were solved for, not by its
+name: the results of every kind of study, the load steps of a nonlinear
+study while it is solved, the mesh of <code>mesh_simulation_study</code> and
+the range of <code>solve_simulation_range</code>. <code>simulation_studies</code> gives each study&rsquo;s
+<code>identity</code>, a whole number:</p>
+<ul>
+<li>
+<p>It is given when the study is added, copied or read from a file, stays
+through <code>edit_simulation_study</code> (<code>new_name</code> too), <code>undo</code> and <code>redo</code>, and is
+given to no other study of the session. No file has it: a design opened
+again has other numbers.</p>
+</li>
+<li>
+<p>A study added under a deleted study&rsquo;s name has another <code>identity</code> and none
+of the deleted one&rsquo;s results; <code>undo</code> brings those back with their study. A
+solve that ends after its study was deleted leaves its results to that one.</p>
+</li>
+</ul>
+<h4 data-hextra-search-id="2d-drafting--the-command-line-as-a-json-command--drafting_command_line">2D drafting &gt; The command line as a JSON command &gt; <code>drafting_command_line</code><span class="hx:absolute hx:-mt-20" id="2d-drafting--the-command-line-as-a-json-command--drafting_command_line"></span>
+    <a href="#2d-drafting--the-command-line-as-a-json-command--drafting_command_line" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><ul>
+<li>Answer: the response of &ldquo;The command line&rdquo; (<code>command</code>, <code>outer</code>,
+<code>prompt</code>, <code>message</code>, <code>ended</code>) with <code>drawing</code> and, when a command ended
+having changed the drawing, <code>undo</code>, the label of its step.</li>
+</ul>
+<h3 data-hextra-search-id="2d-drafting--command-line-history-undo-and-variables">2D drafting &gt; Command line history, Undo and variables<span class="hx:absolute hx:-mt-20" id="2d-drafting--command-line-history-undo-and-variables"></span>
+    <a href="#2d-drafting--command-line-history-undo-and-variables" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>U, Undo and Redo typed</strong> with no command running ask the caller&rsquo;s undo
+stack and change nothing themselves: the response&rsquo;s <code>undo_request</code> is
+<code>{&quot;action&quot;: &quot;undo&quot;, &quot;steps&quot;: n}</code> (run <code>undo</code> n times) or <code>{&quot;action&quot;: &quot;redo&quot;}</code> (run <code>redo</code> once); the app runs its Undo and Redo, an MCP or
+CLI client the commands. Before each input the command line is told the
+design&rsquo;s undo depth and whether Redo has a step.</p>
+<ul>
+<li><strong>Undo</strong> (<code>undo</code>): <em>Number of commands to undo</em> &lt;1&gt; (at most the steps
+there are; a number below 1 or not whole is refused), with the options
+<em>Mark</em> (keeps the undo depth now as a mark, for this session) and
+<em>Back</em> (back to the last mark, which goes; with no mark, <em>No mark is
+set: undo everything?</em> Yes or No). A mark deeper than the stack is
+later goes.</li>
+</ul>
+<h2 data-hextra-search-id="2d-drafting-quick-select-and-image-adjust">2D drafting: Quick Select and Image Adjust<span class="hx:absolute hx:-mt-20" id="2d-drafting-quick-select-and-image-adjust"></span>
+    <a href="#2d-drafting-quick-select-and-image-adjust" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The Drawing workspace offers Quick Select and Image Adjust as dialogs
+too (app/COMMANDS.md &ldquo;2D drafting: Quick Select and Image
+Adjust&rdquo;); they run the same commands as the command line&rsquo;s <code>qselect</code>,
+<code>imageadjust</code> and <code>pdfadjust</code>:</p>
+<ul>
+<li><strong>Image Adjust</strong> changes the selected images or PDF underlays with
+<code>drafting_adjust_image</code> while its values change (the view shows them at
+once), then merges those steps into one with <code>merge_undo</code>; Cancel takes
+them back with <code>undo</code> (<code>keep_redo</code> false).</li>
+</ul>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

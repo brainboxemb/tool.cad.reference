@@ -1,0 +1,51 @@
+[
+  {
+    "brief": false,
+    "command": "rename_feature",
+    "path": "Commands > Timeline and parameters",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Renames a feature. Its reference: model_reference {\"command\": \"rename_feature\"}.",
+      "examples": [
+        {
+          "cmd": "rename_feature",
+          "name": "Base",
+          "uid": "F2"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "rename_feature"
+        },
+        "name": {
+          "description": "Its new name",
+          "minLength": 1,
+          "type": "string"
+        },
+        "uid": {
+          "description": "The feature",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "uid",
+        "name"
+      ],
+      "title": "rename_feature",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Timeline and parameters",
+    "sections": [],
+    "text": "Commands > Timeline and parameters\n\n| Command | Fields | Result |\n|---|---|---|\n| `rename_feature` | `uid`, `name` | |\n\n#### Commands > Timeline and parameters > Feature names are not unique\n\nFeatures may share a name: a sketch and the extrude made from it can both\nbe named `Holder` (`add_feature`, `sketch.create` and `rename_feature`\ntake a name in use; an empty name is refused). Default names\n(`Extrude3`) skip the names in use. The model's own references,\nthe timeline and the application go by uid; other names are unique\n(bodies, components, parameters, annotations, drawings).\n\n## The name a feature takes by default\n\n`edit_feature` with **`name`** renames the feature in the edit's undo step\n(`Edit Base plate`), also when the definition stays as it was; a name given\nwins over `follow_kind`. The rules are `rename_feature`'s ([Feature names\nare not unique](#feature-names-are-not-unique)).\n",
+    "truncated": false
+  }
+]

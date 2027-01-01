@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Changes the note or the limits of an accepted overlap; what was accepted stays as measured. One undo step unless nothing changes. Result: accepted. Its reference: model_reference {\"command\": \"edit_accepted_overlap\"}.",
+  "examples": [
+    {
+      "cmd": "edit_accepted_overlap",
+      "depth_limit": 0.05,
+      "id": 1
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "edit_accepted_overlap"
+    },
+    "depth_limit": {
+      "description": "How much deeper it may get, mm (default 0.01)",
+      "minimum": 0,
+      "type": "number"
+    },
+    "id": {
+      "description": "Its id in the interference query's accepted",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "note": {
+      "description": "Why the overlap is meant",
+      "type": "string"
+    },
+    "volume_limit": {
+      "description": "How much larger the overlap may get before the check tells it again, percent of the accepted volume (default 10)",
+      "minimum": 0,
+      "type": "number"
+    }
+  },
+  "required": [
+    "cmd",
+    "id"
+  ],
+  "title": "edit_accepted_overlap",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

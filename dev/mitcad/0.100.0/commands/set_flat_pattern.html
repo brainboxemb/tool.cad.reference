@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>set_flat_pattern – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Commands &gt; set_flat_pattern
+Schema-only JSON Native command JSON Schema Creates or changes a sheet-metal body’s Flat Pattern; a field left out keeps its setting (a new one needs stationary). Its reference: model_reference {“command”: “set_flat_pattern”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+Field Type Required here Description Constraints body string Yes The sheet-metal body (its uid, F2.b0) pattern: &#34;^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$&#34; cmd &#34;set_flat_pattern&#34; Yes face string | null No A lofted flange’s or contour roll’s own sheet: the face picked as the Fixed Face (a face name of either body), which the blank is laid in the plane of; null clears it reference_side string No The material side the drawing looks at, from outside the sheet; the other side mirrors it default: &#34;front&#34;; enum: [&#34;front&#34;, &#34;back&#34;] shown boolean No The view shows the developed solid in place of the body stationary object No The panel that stays fixed and gives the 2D frame (as the sheet query names panels) x_axis object No The 2D x axis: the fixed panel’s own material x axis Structure: stationary feature — string (required in this object): The sheet feature (F3) slot — integer (required in this object): The panel’s number in it; minimum: 0 Structure: x_axis type — &#34;panel_x&#34; (required in this object) Upstream examples (not replay-verified) [ { &#34;body&#34;: &#34;F3.b0&#34;, &#34;cmd&#34;: &#34;set_flat_pattern&#34;, &#34;reference_side&#34;: &#34;front&#34;, &#34;stationary&#34;: { &#34;feature&#34;: &#34;F3&#34;, &#34;slot&#34;: 0 } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Creates or changes a sheet-metal body&#39;s Flat Pattern; a field left out keeps its setting (a new one needs stationary). Its reference: model_reference {\&#34;command\&#34;: \&#34;set_flat_pattern\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;body&#34;: &#34;F3.b0&#34;, &#34;cmd&#34;: &#34;set_flat_pattern&#34;, &#34;reference_side&#34;: &#34;front&#34;, &#34;stationary&#34;: { &#34;feature&#34;: &#34;F3&#34;, &#34;slot&#34;: 0 } } ], &#34;properties&#34;: { &#34;body&#34;: { &#34;description&#34;: &#34;The sheet-metal body (its uid, F2.b0)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;set_flat_pattern&#34; }, &#34;face&#34;: { &#34;description&#34;: &#34;A lofted flange&#39;s or contour roll&#39;s own sheet: the face picked as the Fixed Face (a face name of either body), which the blank is laid in the plane of; null clears it&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;reference_side&#34;: { &#34;default&#34;: &#34;front&#34;, &#34;description&#34;: &#34;The material side the drawing looks at, from outside the sheet; the other side mirrors it&#34;, &#34;enum&#34;: [ &#34;front&#34;, &#34;back&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;shown&#34;: { &#34;description&#34;: &#34;The view shows the developed solid in place of the body&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;stationary&#34;: { &#34;description&#34;: &#34;The panel that stays fixed and gives the 2D frame (as the sheet query names panels)&#34;, &#34;properties&#34;: { &#34;feature&#34;: { &#34;description&#34;: &#34;The sheet feature (F3)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;slot&#34;: { &#34;description&#34;: &#34;The panel&#39;s number in it&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; } }, &#34;required&#34;: [ &#34;feature&#34;, &#34;slot&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;x_axis&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The 2D x axis: the fixed panel&#39;s own material x axis&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;const&#34;: &#34;panel_x&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;body&#34; ], &#34;title&#34;: &#34;set_flat_pattern&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;}, or inside a text as {\&#34;ref\&#34;: \&#34;&lt;a.part&gt;:mount(end_b)\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.100.0/commands/set_flat_pattern.html" itemprop="url" />
+
+<meta property="og:title" content="set_flat_pattern">
+<meta
+  property="og:description"
+  content="
+    
+      Commands · headless MCP
+Native JSON
+
+Commands &gt; set_flat_pattern
+Schema-only JSON
+
+Native command JSON Schema
+    Creates or changes a sheet-metal body&rsquo;s Flat Pattern; a field left out keeps its setting (a new one needs stationary). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;set_flat_pattern&rdquo;}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description
+					Constraints
+			
+	
+	
+			
+					body
+					string
+					Yes
+					The sheet-metal body (its uid, F2.b0)
+					pattern: &quot;^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$&quot;
+			
+			
+					cmd
+					&quot;set_flat_pattern&quot;
+					Yes
+					
+					
+			
+			
+					face
+					string | null
+					No
+					A lofted flange&rsquo;s or contour roll&rsquo;s own sheet: the face picked as the Fixed Face (a face name of either body), which the blank is laid in the plane of; null clears it
+					
+			
+			
+					reference_side
+					string
+					No
+					The material side the drawing looks at, from outside the sheet; the other side mirrors it
+					default: &quot;front&quot;; enum: [&quot;front&quot;, &quot;back&quot;]
+			
+			
+					shown
+					boolean
+					No
+					The view shows the developed solid in place of the body
+					
+			
+			
+					stationary
+					object
+					No
+					The panel that stays fixed and gives the 2D frame (as the sheet query names panels)
+					
+			
+			
+					x_axis
+					object
+					No
+					The 2D x axis: the fixed panel&rsquo;s own material x axis
+					
+			
+	
+
+Structure: stationary
+    
+feature — string (required in this object): The sheet feature (F3)
+slot — integer (required in this object): The panel&rsquo;s number in it; minimum: 0
+
+Structure: x_axis
+    
+type — &quot;panel_x&quot; (required in this object)
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;body&#34;: &#34;F3.b0&#34;,
+    &#34;cmd&#34;: &#34;set_flat_pattern&#34;,
+    &#34;reference_side&#34;: &#34;front&#34;,
+    &#34;stationary&#34;: {
+      &#34;feature&#34;: &#34;F3&#34;,
+      &#34;slot&#34;: 0
+    }
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Creates or changes a sheet-metal body&#39;s Flat Pattern; a field left out keeps its setting (a new one needs stationary). Its reference: model_reference {\&#34;command\&#34;: \&#34;set_flat_pattern\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;body&#34;: &#34;F3.b0&#34;,
+      &#34;cmd&#34;: &#34;set_flat_pattern&#34;,
+      &#34;reference_side&#34;: &#34;front&#34;,
+      &#34;stationary&#34;: {
+        &#34;feature&#34;: &#34;F3&#34;,
+        &#34;slot&#34;: 0
+      }
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;body&#34;: {
+      &#34;description&#34;: &#34;The sheet-metal body (its uid, F2.b0)&#34;,
+      &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;set_flat_pattern&#34;
+    },
+    &#34;face&#34;: {
+      &#34;description&#34;: &#34;A lofted flange&#39;s or contour roll&#39;s own sheet: the face picked as the Fixed Face (a face name of either body), which the blank is laid in the plane of; null clears it&#34;,
+      &#34;type&#34;: [
+        &#34;string&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;reference_side&#34;: {
+      &#34;default&#34;: &#34;front&#34;,
+      &#34;description&#34;: &#34;The material side the drawing looks at, from outside the sheet; the other side mirrors it&#34;,
+      &#34;enum&#34;: [
+        &#34;front&#34;,
+        &#34;back&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;shown&#34;: {
+      &#34;description&#34;: &#34;The view shows the developed solid in place of the body&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;stationary&#34;: {
+      &#34;description&#34;: &#34;The panel that stays fixed and gives the 2D frame (as the sheet query names panels)&#34;,
+      &#34;properties&#34;: {
+        &#34;feature&#34;: {
+          &#34;description&#34;: &#34;The sheet feature (F3)&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;slot&#34;: {
+          &#34;description&#34;: &#34;The panel&#39;s number in it&#34;,
+          &#34;minimum&#34;: 0,
+          &#34;type&#34;: &#34;integer&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;feature&#34;,
+        &#34;slot&#34;
+      ],
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;x_axis&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The 2D x axis: the fixed panel&#39;s own material x axis&#34;,
+      &#34;properties&#34;: {
+        &#34;type&#34;: {
+          &#34;const&#34;: &#34;panel_x&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;type&#34;
+      ],
+      &#34;type&#34;: &#34;object&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;body&#34;
+  ],
+  &#34;title&#34;: &#34;set_flat_pattern&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;}, or inside a text as {\&#34;ref\&#34;: \&#34;&lt;a.part&gt;:mount(end_b)\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.100.0/commands/set_flat_pattern.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="set_flat_pattern">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Commands &gt; set_flat_pattern
+Schema-only JSON Native command JSON Schema Creates or changes a sheet-metal body’s Flat Pattern; a field left out keeps its setting (a new one needs stationary). Its reference: model_reference {“command”: “set_flat_pattern”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+Field Type Required here Description Constraints body string Yes The sheet-metal body (its uid, F2.b0) pattern: &#34;^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$&#34; cmd &#34;set_flat_pattern&#34; Yes face string | null No A lofted flange’s or contour roll’s own sheet: the face picked as the Fixed Face (a face name of either body), which the blank is laid in the plane of; null clears it reference_side string No The material side the drawing looks at, from outside the sheet; the other side mirrors it default: &#34;front&#34;; enum: [&#34;front&#34;, &#34;back&#34;] shown boolean No The view shows the developed solid in place of the body stationary object No The panel that stays fixed and gives the 2D frame (as the sheet query names panels) x_axis object No The 2D x axis: the fixed panel’s own material x axis Structure: stationary feature — string (required in this object): The sheet feature (F3) slot — integer (required in this object): The panel’s number in it; minimum: 0 Structure: x_axis type — &#34;panel_x&#34; (required in this object) Upstream examples (not replay-verified) [ { &#34;body&#34;: &#34;F3.b0&#34;, &#34;cmd&#34;: &#34;set_flat_pattern&#34;, &#34;reference_side&#34;: &#34;front&#34;, &#34;stationary&#34;: { &#34;feature&#34;: &#34;F3&#34;, &#34;slot&#34;: 0 } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Creates or changes a sheet-metal body&#39;s Flat Pattern; a field left out keeps its setting (a new one needs stationary). Its reference: model_reference {\&#34;command\&#34;: \&#34;set_flat_pattern\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;body&#34;: &#34;F3.b0&#34;, &#34;cmd&#34;: &#34;set_flat_pattern&#34;, &#34;reference_side&#34;: &#34;front&#34;, &#34;stationary&#34;: { &#34;feature&#34;: &#34;F3&#34;, &#34;slot&#34;: 0 } } ], &#34;properties&#34;: { &#34;body&#34;: { &#34;description&#34;: &#34;The sheet-metal body (its uid, F2.b0)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;set_flat_pattern&#34; }, &#34;face&#34;: { &#34;description&#34;: &#34;A lofted flange&#39;s or contour roll&#39;s own sheet: the face picked as the Fixed Face (a face name of either body), which the blank is laid in the plane of; null clears it&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;reference_side&#34;: { &#34;default&#34;: &#34;front&#34;, &#34;description&#34;: &#34;The material side the drawing looks at, from outside the sheet; the other side mirrors it&#34;, &#34;enum&#34;: [ &#34;front&#34;, &#34;back&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;shown&#34;: { &#34;description&#34;: &#34;The view shows the developed solid in place of the body&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;stationary&#34;: { &#34;description&#34;: &#34;The panel that stays fixed and gives the 2D frame (as the sheet query names panels)&#34;, &#34;properties&#34;: { &#34;feature&#34;: { &#34;description&#34;: &#34;The sheet feature (F3)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;slot&#34;: { &#34;description&#34;: &#34;The panel&#39;s number in it&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; } }, &#34;required&#34;: [ &#34;feature&#34;, &#34;slot&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;x_axis&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The 2D x axis: the fixed panel&#39;s own material x axis&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;const&#34;: &#34;panel_x&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;body&#34; ], &#34;title&#34;: &#34;set_flat_pattern&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;}, or inside a text as {\&#34;ref\&#34;: \&#34;&lt;a.part&gt;:mount(end_b)\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="2323">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="set_flat_pattern">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Commands &gt; set_flat_pattern
+Schema-only JSON Native command JSON Schema Creates or changes a sheet-metal body’s Flat Pattern; a field left out keeps its setting (a new one needs stationary). Its reference: model_reference {“command”: “set_flat_pattern”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+Field Type Required here Description Constraints body string Yes The sheet-metal body (its uid, F2.b0) pattern: &#34;^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$&#34; cmd &#34;set_flat_pattern&#34; Yes face string | null No A lofted flange’s or contour roll’s own sheet: the face picked as the Fixed Face (a face name of either body), which the blank is laid in the plane of; null clears it reference_side string No The material side the drawing looks at, from outside the sheet; the other side mirrors it default: &#34;front&#34;; enum: [&#34;front&#34;, &#34;back&#34;] shown boolean No The view shows the developed solid in place of the body stationary object No The panel that stays fixed and gives the 2D frame (as the sheet query names panels) x_axis object No The 2D x axis: the fixed panel’s own material x axis Structure: stationary feature — string (required in this object): The sheet feature (F3) slot — integer (required in this object): The panel’s number in it; minimum: 0 Structure: x_axis type — &#34;panel_x&#34; (required in this object) Upstream examples (not replay-verified) [ { &#34;body&#34;: &#34;F3.b0&#34;, &#34;cmd&#34;: &#34;set_flat_pattern&#34;, &#34;reference_side&#34;: &#34;front&#34;, &#34;stationary&#34;: { &#34;feature&#34;: &#34;F3&#34;, &#34;slot&#34;: 0 } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Creates or changes a sheet-metal body&#39;s Flat Pattern; a field left out keeps its setting (a new one needs stationary). Its reference: model_reference {\&#34;command\&#34;: \&#34;set_flat_pattern\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;body&#34;: &#34;F3.b0&#34;, &#34;cmd&#34;: &#34;set_flat_pattern&#34;, &#34;reference_side&#34;: &#34;front&#34;, &#34;stationary&#34;: { &#34;feature&#34;: &#34;F3&#34;, &#34;slot&#34;: 0 } } ], &#34;properties&#34;: { &#34;body&#34;: { &#34;description&#34;: &#34;The sheet-metal body (its uid, F2.b0)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;set_flat_pattern&#34; }, &#34;face&#34;: { &#34;description&#34;: &#34;A lofted flange&#39;s or contour roll&#39;s own sheet: the face picked as the Fixed Face (a face name of either body), which the blank is laid in the plane of; null clears it&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;reference_side&#34;: { &#34;default&#34;: &#34;front&#34;, &#34;description&#34;: &#34;The material side the drawing looks at, from outside the sheet; the other side mirrors it&#34;, &#34;enum&#34;: [ &#34;front&#34;, &#34;back&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;shown&#34;: { &#34;description&#34;: &#34;The view shows the developed solid in place of the body&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;stationary&#34;: { &#34;description&#34;: &#34;The panel that stays fixed and gives the 2D frame (as the sheet query names panels)&#34;, &#34;properties&#34;: { &#34;feature&#34;: { &#34;description&#34;: &#34;The sheet feature (F3)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;slot&#34;: { &#34;description&#34;: &#34;The panel&#39;s number in it&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; } }, &#34;required&#34;: [ &#34;feature&#34;, &#34;slot&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;x_axis&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The 2D x axis: the fixed panel&#39;s own material x axis&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;const&#34;: &#34;panel_x&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;body&#34; ], &#34;title&#34;: &#34;set_flat_pattern&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;}, or inside a text as {\&#34;ref\&#34;: \&#34;&lt;a.part&gt;:mount(end_b)\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.100.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.100.0/" aria-current="true">0.100.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-commands" aria-current="true"><span>commands</span><small>662</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-features"><span>features</span><small>182</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-queries"><span>queries</span><small>405</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.100.0/">0.100.0</a></nav>
+  <h1>set_flat_pattern</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.100.0/commands/set_flat_pattern.json">Native JSON</a>
+</p>
+<p>Commands &gt; set_flat_pattern</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.100.0/schemas/set_flat_pattern.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Creates or changes a sheet-metal body&rsquo;s Flat Pattern; a field left out keeps its setting (a new one needs stationary). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;set_flat_pattern&rdquo;}.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>body</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The sheet-metal body (its uid, F2.b0)</td>
+					<td>pattern: <code>&quot;^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;set_flat_pattern&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>face</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>A lofted flange&rsquo;s or contour roll&rsquo;s own sheet: the face picked as the Fixed Face (a face name of either body), which the blank is laid in the plane of; null clears it</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>reference_side</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The material side the drawing looks at, from outside the sheet; the other side mirrors it</td>
+					<td>default: <code>&quot;front&quot;</code>; enum: <code>[&quot;front&quot;, &quot;back&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>shown</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>The view shows the developed solid in place of the body</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>stationary</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>The panel that stays fixed and gives the 2D frame (as the sheet query names panels)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>x_axis</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>The 2D x axis: the fixed panel&rsquo;s own material x axis</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-stationary">Structure: <code>stationary</code><span class="hx:absolute hx:-mt-20" id="structure-stationary"></span>
+    <a href="#structure-stationary" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>feature</code> — <code>string</code> (required in this object): The sheet feature (F3)</li>
+<li><code>slot</code> — <code>integer</code> (required in this object): The panel&rsquo;s number in it; minimum: <code>0</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-x_axis">Structure: <code>x_axis</code><span class="hx:absolute hx:-mt-20" id="structure-x_axis"></span>
+    <a href="#structure-x_axis" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>type</code> — <code>&quot;panel_x&quot;</code> (required in this object)</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F3.b0&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_flat_pattern&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;reference_side&#34;</span>: <span style="color:#e6db74">&#34;front&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;stationary&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;feature&#34;</span>: <span style="color:#e6db74">&#34;F3&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;slot&#34;</span>: <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Creates or changes a sheet-metal body&#39;s Flat Pattern; a field left out keeps its setting (a new one needs stationary). Its reference: model_reference {\&#34;command\&#34;: \&#34;set_flat_pattern\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F3.b0&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_flat_pattern&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;reference_side&#34;</span>: <span style="color:#e6db74">&#34;front&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;stationary&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;feature&#34;</span>: <span style="color:#e6db74">&#34;F3&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;slot&#34;</span>: <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The sheet-metal body (its uid, F2.b0)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;set_flat_pattern&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;face&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A lofted flange&#39;s or contour roll&#39;s own sheet: the face picked as the Fixed Face (a face name of either body), which the blank is laid in the plane of; null clears it&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;reference_side&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#e6db74">&#34;front&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The material side the drawing looks at, from outside the sheet; the other side mirrors it&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;front&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;back&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;shown&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The view shows the developed solid in place of the body&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;stationary&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The panel that stays fixed and gives the 2D frame (as the sheet query names panels)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;feature&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The sheet feature (F3)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;slot&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The panel&#39;s number in it&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;feature&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;slot&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;x_axis&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The 2D x axis: the fixed panel&#39;s own material x axis&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;panel_x&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;type&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;body&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;set_flat_pattern&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;}, or inside a text as {\&#34;ref\&#34;: \&#34;&lt;a.part&gt;:mount(end_b)\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="set_flat_pattern">set_flat_pattern<span class="hx:absolute hx:-mt-20" id="set_flat_pattern"></span>
+    <a href="#set_flat_pattern" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Creates or changes a sheet-metal body&rsquo;s Flat Pattern item
+(<a href="#flat-pattern-items">Flat Pattern items</a>
+). An MCP model command.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_flat_pattern&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;stationary&#34;</span>:{<span style="color:#f92672">&#34;feature&#34;</span>:<span style="color:#e6db74">&#34;F3&#34;</span>,<span style="color:#f92672">&#34;slot&#34;</span>:<span style="color:#ae81ff">0</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;x_axis&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;panel_x&#34;</span>},<span style="color:#f92672">&#34;reference_side&#34;</span>:<span style="color:#e6db74">&#34;front&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_flat_pattern&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;shown&#34;</span>:<span style="color:#66d9ef">true</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Arguments: <code>body</code> (uid or name), and any of <code>stationary</code> (the fixed panel),
+<code>x_axis</code> (<code>{&quot;type&quot;:&quot;panel_x&quot;}</code>), <code>reference_side</code> (<code>front</code> or <code>back</code>, Seen
+From) and <code>shown</code> (show the developed solid in place of the folded body).
+Omitted fields keep their previous values; a new item fixes the body&rsquo;s first
+panel, the panel&rsquo;s own x axis and the front side, and is not shown. Where the
+fixed panel&rsquo;s feature gives the sheet no panel any more, a <code>set_flat_pattern</code>
+without <code>stationary</code> fixes the sheet&rsquo;s first panel. A call that gives
+<code>stationary</code>, <code>x_axis</code> or <code>reference_side</code> (Edit Flat Pattern&rsquo;s OK) gives the
+item the frame of the Seen From side (<code>seen_side</code>) and moves what its drawings'
+Flat Pattern views keep with the blank in the same undo step; one that gives
+only <code>shown</code> (Show Flat Pattern) keeps the frame and carries nothing
+(<a href="#seen-from-and-the-drawings-frame">Seen From and the drawing&rsquo;s frame</a>
+).
+On a lofted flange&rsquo;s or a contour roll&rsquo;s sheet, <code>face</code> (a face name) is the
+face picked as the Fixed Face: the blank lies in the plane touching it (see
+<a href="#the-flat-pattern-by-the-picked-face">The Flat Pattern by the picked face</a>
+);
+a call with <code>stationary</code> and no <code>face</code> drops the face kept, one with neither
+keeps it.</p>
+<p>Setting the same values again is no undo step; each change is one undo step
+(<code>Edit Flat Pattern</code>, or <code>Show Flat Pattern</code> / <code>Show Folded Body</code> for <code>shown</code>)
+that recomputes nothing. Refused for a body that has no sheet state at the
+marker and for a panel the sheet does not have. The refusals a person reads
+name the body as the browser does, never by its uid (<code>the chosen fixed panel is not a panel of Bracket</code>).</p>
+<p>Code: <code>core/model/src/document/flat_patterns.rs</code> (<code>set_flat_pattern</code>),
+<code>core/model-api/src/lib.rs</code> (<code>set_flat_pattern</code>).</p>
+<h3 data-hextra-search-id="feature-definitions--sheet_punch">Feature definitions &gt; sheet_punch<span class="hx:absolute hx:-mt-20" id="feature-definitions--sheet_punch"></span>
+    <a href="#feature-definitions--sheet_punch" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>The Flat Pattern.</strong> The Flat Pattern keeps the blank flat and lists the
+forms (the <code>forms</code> of <a href="#flat_pattern">flat_pattern</a>
+); the DXF draws them on
+the layer <code>FORM</code>, as <code>flat</code> says. A
+component&rsquo;s form draws its <code>outline</code> as <code>formed</code> (its footprint when it has
+no outline); <code>mark</code> is a cross of half its reach, at most 2.5 mm a side, as
+for the built-in forms. A sheet without forms has no <code>FORM</code> layer and an
+empty <code>forms</code>. A sheet shown flat (<code>set_flat_pattern</code> with <code>shown</code>) shows
+its forms as each punch&rsquo;s <code>flat</code> says: the application draws
+<code>flat_pattern</code>&rsquo;s <code>forms</code> on the pattern&rsquo;s viewed surface (<code>frame</code>), as the
+DXF&rsquo;s layer <code>FORM</code> does.</p>
+<h3 data-hextra-search-id="flat-pattern--seen-from-and-the-drawings-frame">Flat Pattern &gt; Seen From and the drawing&rsquo;s frame<span class="hx:absolute hx:-mt-20" id="flat-pattern--seen-from-and-the-drawings-frame"></span>
+    <a href="#flat-pattern--seen-from-and-the-drawings-frame" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Code: <code>core/model/src/sheet/flat.rs</code> (<code>FlatPatternDef::seen_side</code>,
+<code>FlatPatternDef::keeps_frame</code>, <code>mirrors_chart</code>, the frame in <code>evaluate</code>),
+<code>core/model/src/document/flat_patterns.rs</code> (<code>set_flat_pattern</code>,
+<code>flat_settings</code>), <code>core/model/src/file/v2.rs</code> (<code>FlatPatternIn</code>),
+<code>core/model-api/src/drawing_annotations/flat_flip.rs</code>
+(<code>FlatFlipOps::fixed_panel_moves</code>), <code>core/model-api/src/cut_sheets.rs</code>,
+<code>core/model-api/src/sheet_process.rs</code>. Tests:
+<code>core/model-api/src/drawing_annotations/flat_flip_views_4967_tests.rs</code>
+(mock kernel: a Face seen from its front below and from its back above; an
+item without <code>seen_side</code> keeps its frame, Show keeps it, Edit Flat Pattern
+gives the frame of the side and carries a drawn line and a detail mirrored,
+undo and redo; turned to its back it keeps its picture; projected and section
+views of a Flat Pattern view refused), <code>sheet_flat_tests</code>,
+<code>flat_pattern_view_tests</code>, <code>flat_pattern_flip_4696_tests</code>, and
+<code>cli.drawing_flat_pattern_fixed_panel</code> (OCCT: an L with a Face and a Flange,
+each panel fixed, from each side: the frame on the named surface, its normal
+away from the material, the Face&rsquo;s chart the same way round in both blanks;
+the Flat Pattern view&rsquo;s detail, circle and line following the Flange fixed, a
+half turn).</p>
+<h3 data-hextra-search-id="sheet-process-profiles--the-flat-pattern-by-the-picked-face">Sheet process profiles &gt; The Flat Pattern by the picked face<span class="hx:absolute hx:-mt-20" id="sheet-process-profiles--the-flat-pattern-by-the-picked-face"></span>
+    <a href="#sheet-process-profiles--the-flat-pattern-by-the-picked-face" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Code: <code>core/model/src/sheet/flat.rs</code> (<code>FlatPatternDef::face</code>,
+<code>picked_point</code>), <code>core/model/src/sheet/folded/lofted.rs</code> (<code>facet_frame</code>,
+<code>with_flanges</code>), <code>core/model/src/sheet/folded/curved.rs</code> (<code>developed</code>),
+<code>core/model/src/document/flat_patterns.rs</code> (<code>set_flat_pattern</code>). Tests:
+<code>cli.sheet_lofted_flange_across_bends</code> (a press brake lofted flange&rsquo;s Flat
+Pattern by its second facet: the blank&rsquo;s normal and area worked out apart
+from the model), <code>cli.sheet_contour_roll_across_bends</code> (a U section rolled
+about an axis, picked on a flat region).</p>
+<h3 data-hextra-search-id="flat-pattern-views--what-a-view-keeps-follows-its-blank">Flat Pattern views &gt; What a view keeps follows its blank<span class="hx:absolute hx:-mt-20" id="flat-pattern-views--what-a-view-keeps-follows-its-blank"></span>
+    <a href="#flat-pattern-views--what-a-view-keeps-follows-its-blank" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>The other side.</strong> A Flat Pattern view turns to the other side of its
+blank when its Flip changes (<code>edit_drawing_view</code> <code>flipped</code>) and when the
+Seen From of the body it shows changes (<code>set_flat_pattern</code>
+<code>reference_side</code>). It then looks along the reversed eye with its x axis
+reversed, and every point of the blank lies at its mirror image in the
+view&rsquo;s coordinates (about the view&rsquo;s origin, which stays at the view&rsquo;s
+place). What the view keeps in its coordinates follows, so that it stays
+on the same features:</p>
+<ul>
+<li>
+<p>each detail view of it keeps enlarging what it enlarged: its circle&rsquo;s
+centre (in the view&rsquo;s coordinates) is mirrored; the detail&rsquo;s own place
+on the sheet stays;</p>
+</li>
+<li>
+<p>its breaks (and its details&rsquo;) take out the mirrored band;</p>
+</li>
+<li>
+<p>each annotation of the view and of its details keeps its picks (model
+topology of the developed blank and bend lines, found again on the
+other side with the same names and values) and its places are
+mirrored: where a leader&rsquo;s pick was clicked (<code>at</code>); a note&rsquo;s, a datum
+label&rsquo;s, a feature control frame&rsquo;s, a surface finish symbol&rsquo;s, a
+balloon&rsquo;s, a weld symbol&rsquo;s, an edge break symbol&rsquo;s and a hole callout&rsquo;s
+text (or circle, or reference line) moves to the mirrored place by its
+arrow; a dimension&rsquo;s line and text go to the mirrored places on the
+features (its text on the same side of its line), a horizontal or
+vertical dimension measuring along the mirrored direction (an ordinate
+with <code>turn</code> 180, so that it gives the same value); a surface finish
+symbol&rsquo;s rotation is mirrored and it stands on the other side of its
+pick&rsquo;s own direction; a center mark&rsquo;s ends moved by hand swap left and
+right. A dimension&rsquo;s line or text at its default place stays at its
+default place; tables stay where they are on the sheet;</p>
+</li>
+<li>
+<p>what is drawn in the view and in the views from it, and their local
+sections, are mirrored with the projection: a line&rsquo;s ends and a hatch&rsquo;s
+place are mirrored; an arc lies about its mirrored centre and runs
+counter-clockwise from where its end went to where its start went (its
+references of the centre, the start and the end with them); a text&rsquo;s
+letters still read from left to right: its letters&rsquo; box lies about the
+mirrored middle of its box (its first line starting where that puts
+it); a local section&rsquo;s corners and sides are mirrored, each side still
+starting where the one before it ends, a sketched one staying linked to
+the lines and arcs it runs along; its depth stays: it cuts as deep from
+the side the view looks from.</p>
+</li>
+</ul>
+<p>The mirror is worked out from the view&rsquo;s axes before and after, as it is
+drawn, so it holds for a view turned on the sheet too (a view with breaks
+turns by quarter turns only). A Flip edit is one undo step. A Seen From
+change turns every Flat Pattern view of the body in every drawing,
+flipped or not, carrying their details and annotations, and the change
+and the drawings are one undo step (<code>Edit Flat Pattern</code>); a drawing the
+design cannot change (a linked component&rsquo;s) keeps its places. A
+<code>set_flat_pattern</code> that keeps the side and the fixed panel (Show Flat
+Pattern) carries nothing.</p>
+<p><strong>Another fixed panel.</strong> Another fixed panel (<code>set_flat_pattern</code>
+<code>stationary</code>; the x axis setting has one value, <code>panel_x</code>, so it never
+changes) lays the blank elsewhere: the new fixed panel stays where it is
+and the rest of the blank, the old fixed panel too, unfolds from it. In a
+Flat Pattern view the blank turns in the view&rsquo;s plane and moves. How it
+moves is worked out from where the new fixed panel lies in the view
+before and after (its chart&rsquo;s place in each Flat Pattern, on the side the
+view shows). Each Flat Pattern view of the body in every drawing and its
+detail views carry along what they keep in their coordinates: their
+details&rsquo; circles; their breaks (a quarter turn makes a band across x one
+across y; a view with breaks whose blank would turn by another angle
+refuses the change in words: Remove Breaks first); their annotations
+(turned as a view turned in its own plane turns them, then moved: where
+a leader&rsquo;s pick was clicked); what is drawn in them (lines, arcs, texts
+by their letters&rsquo; box, hatches) and their local sections. The view&rsquo;s
+stored direction becomes the one it is drawn along. The change and the
+drawings are one undo step (<code>Edit Flat Pattern</code>); with a Seen From change
+in the same command the views turn to the other side first and then
+follow the move. With a frame that looks from the Seen From side, both
+panels of an L are seen from that side and the Flange fixed turns the
+blank a half turn
+(<a href="sheet-metal.md">A Flat Pattern seen from the side Seen From names</a>
+).</p>
+<p>Code: <code>core/model-api/src/drawing_annotations/flat_flip.rs</code>
+(<code>FlatFlipOps::follow_flat_flip</code>, <code>seen_from_turns</code>, <code>drawn_carried</code>,
+<code>text_carried</code>, <code>FlatFlipOps::fixed_panel_moves</code>, <code>blank_moved</code>,
+<code>follow_blank</code>), <code>core/model-drawing/src/annotate.rs</code>
+(<code>mirrored_with_view</code>), <code>SketchItem::mirrored</code>
+(<code>core/model/src/drawing/annotate_def.rs</code>), <code>LocalSection::mirrored</code>
+(<code>core/model/src/drawing/def.rs</code>), <code>BoundarySide::mirrored</code>
+(<code>core/model-base/src/drawing_view.rs</code>), <code>Document::flat_pattern_with</code>
+(public, <code>core/model/src/document/flat_patterns.rs</code>),
+<code>core/model-api/src/drawings.rs</code> (<code>edit_view_command</code>),
+<code>core/model-api/src/lib.rs</code> (<code>set_flat_pattern</code>). Tests:
+<code>core/model-drawing/src/annotate_mirror_4781_tests.rs</code> (a note, a
+horizontal and a vertical dimension, a dimension at its default place,
+an ordinate&rsquo;s value, a finish symbol, a center mark&rsquo;s ends, a broken
+note), <code>core/model-tests/drawing-views/src/flat_pattern_flip_follow_4781_tests.rs</code>
+(mock kernel: a detail circle with Flip on and off, undo and redo; the
+Seen From changed with a plain and a flipped view in one undo step),
+<code>tools/cli/tests/drawing_flat_pattern_flip_follow.json</code>
+(<code>cli.drawing_flat_pattern_flip_follow</code>, OCCT: a dimension, a note and a
+diameter on the developed blank&rsquo;s edges and hole keep their picks and
+values, their places mirrored, and a detail circle, through Flip on,
+undo, redo, Flip off and a Seen From change and its undo),
+<code>core/model-tests/drawing-views/src/flat_pattern_flip_drawn_4827_tests.rs</code>
+(mock kernel: a line, a quarter arc, a text, a hatch, a straight local
+section and a sketched one through Flip on, undo, redo and Flip off, and
+through a Seen From change in one undo step),
+<code>core/model-api/src/drawing_annotations/flat_flip_move_4827_tests.rs</code>
+(the blank&rsquo;s quarter turn and move worked out from the fixed panel&rsquo;s
+place before and after; a line, an arc, a text, a local section, a
+detail circle and the view&rsquo;s direction carried with it; a break across
+the other axis after a quarter turn, refused after a turn of 30 degrees;
+the real kernel&rsquo;s L laid mirrored worked out as a mirror and a move, and
+a line, an arc, a text, a local section, a break, a detail circle and the
+view&rsquo;s direction carried with a mirror) and
+<code>tools/cli/drawing-flat-pattern-fixed-panel-test.py</code>
+(<code>cli.drawing_flat_pattern_fixed_panel</code>, OCCT: an L&rsquo;s Flange panel made
+the fixed one, which lays the blank mirrored; a detail circle and a drawn
+circle stay about the hole and a drawn line on the blank&rsquo;s edge, through
+undo and redo).</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

@@ -1,0 +1,535 @@
+[
+  {
+    "brief": false,
+    "command": "edit_material",
+    "path": "Materials",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Changes the given fields of the design's material (or, with library, that library's item). Result: {} (with library: version, path, warnings). Its reference: model_reference {\"command\": \"edit_material\"}.",
+      "examples": [
+        {
+          "appearance": null,
+          "cmd": "edit_material",
+          "density": 1.24,
+          "id": "custom1"
+        }
+      ],
+      "properties": {
+        "appearance": {
+          "description": "Its default appearance's id (null: none)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "appearances": {
+          "description": "Every appearance it offers, in order, in the place of its list",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "based_on": {
+          "description": "create_material only: the material whose fields it starts from: an id of the design's (or a built-in one), or a library's item {\"library\": \"base\" | \"user\" | \"project\", \"id\"} (Duplicate)",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "library": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "library",
+                "id"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "class": {
+          "description": "Its class",
+          "enum": [
+            "metal",
+            "plastic",
+            "fdm_plastic",
+            "resin",
+            "wood",
+            "other"
+          ],
+          "type": "string"
+        },
+        "cmd": {
+          "const": "edit_material"
+        },
+        "dataset": {
+          "description": "create_material only: the bundled material dataset's entry it starts from (aluminum/6061/t6)",
+          "type": "string"
+        },
+        "density": {
+          "description": "Density, g/cm³",
+          "type": "number"
+        },
+        "filament": {
+          "description": "Print Filament values by key in the key map's JSON form (model_reference {\"query\": \"print_keys\"}); in edit_material a key's null removes it",
+          "type": "object"
+        },
+        "id": {
+          "description": "create: its id (the next free custom<n> when left out); edit: the material changed (needed: the API refuses an edit without it)",
+          "type": "string"
+        },
+        "library": {
+          "description": "user or project: the command works on that library's item instead of the design's material (base is read-only)",
+          "enum": [
+            "user",
+            "project"
+          ],
+          "type": "string"
+        },
+        "machining": {
+          "additionalProperties": false,
+          "description": "How it is cut (null: not set): what it cuts like, and cutting values of its own, which go over the shop's and MitCad's",
+          "properties": {
+            "group": {
+              "description": "What it cuts like; null: not set",
+              "enum": [
+                "steel_1040",
+                "steel_4140",
+                "stainless_304",
+                "stainless_316",
+                "aluminium_6061",
+                "aluminium_7075",
+                "brass_c360",
+                "copper_c110",
+                "plastic",
+                "softwood",
+                "hardwood",
+                "mdf",
+                "plywood",
+                "titanium_6al4v",
+                "cast_iron_gray",
+                null
+              ],
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "numbers": {
+              "additionalProperties": false,
+              "description": "Its own values; one that is null or left out in a change is cleared or kept, null for all clears them",
+              "properties": {
+                "carbide_drill_f10": {
+                  "description": "Carbide drills' feed per turn at 10 mm, mm",
+                  "exclusiveMinimum": 0,
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "carbide_drill_vc": {
+                  "description": "Carbide drills' cutting speed, m/min",
+                  "exclusiveMinimum": 0,
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "carbide_fz10": {
+                  "description": "Carbide end mills' feed per tooth at 10 mm, mm",
+                  "exclusiveMinimum": 0,
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "carbide_vc": {
+                  "description": "Carbide end mills' cutting speed, m/min",
+                  "exclusiveMinimum": 0,
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "hss_drill_f10": {
+                  "description": "HSS drills' feed per turn at 10 mm, mm",
+                  "exclusiveMinimum": 0,
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "hss_drill_vc": {
+                  "description": "HSS drills' cutting speed, m/min",
+                  "exclusiveMinimum": 0,
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "hss_fz10": {
+                  "description": "HSS end mills' feed per tooth at 10 mm, mm",
+                  "exclusiveMinimum": 0,
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "hss_vc": {
+                  "description": "HSS end mills' cutting speed, m/min",
+                  "exclusiveMinimum": 0,
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "tap_vc": {
+                  "description": "Taps' cutting speed, m/min",
+                  "exclusiveMinimum": 0,
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Its name (Material <n> when left out on create)",
+          "type": "string"
+        },
+        "origin": {
+          "description": "The library item it was copied from, {library, id, version, declined} (null: none)",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "The project's folder, when the design is in one (the project library's place)",
+          "type": "string"
+        },
+        "properties": {
+          "additionalProperties": false,
+          "description": "Mechanical and thermal properties given (a null takes one away; model_reference {\"section\": \"Material properties\"})",
+          "properties": {
+            "elongation": {
+              "description": "Elongation at break, %",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "endurance_limit": {
+              "description": "Endurance limit of a smooth specimen, fully reversed, MPa",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "loss_factor": {
+              "description": "Loss factor of a swing, twice its share of critical damping: above 0, at most 1",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "max_service_temperature": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "poissons_ratio": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "rubber": {
+              "additionalProperties": false,
+              "description": "The law of a rubber or a TPU, which nonlinear studies follow; the whole object replaces the material's, null takes it away. Give one of: the law's constants, curve, shore_a. The rubber_fit query tries values and gives the fit. MitCad brings no rubber values",
+              "properties": {
+                "bulk_modulus": {
+                  "description": "MPa; left out: from Poisson's ratio when it is below 0.5, else 2000",
+                  "type": "number"
+                },
+                "c01": {
+                  "description": "MPa",
+                  "type": "number"
+                },
+                "c10": {
+                  "description": "MPa",
+                  "type": "number"
+                },
+                "c20": {
+                  "description": "MPa",
+                  "type": "number"
+                },
+                "c30": {
+                  "description": "MPa",
+                  "type": "number"
+                },
+                "curve": {
+                  "description": "A tensile test's [stretch, nominal stress in MPa] points the constants are fitted to: the stretch is the length over the undeformed length (2: twice as long), the stress the force over the undeformed section",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                "law": {
+                  "default": "neo_hookean",
+                  "description": "neo_hookean takes c10, mooney_rivlin c10 and c01, yeoh c10, c20 and c30",
+                  "enum": [
+                    "neo_hookean",
+                    "mooney_rivlin",
+                    "yeoh"
+                  ],
+                  "type": "string"
+                },
+                "max_stretch": {
+                  "description": "The largest stretch typed constants hold for; the results warn past it",
+                  "exclusiveMinimum": 1,
+                  "type": "number"
+                },
+                "shore_a": {
+                  "description": "The Shore A hardness: only a rough neo-Hookean estimate of the stiffness",
+                  "maximum": 95,
+                  "minimum": 20,
+                  "type": "number"
+                }
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "sn_curve": {
+              "description": "[cycles, fully reversed stress amplitude in MPa] points of a smooth specimen, for fatigue studies; null or [] takes it away",
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "specific_heat": {
+              "description": "Specific heat capacity, J/(kg*K)",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "stress_strain_curve": {
+              "description": "[strain, true stress in MPa] points from the yield point on; null or [] takes it away",
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "tensile_strength": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "tensile_strength_xy": {
+              "description": "A printed part's tensile strength along its layers, MPa (a print strength study takes it before tensile_strength, the raw plastic's)",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "tensile_strength_z": {
+              "description": "A printed part's tensile strength across its layers, MPa",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "thermal_conductivity": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "thermal_expansion": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "yield_strength": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "youngs_modulus": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "youngs_modulus_z": {
+              "description": "A printed part's Young's modulus across its layers, MPa",
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "reference": {
+          "description": "Where its values came from (null takes it away)",
+          "properties": {
+            "grade": {
+              "type": "string"
+            },
+            "material": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "sheet_process": {
+          "description": "The sheet process its sheet parts default to (mitcad#1939); null: its class's",
+          "enum": [
+            "metal",
+            "board",
+            "laser_sheet",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "slicer": {
+          "description": "A slicer's own keys by slicer id ({\"<slicer>\": {\"<key>\": value}}); a key's null removes it",
+          "type": "object"
+        },
+        "variant": {
+          "additionalProperties": false,
+          "description": "One variant set (made when missing; a filament key's null removed) or removed (remove: true), after variants",
+          "properties": {
+            "filament": {
+              "type": "object"
+            },
+            "nozzle": {
+              "type": "number"
+            },
+            "printer": {
+              "type": "string"
+            },
+            "remove": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "printer"
+          ],
+          "type": "object"
+        },
+        "variants": {
+          "description": "Every variant (values for one printer and nozzle), in the place of those it has",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "filament": {
+                "type": "object"
+              },
+              "nozzle": {
+                "type": "number"
+              },
+              "printer": {
+                "type": "string"
+              },
+              "slicer": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "printer"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "version": {
+          "description": "The library version it was copied at (null: none)",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "edit_material",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "id is needed; dataset and based_on are refused.",
+        "MCP refuses its library form: library given as a library's name (or based_on as an object) reads or writes that library's folder; leave them out to work on the design's own items.",
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Materials",
+    "sections": [],
+    "text": "Materials\n\n| Command | Fields | Result |\n|---|---|---|\n| `edit_material` | `id`, and the fields that change: `name`, `density`, `appearance` (null: none), `appearances`, `filament` (its keys are set, a key with null removed), `slicer` (a slicer's own keys by slicer id, a key with null removed), `variants` (every variant, in the place of those it has), `variant` (one: `{\"printer\", \"nozzle\", \"filament\"}` sets its values, a key with null removed, and makes it when the material has none of that printer and nozzle; `{\"printer\", \"nozzle\", \"remove\": true}` removes it), `class`, `sheet_process` (null takes it away), `version`, `origin`, `machining`, `properties`, `reference`; `library`, `project` (that library's item: the change applied key by key on its newest version and the design's copies) | undo step `Edit Material Acme PETG` unless nothing changes; a built-in one is refused (`create_material` with `based_on`, or with its id, makes one the design can change); `dataset` is refused. With `library`: `version` (the library's new one; the old one when nothing changed), `path`, one undo step for the file and the design's copies; `version` and `origin` refused |\n\n## Sheet process profiles\n\nThe [sheet_rules](#sheet_rules) fields of the profile:\n\n| Field | Meaning |\n|---|---|\n| `process` | `metal`, `board` or `laser_sheet`. Left out, the rules' component's material gives it: the material's own `sheet_process` (`create_material` and `edit_material` take it, null takes it away), else its class's (metal for Metal, laser sheet for Wood and General Plastic), else metal. Board is never taken from a class: a board material says so by its own `sheet_process`. |\n| `kerf` | mm, at least 0, default 0: the width the cutting beam takes away. Cut sheets compensate each part for its own rules' ([Kerf compensation of cut sheets](#kerf-compensation-of-cut-sheets)), and a kerf bend's slits take it as their width when the lattice gives none. |\n| `flute` | The board's flute, for the crease table. |\n\nThe Materials window's **Sheet Process** (By Class, which names the class's\nprofile, or Metal, Board, Laser Sheet) sets a material's `sheet_process`\n(`edit_material`).\n\n### Print profiles > The Print property sets\n\nOn a component (`C0` the root: the design's), an occurrence or a body\n([Properties](parameters.md#properties)):\n\n- `Print Filament` is the material's (`edit_material`): `set_property`\n  refuses it.\n\n### Print profiles > Import from a slicer\n\n**An installed slicer's presets** (`print_files/installed.rs`,\n`document/slicer_presets.rs`). The user\npresets of the Bambu-family slicers installed (Bambu Studio, OrcaSlicer,\nQIDI Studio), read straight from their data folders, never changed:\n`%APPDATA%\\<key>` on Windows, `~/Library/Application Support/<key>` on\nmacOS, `$XDG_CONFIG_HOME/<key>` (else `~/.config/<key>`) on Linux and a\nFlatpak's `~/.var/app/<id>/config/<key>`, `<key>` `BambuStudio`,\n`OrcaSlicer` or `QIDIStudio`; a slicer is installed when its folder has\n`user/`, or `system/` and an app config (below) whose `models` enables a\nprinter. Its presets are\n`user/<account>/{machine,process,filament}/*.json`\n(`default` without an account). After them come the slicer's own\npresets the user enabled there (`system`), read from\n`system/<vendor>/{machine,process,filament}/` as the slicer's app config\n`<key>.conf` says: the printers whose model and nozzle are in its\n`models` (`{vendor, model, nozzle_diameter}`), the processes for one of\nthem (`compatible_printers`), and the filaments named in its `filaments`\n(with a printer model's `default_materials` when none listed suits one\nof its printers) that suit one of them, each kind by name in any case;\nonly presets meant to be chosen\n(`instantiation` not `false`), never the bases, and none without an app\nconfig. A preset's `inherits` is filled in from\nthe user's own presets of its account and the slicer's `system/` presets\n(those of its vendor folder first), up the chain, the nearer value\nwinning; a base that is missing stays\nnamed and the report says so (as for a preset file). The templates a\npreset includes (`include`: a two-extruder printer's\nmachine G-code, a filament's values per nozzle variant) are filled in\ntoo, found by name as the bases are, each preset of the chain with its\ntemplates under its own values and over its base's, a later template's\nover an earlier one's, a template's own templates and base under its\nvalues; templates not found are reported as left out (\"the values …\ntakes from its templates …\"), never as a complete import, and templates\nthat include each other in a loop or nest deeper than 8 are the import's\nerror. Every key comes\nthrough the chain, the filament's colour and temperatures as much as\nthe rest. A ticked preset\nwhose kind and name the target has (`same`) either overrides that item\n(`same_name: override`: into a library its next version, as\n`edit_print_profile` / `edit_material` with `library`; into the design\nthe design's item of that name; a filament's appearance with it) or comes in as a copy under the next\nfree name (`copy`, the default: `Fine 2`, `Fine 3`, ...); two of one name\nin one import make the second a copy. New items get ids no library has\nfor their kind, version 1. Into the design the whole import is one undo\nstep `Import Presets of Bambu Studio`, the overrides with it; it chooses\nnothing.\n\n## A filament's variants\n\nThe material commands take the variants:\n\n| With variants | Fields | Result |\n|---|---|---|\n| `edit_material` | as in [Materials](app-and-agents.md#materials), and `variants` (every variant, in the place of those it has), `variant` (one: `{\"printer\", \"nozzle\", \"filament\"}` sets its values, a key with null removed, and makes it when the material has none of that printer and nozzle; `{\"printer\", \"nozzle\", \"remove\": true}` removes it), `slicer` (a slicer's own keys by slicer id, a key with null removed); also with `library` | as `edit_material` |\n| `create_material` | as in [Materials](app-and-agents.md#materials), with `variants` and `slicer` too | as `create_material` |\n\n## A filament's colour is its appearance\n\n- **A material's appearances.** A [material](app-and-agents.md#materials) keeps its\n  default `appearance` and `appearances`: the others it offers, in their\n  order (PLA Basic: Bright Green, then Black, White, Translucent Blue).\n  The `materials` query gives each material's `appearances`: every one it\n  offers, its default first (the default alone without a list, none\n  without an appearance). `create_material` and `edit_material` take\n  `appearances`, every appearance it offers in order, in the place of its\n  list: the default stays when it is among them, else the first is the\n  default (none for an empty list); each must exist. `appearance` alone\n  makes one of the list the default (the old default staying in the\n  list), or replaces the default with another one; with\n  `appearances` too, it is the default and the list keeps the others.\n  `library_items` gives a material row's `appearances` too.\n\n- **No colour of its own.** A material keeps no `filament_colour`: the\n  export writes the colour of the appearance a body prints with, and a\n  colour the material sets is never written. A `filament_colour` given to\n  a material becomes an appearance of its list: when a design file\n  loads, when a library's item or an import comes into the design, and\n  when `create_material` or `edit_material` sets it. An appearance of its\n  list of that colour is used, else a new plastic appearance of the\n  design (`<name> color`, as an import's). Set by `create_material` or\n  `edit_material` without an `appearance`, it becomes the default (the\n  colour is what is to print; the old default stays in the list); with an\n  `appearance` in the same command, and from a file, a library's item or\n  an import, it is the default only when the material has none, so that a\n  design keeps the look it showed. The key is then gone. A slicer import\n  makes every filament's appearance itself\n  ([Import from a slicer](#import-from-a-slicer)).\n\n- **A library's material** (`print_library.rs`,\n  `document/print_library.rs`, `document/library_items.rs`) keeps its\n  whole list: its file carries every appearance of the list that is not\n  the library's, the default's in `appearance` and the others\n  in `appearances` (in the list's order; left out when there are none, so\n  a material of one appearance is written with `appearance` alone).\n  `save_to_print_library`,\n  `create_material` and `edit_material` with a `library` carry them from\n  the design (or from the item duplicated). Inserting the item into a\n  design (`copy_from_print_library`, a `library` named by\n  `set_body_material` or `set_component_material`,\n  `update_from_print_library`, `create_material` based on it) brings the\n  whole list: a carried appearance the design does not have is added; one\n  the design has of the same id and look is used; one of the same id and\n  another look comes under a free id (`translucent_blue_1`) in its place of\n  the list, and counts as the same when a newer version is compared.\n  Another of the list that is neither the library's nor carried nor the\n  design's is left out. A *default* that is none of these (an item file\n  without it, such as one a slicer import wrote) refuses\n  only a change that names it (`appearance`): `edit_material` and\n  `create_material` with a `library` (a rename, a density, print\n  settings, a Duplicate of the item) and `merge_materials` go on. When\n  it is the material's own color, `<id>_colour` of its id or of the one\n  it was copied from (`based_on`), its `-` and `/` as `_`\n  (`generic-tpu-bbl-a1m` → `generic_tpu_bbl_a1m_colour`), it is made\n  again as an import makes it (the library's white plastic in the\n  material's filament color: its own `filament_colour`, else a slicer's\n  `default_filament_colour` it keeps, else the neutral gray `#BFBFBF`;\n  named `<name> color`, an FDM plastic's look) and the file carries it\n  afterwards (a design copy showing it gets it too); another id stays\n  the default, carried by none, and the answer's `warnings` names it\n  (`material generic-tpu: there is no appearance lost_look; kept as its\n  default`). `library_items` gives a library material row's\n  `carried_appearances` ([Print libraries](#print-libraries)).\n\n### Materials > A body's appearance and its material\n\n- **A material's appearances:** a material keeps its default\n  `appearance` and `appearances`, the others it offers in order.\n  `appearances` in `create_material` and `edit_material` is every\n  appearance it offers in order, in the place of its list: the default\n  stays when it is among them, else the first is the default (none for an\n  empty list); each must exist. `appearance` alone makes one of the list\n  the default (the old default staying in the list), or replaces the\n  default with another one; with `appearances` too, it is the default and\n  the list keeps the others. `library_items` gives a material row's\n  `appearances` too.\n\n- **No colour of its own:** a material keeps no `filament_colour`; a\n  colour given to `create_material` or `edit_material` (or coming from a\n  file, a library item or an import) becomes an appearance of its list\n  (rules: [A filament's colour is its appearance](printing.md#a-filaments-colour-is-its-appearance)).\n\n## Material properties\n\n- **Properties:** a material's `properties` holds the values given, in\n  the model's units: `youngs_modulus` (MPa, above 0), `poissons_ratio`\n  (above -1, at most 0.5), `yield_strength` (MPa, above 0),\n  `tensile_strength` (MPa, above 0, the ultimate one), `elongation`\n  (the elongation at break of a tensile test, % of the gauge length, 0\n  or more), `max_service_temperature` (°C, above absolute\n  zero), `thermal_expansion` (the coefficient, µm/(m·°C)),\n  `thermal_conductivity` (W/(m·K), above 0) and `specific_heat` (the\n  specific heat capacity, J/(kg·K), above 0); Mechanical the\n  first five, Thermal the last four; a printed part's\n  `tensile_strength_xy` (along its layers), `tensile_strength_z` and\n  `youngs_modulus_z` (across them; MPa, above 0, Mechanical); and `stress_strain_curve` (Mechanical), the\n  curve of a tensile test as `[strain, true stress in MPa]` points from\n  the yield point on: the strain the total strain without a unit, the\n  strains growing from point to point, the stress never falling, the\n  first above 0, at most 500 points (the form of the nonlinear studies'\n  plastic `curve`); an empty list or `null` takes it away, and a change\n  gives it whole. A rubber's law is `rubber` ([Rubber in nonlinear\n  studies](simulation.md#rubber-in-nonlinear-studies)). Mechanical too, for\n  fatigue studies:\n  `endurance_limit` (MPa, above 0, the fully reversed stress amplitude a\n  smooth specimen stands without end) and `sn_curve`, `[cycles, stress\n  amplitude in MPa]` points, the cycles from 1 up and growing, the stress\n  falling and not under the endurance limit, at most 500, changed as the\n  other curve is. `loss_factor` (Mechanical, no unit, above 0 and at most\n  1) is how fast a swing dies out in the material, twice its share of\n  critical damping. A value\n  not given is left out, never 0; a file without\n  them has none. `create_material` and `edit_material` take `properties`\n  with the values that change (`null` takes one away; an unknown key is\n  refused). The **printing** values are the print settings' own (no\n  second set): the extruder temperature is the filament's `temperature`,\n  the bed temperature its `bed_temperature`.\n\n## What a material cuts like\n\n`create_material` and `edit_material` take the fields to change: `machining:\n{\"group\": \"titanium_6al4v\"}`, `{\"numbers\": {\"carbide_vc\": 55, \"tap_vc\":\nnull}}`; null takes one away, `\"numbers\": null` all numbers, `\"machining\":\nnull` all of it. A copy (`based_on`) keeps its source's; a new material has\nnone, whatever its name. Refused: a word that is no group, a number that is\nnot above zero, a built-in material.\n\n## Rubber in nonlinear studies\n\nA material's `rubber` gives the law a nonlinear study calculates a body of\nrubber or TPU by; with it, or without, a nonlinear study with large\ndisplacements takes contacts that open and slide:\n\n```json\n{\"cmd\": \"edit_material\", \"id\": \"seal\", \"properties\": {\"rubber\":\n  {\"law\": \"mooney_rivlin\", \"c10\": 0.35, \"c01\": 0.15, \"max_stretch\": 2}}}\n{\"cmd\": \"edit_material\", \"id\": \"strip\", \"properties\": {\"rubber\":\n  {\"law\": \"yeoh\", \"curve\": [[1, 0], [1.2, 0.5], [1.6, 1.1], [2, 1.5], [2.5, 2.1]]}}}\n{\"cmd\": \"edit_material\", \"id\": \"foot\", \"properties\": {\"rubber\": {\"shore_a\": 70}}}\n```\n\nValues that give no usable law are refused in the words of `edit_material`.\nThe Materials window's Rubber group tries what is typed with this query.\n",
+    "truncated": false
+  }
+]

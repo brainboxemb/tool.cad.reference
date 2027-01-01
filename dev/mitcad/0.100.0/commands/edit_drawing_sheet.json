@@ -1,0 +1,176 @@
+[
+  {
+    "brief": false,
+    "command": "edit_drawing_sheet",
+    "path": "Sheets and title blocks > `edit_drawing_sheet`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Changes a sheet's setup; what is given changes. Result: drawing, sheet. Its reference: model_reference {\"command\": \"edit_drawing_sheet\"}.",
+      "examples": [
+        {
+          "cmd": "edit_drawing_sheet",
+          "drawing": "D1",
+          "orientation": "portrait",
+          "sheet": 0,
+          "title_block": {
+            "number": "100-01"
+          }
+        }
+      ],
+      "properties": {
+        "annotations": {
+          "additionalProperties": false,
+          "description": "What the sheet works out by itself",
+          "properties": {
+            "dimensions": {
+              "default": false,
+              "description": "Overall sizes and hole diameters",
+              "type": "boolean"
+            },
+            "hole_table": {
+              "default": false,
+              "type": "boolean"
+            },
+            "sketch_dimensions": {
+              "default": false,
+              "description": "Sketch dimensions seen square on",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "cmd": {
+          "const": "edit_drawing_sheet"
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        },
+        "name": {
+          "description": "Its new name",
+          "type": "string"
+        },
+        "orientation": {
+          "description": "The sheet's orientation",
+          "enum": [
+            "landscape",
+            "portrait"
+          ],
+          "type": "string"
+        },
+        "projection": {
+          "description": "The projection method (ISO 5456-2)",
+          "enum": [
+            "third_angle",
+            "first_angle"
+          ],
+          "type": "string"
+        },
+        "scale": {
+          "description": "The sheet's scale: \"1:2\", \"2:1\", an architectural scale (\"3/4\\\" = 1'\") or a positive number. An empty sheet keeps it and its first base view takes it; on a sheet with views the first base view gets it, with the views at the sheet's scale, while views at a scale of their own keep theirs. \"fit\" for none, on a sheet without views: its first base view then fits the sheet",
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "sheet": {
+          "description": "The sheet, from 0; the first when left out",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "size": {
+          "description": "The sheet size: a named one, or {\"width\", \"height\"} in mm of the user's own (10 to 10 000 each way)",
+          "oneOf": [
+            {
+              "enum": [
+                "A4",
+                "A3",
+                "A2",
+                "A1",
+                "A0",
+                "ANSI_A",
+                "ANSI_B",
+                "ANSI_C",
+                "ANSI_D",
+                "ANSI_E"
+              ],
+              "type": "string"
+            },
+            {
+              "properties": {
+                "height": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "width",
+                "height"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "template": {
+          "description": "The sheet's template: a built-in one's id (iso, ansi, blank: no frame and no title block), a template's data as the drawing_templates query lists it, or \"\" or null for the simple title block",
+          "type": [
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "title_block": {
+          "additionalProperties": false,
+          "description": "The title block's fields: left out, a field stays; \"\" clears it",
+          "properties": {
+            "author": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string"
+            },
+            "number": {
+              "type": "string"
+            },
+            "properties": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "The sheet's values of its template's own properties (mitcad#4505), by name; \"\" clears one",
+              "type": "object"
+            },
+            "title": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "units": {
+          "description": "The sheet's length unit by its symbol (mm, in); \"\" for the design's",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing"
+      ],
+      "title": "edit_drawing_sheet",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`edit_drawing_sheet`",
+    "sections": [
+      "`edit_drawing_sheet`"
+    ],
+    "text": "Sheets and title blocks > `edit_drawing_sheet`\n\n| Command | Fields | Result |\n|---|---|---|\n| `edit_drawing_sheet` | `drawing`, `sheet` (0), and the fields to change: `name`, `size`, `orientation`, `scale` ([The sheet's own scale](drawing-views.md#the-sheets-own-scale)), `projection`, `title_block` (`title`, `number`, `author`, `date`, `properties`), `units`, `annotations`, `template` | `drawing`, `sheet`; undo step `Edit Sheet1 of Drawing1` |\n\n### Drawings in the design > A sheet's setup\n\n`add_drawing`, `add_drawing_sheet` and `edit_drawing_sheet`\n([its entry](drawing-annotations.md)) take a sheet's setup:\n\n- `size`: `A4` (the default) … `A0`, `ANSI_A` … `ANSI_E`, or\n  `{\"width\", \"height\"}` in mm of the user's own (10 to 10 000 each way);\n\n- `orientation`: `landscape` (the default) or `portrait`;\n\n- `projection`: `third_angle` (the default) or `first_angle` (ISO 5456-2);\n\n- `title_block`: `title` (the component's name, or the design's: the\n  `drawing` query's `title`, else the root's name unless it is `Root`),\n  `number` (the drawing number; without one the simple block names the\n  bodies drawn), `author` (`DRAWN BY`; without one `MADE WITH Mitcad`),\n  `date` (today's when drawn) and `properties` (the sheet's values of its\n  template's own properties, *Title block fields* in [drawing-annotations.md](drawing-annotations.md));\n  a field left out stays, `\"\"` clears it;\n\n- `units`: a length unit symbol; the design's when left out or `\"\"`;\n\n- `annotations`: `{\"dimensions\", \"hole_table\", \"sketch_dimensions\"}`,\n  File › Export Drawing's automatic annotations, all off for a new\n  drawing (those of its options for one laid out from a `layout`);\n\n- `template`: [Drawing templates and revisions](#drawing-templates-and-revisions).\n\n## Sheets\n\nA drawing's sheets are in an order of the user's, numbered from 0. The\norder is the one the sheet tabs, the Drawings card's sheet rows, the\n`drawing` and `drawings` queries, the title blocks' sheet numbers (`1/3`)\nand `export_drawing` of all the sheets (the PDF's pages, the numbered SVG\nand DXF files) follow. A sheet is added with `add_drawing_sheet`, changed\nwith `edit_drawing_sheet` and deleted with `delete_drawing_sheet`\n([Drawings in the design](#drawings-in-the-design)); these commands move,\nrename and copy whole sheets:\n\n| Command | Fields | Result |\n| --- | --- | --- |\n| `move_drawing_sheet` | `drawing`, `sheet` (the sheet moved, from 0), `to` (its place after the move, from 0) | `drawing`, `sheet` (its new place); undo step `Move Sheet3 of Drawing1` |\n| `renumber_drawing_sheets` | `drawing` | `drawing`, `renamed` (how many names changed); undo step `Renumber Sheets of Drawing1` |\n| `duplicate_drawing_sheet` | `drawing`, `sheet` | `drawing`, `sheet` (the copy's place), `name`; undo step `Duplicate Sheet1 of Drawing1` |\n\n```json\n{\"cmd\": \"move_drawing_sheet\", \"drawing\": \"D1\", \"sheet\": 2, \"to\": 0}\n{\"cmd\": \"renumber_drawing_sheets\", \"drawing\": \"D1\"}\n{\"cmd\": \"duplicate_drawing_sheet\", \"drawing\": \"D1\", \"sheet\": 0}\n```\n\n### Sheets > Sheet sizes\n\nWherever a sheet size is given (a sheet's `size` in `add_drawing`,\n`add_drawing_sheet`, `edit_drawing_sheet`, a template's `size`,\n`export_drawing`'s `sheet`, the design file) it is a name (`A4` … `A0`,\n`ANSI_A` … `ANSI_E`) or a size of its own, `{\"width\": 500, \"height\": 300}`\nin mm, each side 10 to 10 000 mm. A sheet of its own size lies as given:\nits `orientation` turns nothing. A template of such a size brings it to a\nnew drawing as a named one does, and `save_drawing_template` keeps it. The\n`drawing` query's sheet `size` is the name, or `custom` with the sheet's\n`width` and `height`; the `drawings` query, the title block's `{size}` and\nthe simple block's SHEET cell name it `500 x 300 mm`. Exports are written\nat that size (the PDF's page, the SVG's `width` and `height`, the DWG's\npaper). Refused: a side out of range (`a sheet of its own size is 10 to\n10000 mm each way`), an object with other fields than `width` and\n`height`, an unknown name.\n\n#### Drawing templates and revisions > The component a sheet shows\n\n**Choosing a template.** `add_drawing`, `add_drawing_sheet` and\n`edit_drawing_sheet` take `template`: a built-in one's id (`iso`, `ansi`,\n`blank`), a template's data as `drawing_templates` lists it (a user's or a\nproject's, or one `import_drawing_template` answers, without its\n`choice`), or `\"\"`/null for the simple title block. `add_drawing` takes\nthe template's `size`, `projection`, `standard` and `dimension_color`\nunless they are given (not the projection with a `layout`, whose views are\nplaced by the layout's projection); a new sheet takes the last sheet's\ntemplate, and a template given to a sheet of a drawing there changes none\nof the drawing's settings.\n\n### Drawing templates and revisions > Templates without frame or title block\n\n```json\n{\"cmd\": \"add_drawing\", \"size\": \"A3\", \"template\": \"blank\"}\n{\"cmd\": \"edit_drawing_sheet\", \"drawing\": \"D1\", \"template\": \"blank\"}\n{\"cmd\": \"edit_drawing_title_block\", \"drawing\": \"D1\", \"title_block\": {\"width\": 180, \"height\": 36},\n \"show_frame\": true, \"show_title_block\": true}\n```\n\n### Drawing templates and revisions > Import Template…: a template read from a file\n\nResult: `{id, template, notes, properties}` and, when saved, `path` and\n`choice` (`project:company-a3`). `id` is made from the name as\n`save_drawing_template` makes it, with `-2`, `-3`, … when a template file\nof that library or a built-in template has it already: an import never\nreplaces a template. `template` is the template's data as\n`drawing_templates` lists it (with `choice` when saved); `add_drawing`\nand `edit_drawing_sheet` take it (without `choice`) as their `template`.\n`notes` say in words what the drawing has that the template does not keep\nand what was assumed; `properties` are the linked names the title block\ndoes not know, which show the component's property of that name. The\ncommand changes no design: no undo step.\n\n### Drawing templates and revisions > Tests of templates and revisions\n\n- `template_import::tests` in `core/model-drawing`: a company's A3\n  drawing (the sheet, margins, block, lines, fixed and linked fields with\n  their labels, cells and letters, the revision table's three rows and the\n  notes); an ANSI B frame drawn in inches without its sheet's edge, third\n  angle and ASME; a sheet of its own; the drawing inside a zip archive;\n  files refused; a frame without a block.\n  `core/model-tests/drawing/src/template_import_3855_tests.rs`: checked\n  without writing, saved to a project's library, chosen in `add_drawing`\n  and in `edit_drawing_sheet` with its frame, title block and mapped\n  fields drawn, a second import beside the first, the archive read;\n  refused files leave the library as it was.\n\n### How views are projected > Projected once, inside the command\n\nA view added or edited is projected at the scale it keeps inside its\ncommand: `add_drawing_view`, `edit_drawing_view` (all but a move or a\nlabel's move) and `edit_drawing_sheet` (when its projection method turns\nviews) work their sheet out before they keep it, so the `drawing` query\nafter them takes every view from the cache, and the work is the command's\njob in the application (its progress after 400 ms, its Cancel). A base\nview's scale that fits the sheet (`\"fit\"`, left out, or `\"parent\"` on a\nbase view) comes from the boxes of its bodies seen along it, not from a\nprojection: the view is projected once, at that scale (only a kernel\nwithout bodies' boxes projects it first to measure it). In a job the\nkernel's projection is given up on a Cancel (OCCT's hidden-line removal\nlooks at no progress, `core/ffi-kernel/src/kernel/abandon.rs`) and the command is\nrefused (`the computation was canceled`), the drawing as it was; the\nkernel's time limit (300 s, `MITCAD_KERNEL_TIME_LIMIT`) gives a projection\nup too, and the view is then not drawn (its `error`). For tests the job's\ndelay (`RecomputeMonitor::set_test_delay`; the application's\n`MITCAD_TEST_RECOMPUTE_DELAY_MS=add_drawing_view=3000`) holds each\nprojection that long, ending early on a cancel.\n\n### Views at the sheet's scale > The sheet's own scale\n\nA sheet can have a scale before it has a view: `scale` of\n`add_drawing_sheet` and `edit_drawing_sheet`, a ratio, a number or an\narchitectural scale as a view's.\n\n```json\n{\"cmd\": \"add_drawing_sheet\", \"drawing\": \"D1\", \"size\": \"A3\", \"orientation\": \"portrait\", \"scale\": \"1:2\"}\n{\"cmd\": \"edit_drawing_sheet\", \"drawing\": \"D1\", \"sheet\": 1, \"size\": \"A4\", \"orientation\": \"landscape\", \"scale\": \"1:5\"}\n```\n\n# Drawing annotations\n\nEach command and query of this topic has one entry, a heading with its\nname: [`add_annotation`](#add_annotation), [`edit_annotation`](#edit_annotation),\n[`delete_annotation`](#delete_annotation), [`annotations`](#annotations-1),\n[`next_datum_letter`](#next_datum_letter),\n[`geometric_characteristics`](#geometric_characteristics),\n[`set_annotation_text_height`](#set_annotation_text_height),\n[`annotation_text_height`](#annotation_text_height) (the model's\nannotations); [`add_drawing_annotation`](#add_drawing_annotation),\n[`edit_drawing_annotation`](#edit_drawing_annotation),\n[`delete_drawing_annotation`](#delete_drawing_annotation),\n[`propose_drawing_welds`](#propose_drawing_welds),\n[`drawing_pick`](#drawing_pick), [`drawing_snap`](#drawing_snap),\n[`drawing`](#drawing) (a drawing's annotations, picks and sheets);\n[`edit_drawing_sheet`](#edit_drawing_sheet),\n[`edit_drawing_title_block`](#edit_drawing_title_block) (sheets and title\nblocks); [`sheet_metal_list`](#sheet_metal_list). The sections before\nthe entries say what the entries share: the annotations' fields, the\npicks on a drawing's views, the annotation types and how they are drawn.\n\n### Sheets and title blocks > `edit_drawing_sheet`\n\n```json\n{\"cmd\": \"edit_drawing_sheet\", \"drawing\": \"D1\", \"title_block\": {\"properties\": {\"Checked By\": \"JD\"}}}\n{\"cmd\": \"edit_drawing_sheet\", \"drawing\": \"D1\", \"template\": \"blank\"}\n```\n\n## Table formats kept in the sheet template\n\n- **The template.** `save_drawing_template` writes the formats with the\n  rest of the sheet's template; `drawing_templates` lists them; a\n  template chosen in `add_drawing`, `add_drawing_sheet` or\n  `edit_drawing_sheet` brings them. The `drawing` query's sheet\n  `template` gives `table_formats` (`{}` for none).\n  `edit_drawing_title_block` takes `table_formats`, replacing them (`{}`\n  for none), as they are when left out.\n",
+    "truncated": false
+  }
+]

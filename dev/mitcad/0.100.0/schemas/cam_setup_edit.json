@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Changes a CAM setup's fields; {\"visible\"} alone shows or hides its toolpaths. Its reference: model_reference {\"command\": \"cam_setup_edit\"}.",
+  "examples": [
+    {
+      "changes": {
+        "dialect": null,
+        "work_offset": 2
+      },
+      "cmd": "cam_setup_edit",
+      "setup": 1
+    },
+    {
+      "changes": {
+        "stock_material": {
+          "from": "body"
+        }
+      },
+      "cmd": "cam_setup_edit",
+      "setup": 1
+    },
+    {
+      "changes": {
+        "visible": false
+      },
+      "cmd": "cam_setup_edit",
+      "setup": "Top"
+    }
+  ],
+  "properties": {
+    "changes": {
+      "additionalProperties": false,
+      "description": "The fields to set; each field optional, those given are set (model_reference {\"section\": \"CAM: setups, operations and machines\"})",
+      "properties": {
+        "bodies": {
+          "description": "The bodies it machines: a body id (\"F2.b0\") or {\"body\", \"occurrence\"}; empty: every body but the stock body and the fixtures",
+          "type": "array"
+        },
+        "clamp_height": {
+          "description": "Mill only: the Clamp Height, a work Z every move across that is not a cut goes at or above (clamps and screws that are not modeled); a number or an expression; null clears it; none by default",
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "dialect": {
+          "description": "The post-processor's dialect instead of the machine's; null clears it",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fixtures": {
+          "description": "The bodies that hold the stock (a vise, clamps, a plate), each as in bodies; never machined, and cam_generate and cam_playback tell where the cutter, shank, holder or spindle runs into one; [] clears them; not on a lathe",
+          "type": "array"
+        },
+        "machine": {
+          "description": "One of the design's machines by its id; null clears it; default the design's only machine",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "manual_code": {
+          "description": "A mill setup's manual G-code blocks, all of them (a lathe setup's are lathe.manual_code); [] clears them",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "after": {
+                "description": "The operation's id it follows; left out: the program's start",
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "text": {
+                "description": "Its lines (at most 500)",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "type": "object"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "name": {
+          "description": "Its name; default Setup <n>",
+          "type": "string"
+        },
+        "patterns": {
+          "description": "Toolpath patterns (PT1, mill setups): runs of the setup's operations (standing together in its list) cut again at more places; all of them, [] clears them",
+          "items": {
+            "properties": {
+              "kind": {
+                "description": "{\"type\": \"linear\", \"direction\": [x, y] (work XY, default [1, 0]), \"count\" (default 2), \"spacing\" (left out: the stock along the direction + 10 mm)}, {\"type\": \"grid\", the same and \"direction2\" (default [0, 1]), \"count2\", \"spacing2\"} or copies round an axis along the work Z {\"type\": \"circular\", \"axis\", \"count\", \"angle\" (default 360, spread over it as a circular pattern), \"rotate_copies\" (default true: each copy turned about the axis; false: only moved)}. A direction may be picked in the design instead: {\"at\": reference to a straight edge, sketch line, axis, plane or flat face (its normal), \"occurrence\", \"flip\"}; an axis is {\"at\": reference to a round edge, cylinder's face, axis or point, \"occurrence\"} or [x, y] in the work. Counts, spacings and the angle are numbers or expressions",
+                "type": "object"
+              },
+              "name": {
+                "type": "string"
+              },
+              "operations": {
+                "description": "The operations' ids",
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              "order": {
+                "description": "by_operation (default): each operation on every copy before the next; preserve_order: every operation on one copy before the next copy; by_tool: as by_operation, the operations sorted by tool first (as cam_setup_sort_by_tool, never one ahead of what it depends on)",
+                "enum": [
+                  "by_operation",
+                  "preserve_order",
+                  "by_tool"
+                ],
+                "type": "string"
+              },
+              "skipped": {
+                "description": "Copy numbers left out (1: the operations as they are); one past the last copy has no effect",
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              "suppressed": {
+                "type": "boolean"
+              },
+              "work_offsets": {
+                "description": "A work offset per copy (G55 for copy 2 of a setup in G54 ...) instead of shifted moves; not with copies that are turned",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "operations"
+            ],
+            "type": "object"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "placement": {
+          "description": "Where the work zero is in machine coordinates [x, y, z] (mm), for the machine check; null clears it",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "post": {
+          "description": "The post settings (units: \"millimetres\" or \"inches\", canned_cycles, comments, preload_next_tool, ...)",
+          "type": "object"
+        },
+        "probe_work_zero": {
+          "description": "Probe the work zero before cutting",
+          "type": "boolean"
+        },
+        "safe_height": {
+          "description": "The safe height above the stock; default 15 mm: a number in mm, mm/min, rpm or degrees (the design's units), or an expression with units (\"0.25 in\", \"thickness + 1\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "stock": {
+          "description": "{\"kind\": \"around_bodies\", \"side\", \"top\", \"bottom\"} (margins), on a mill {\"kind\": \"fixed\", \"x\", \"y\", \"z\", \"top\"} (a box) or {\"kind\": \"round\", \"diameter\", \"length\", \"axis\": \"x\", \"y\" or \"z\" (upright), \"top\"} (a round bar), or {\"kind\": \"body\", \"body\", \"occurrence\"}",
+          "type": "object"
+        },
+        "stock_material": {
+          "additionalProperties": false,
+          "description": "What the stock is made of: {\"from\": \"body\"} (the Stock Body's material, else the setup's bodies' when they all have the same one; it follows them; a new setup's default) or {\"material\": \"<id>\"} (a material of the design or a built-in one, or with library that library's item). The operations' empty speeds take their tool's row for what it cuts like; null: not given. A cutting group's word (\"steel_1040\", \"steel_4140\", \"stainless_304\", \"stainless_316\", \"aluminium_6061\", \"aluminium_7075\", \"brass_c360\", \"copper_c110\", \"plastic\", \"softwood\", \"hardwood\", \"mdf\", \"plywood\", \"titanium_6al4v\", \"cast_iron_gray\") means the built-in material of that group",
+          "properties": {
+            "from": {
+              "enum": [
+                "body"
+              ],
+              "type": "string"
+            },
+            "material": {
+              "type": "string"
+            }
+          },
+          "type": [
+            "object",
+            "string",
+            "null"
+          ]
+        },
+        "visible": {
+          "description": "Its toolpaths shown (the Browser's eye); default true",
+          "type": "boolean"
+        },
+        "wcs": {
+          "description": "The work coordinates: origin ({\"kind\": \"stock\", \"corner\"} or {\"kind\": \"point\", \"at\"}), z (a face, plane or axis reference), x (an axis reference), z_occurrence, x_occurrence; on a mill orientation (z_and_x, the default; z_and_y; x_and_y: the two axes given, the third follows), y (an axis reference), y_occurrence, flip_x, flip_y, flip_z (a given axis turned the other way, the axis that follows with it)",
+          "type": "object"
+        },
+        "work_offset": {
+          "description": "The work offset, 1-6 (G54-G59); default 1",
+          "maximum": 6,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cmd": {
+      "const": "cam_setup_edit"
+    },
+    "library": {
+      "description": "The stock_material is that library's item, copied into the design (or its copy reused) in the same undo step",
+      "enum": [
+        "base",
+        "user",
+        "project"
+      ],
+      "type": "string"
+    },
+    "project": {
+      "description": "The project library's folder",
+      "type": "string"
+    },
+    "setup": {
+      "description": "The setup: its id (a number) or its name",
+      "type": [
+        "integer",
+        "string"
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "setup",
+    "changes"
+  ],
+  "title": "cam_setup_edit",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

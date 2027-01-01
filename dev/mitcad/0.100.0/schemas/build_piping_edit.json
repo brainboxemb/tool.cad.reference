@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Changes a placed piping component: its choices (another size, shape or component), angle, depth and length; it stays joined to what it is on and to what is joined to it. One undo step. Fields left out go back to their defaults, so give what the build_piping_part query answers with the changes. Result: component, occurrence, misfits (the joined components whose ends no longer fit, with the reason; they stay joined), warnings. model_reference {\"section\": \"Piping\"}. Its reference: model_reference {\"command\": \"build_piping_edit\"}.",
+  "examples": [
+    {
+      "choice": {
+        "joint": "press",
+        "material": "Stainless steel",
+        "shape": "elbow_45",
+        "size": "22"
+      },
+      "cmd": "build_piping_edit",
+      "occurrence": "O2"
+    }
+  ],
+  "properties": {
+    "allowed_angle": {
+      "description": "As build_piping's; left out: as the pipe has it: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "choice": {
+      "additionalProperties": false,
+      "description": "The choices, each narrowing those after it; one that is not possible goes to the nearest possible one, and one left out to the component's, the picked end's or the first",
+      "properties": {
+        "by_hand": {
+          "description": "The choices that stay when the picked end asks for others: its material, joint, size or wall; a component by hand also goes before the choices that are not",
+          "items": {
+            "enum": [
+              "material",
+              "joint",
+              "shape",
+              "other_end",
+              "size",
+              "component",
+              "connected_end",
+              "options"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "component": {
+          "additionalProperties": false,
+          "description": "One of several components that fit; one that does not fit the picked end is refused in words",
+          "properties": {
+            "component": {
+              "type": "string"
+            },
+            "library": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "library",
+            "component"
+          ],
+          "type": "object"
+        },
+        "connected_end": {
+          "description": "The end that is joined, by its name",
+          "type": "string"
+        },
+        "joint": {
+          "description": "The way of joining at the connected end",
+          "enum": [
+            "threaded",
+            "press",
+            "welded",
+            "flanged",
+            "soldered",
+            "compression",
+            "push_fit",
+            "glued",
+            "grooved"
+          ],
+          "type": "string"
+        },
+        "material": {
+          "description": "The material as the libraries name it (Stainless steel)",
+          "type": "string"
+        },
+        "options": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "The component's other options by name (a wall, a reducer's second size)",
+          "type": "object"
+        },
+        "other_end": {
+          "description": "Whether the other end takes a pipe or goes into a fitting",
+          "enum": [
+            "inside",
+            "outside"
+          ],
+          "type": "string"
+        },
+        "shape": {
+          "enum": [
+            "pipe",
+            "elbow_90",
+            "elbow_45",
+            "tee",
+            "cross",
+            "reducer",
+            "coupling",
+            "nipple",
+            "union",
+            "cap",
+            "flange"
+          ],
+          "type": "string"
+        },
+        "size": {
+          "description": "The size at the connected end as the library writes it (DN 25, 22, 1/2)",
+          "type": "string"
+        },
+        "standard": {
+          "type": "string"
+        },
+        "supplier": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cmd": {
+      "const": "build_piping_edit"
+    },
+    "depth": {
+      "description": "As build_piping's: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "length": {
+      "description": "A pipe's length; left out: as it is: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "modeled_threads": {
+      "description": "The threads cut into the body; left out: as they are",
+      "type": "boolean"
+    },
+    "occurrence": {
+      "description": "The placed component's occurrence (its path from the active component)",
+      "type": "string"
+    },
+    "rotate": {
+      "description": "As build_piping's: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "to": {
+      "description": "As build_piping's",
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "occurrence"
+  ],
+  "title": "build_piping_edit",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

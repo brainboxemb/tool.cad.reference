@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Adds an operation to a CAM setup. Result: operation (its id). Its reference: model_reference {\"command\": \"cam_operation_add\"}.",
+  "examples": [
+    {
+      "cmd": "cam_operation_add",
+      "operation": {
+        "inputs": [
+          {
+            "kind": "region",
+            "region": "r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}",
+            "sketch": "F1"
+          }
+        ],
+        "kind": {
+          "type": "pocket"
+        },
+        "stepover": 2.5,
+        "tool": 1
+      },
+      "setup": 1
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "cam_operation_add"
+    },
+    "index": {
+      "description": "Its place in the setup's order; last when left out",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "operation": {
+      "additionalProperties": false,
+      "description": "The operation's fields: kind and tool needed; the optional values null to clear (model_reference {\"section\": \"CAM: setups, operations and machines\"})",
+      "properties": {
+        "auto_bottom_from_selection": {
+          "description": "On a mill, resolve an empty Bottom for Contour and Drill from the selected geometry. Default true when adding these operations; edits preserve the saved choice unless given, and older operations preserve stock-bottom behavior until opted in.",
+          "type": "boolean"
+        },
+        "coolant": {
+          "description": "The coolant",
+          "enum": [
+            "off",
+            "flood",
+            "mist",
+            "air"
+          ],
+          "type": "string"
+        },
+        "cutting": {
+          "description": "{spindle_rpm, feed, plunge_feed, ramp_feed}, values; the tool's where left out; ramp_feed (ramps and helixes going down) empty: 70 % of the feed",
+          "type": "object"
+        },
+        "depths": {
+          "description": "{top, bottom, step_down}, values",
+          "type": "object"
+        },
+        "direction": {
+          "description": "The cutting direction",
+          "enum": [
+            "climb",
+            "conventional"
+          ],
+          "type": "string"
+        },
+        "entry": {
+          "description": "{\"kind\": \"plunge\"}, {\"kind\": \"ramp\", \"angle\"} or {\"kind\": \"helix\", \"radius\", \"angle\"}; null clears it",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "heights": {
+          "description": "{clearance, retract}, values",
+          "type": "object"
+        },
+        "inputs": {
+          "description": "What it cuts: {\"kind\": \"stock\"}, {\"kind\": \"face\", \"body\", \"face\"}, {\"kind\": \"region\", \"sketch\", \"region\"}, {\"kind\": \"edges\", \"body\", \"edges\"}, {\"kind\": \"curves\", \"sketch\", \"curves\"} or {\"kind\": \"point\", \"at\"}, each but the stock with its occurrence",
+          "type": "array"
+        },
+        "kind": {
+          "description": "{\"type\": \"facing\"}, {\"type\": \"contour\", \"side\": \"outside\" | \"inside\" | \"on\", \"width_of_cut\", \"height_of_cut\"} (for cam_cutting_calculate only, each {\"percent\": n} of the tool diameter or {\"length\": value}: width left out a full slot, height left out the step down), {\"type\": \"pocket\"}, {\"type\": \"drill\", \"peck\", \"chip_break\", \"canned_cycle\", \"cycle\": \"auto\" | \"drill\" | \"spot\" | \"dwell\" | \"peck\" | \"chip_break\" | \"tapping\" (with a tap tool; auto taps with a tap) | \"reaming\" (G85) | \"boring\" (G89 with the dwell) | \"stop_boring\" (out at the rapid, the spindle turning on; auto reams with a reamer, bores with a boring head), \"rigid_tapping\" (false: a floating holder; default true), \"already_drilled\" (true: no check that the setup's earlier operations drilled the holes for a tap, a reamer or a boring head), \"dwell\" (seconds), \"peck_reduction\", \"min_peck\", \"tip_through\", \"break_through\", \"holes\": {\"mode\": \"same_diameter\" | \"diameter_range\", \"min\", \"max\", \"same_depth\", \"same_top\", \"partial\"} (Hole Selection: more holes of the setup's bodies drilled after the picked ones)}, {\"type\": \"adaptive\", \"max_engagement\", \"rest\"} (degrees, more than 0 and less than 180; 45 when left out; rest {\"kind\": \"previous_operations\"} or {\"kind\": \"operation\", \"operation\"}: only what earlier operations left) or {\"type\": \"rest\", \"from_tool\", \"source\"} (source {\"kind\": \"bigger_tool\"} by default, {\"kind\": \"previous_operations\"} or {\"kind\": \"operation\", \"operation\"}: the stock as earlier operations of the setup cut it), or {\"type\": \"helical_bore\", \"pitch\", \"angle\" (degrees), \"finish\": {\"stock\", \"feed\"}, \"holes\" (as a drill's)} (round holes milled to size down a helix; its inputs holes' walls, circular edges or sketch circles), or {\"type\": \"trace\", \"sideways\": \"off\" | \"left\" | \"right\", \"axial_offset\", \"line_width\" (a V-bit's), \"one_way\", \"repeat\", \"preserve_order\", \"fade_in\", \"fade_out\" (how long an open line slopes down from Top at its start and up again at its end), \"fade_shape\": \"linear\" | \"smooth\"} (the tool along lines, open or closed: curves, edges, whole sketches and texts, each cut from its own height), or {\"type\": \"thread_mill\", \"thread\": {\"standard\", \"designation\"} or \"diameter\" and \"pitch\" with \"starts\" (left out: the picked holes' own thread), \"side\": \"inside\" | \"outside\", \"left_hand\", \"depth\", \"tip_radius\", \"passes\", \"constant_area\", \"spring_passes\", \"break_through\", \"holes\" (as a drill's), \"already_drilled\"} (a thread in drilled holes or on round bosses with a thread mill; its inputs holes' or bosses' walls, circular edges or sketch circles), or {\"type\": \"deburr\", \"edges\": \"picked\" (default) | \"all_but\" (all but its picked edges), \"width\", \"tip_offset\", \"min_angle\" (degrees), \"passes\", \"exclude_holes\": {\"min\", \"max\"} (diameters), \"only\": \"outside\" | \"holes\" (round ones), \"clearance\" (from the fixtures)} (a chamfer mill or a ball end mill breaks every sharp edge of the bodies it reaches from above, level or sloping; a lollipop or dovetail_mill, which needs a neck, those underneath from below, down through holes that earlier operations opened or beside the part; its inputs edges and bodies, none: all), or {\"type\": \"texture\", \"min_depth\", \"max_depth\", \"min_length\", \"max_length\", \"max_overlap\", \"variation\" (percent), \"angle\" (degrees), \"boundary_offset\", \"seed\", \"picked_curves\" (one stroke along each picked curve), \"follow_surface\", \"skip_air\"} (many short strokes of a ball end mill or a V-bit, the same for the same seed; its inputs areas, none: the stock's outline)",
+          "properties": {
+            "type": {
+              "enum": [
+                "facing",
+                "contour",
+                "pocket",
+                "drill",
+                "adaptive",
+                "rest",
+                "helical_bore",
+                "trace",
+                "thread_mill",
+                "deburr",
+                "texture"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        "lead": {
+          "description": "Arcs into and out of a wall, {radius}; null clears it",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Its name; default the kind's next (Pocket 2)",
+          "type": "string"
+        },
+        "spindle": {
+          "description": "The spindle's direction",
+          "enum": [
+            "cw",
+            "ccw"
+          ],
+          "type": "string"
+        },
+        "stepover": {
+          "description": "The stepover of facing, pocket offset loops, a helical bore's helices and the 3-axis operations; adaptive clearing and rest machining have none (null clears it): a number in mm, mm/min, rpm or degrees (the design's units), or an expression with units (\"0.25 in\", \"thickness + 1\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "stock_to_leave": {
+          "description": "The stock to leave (null clears it): a number in mm, mm/min, rpm or degrees (the design's units), or an expression with units (\"0.25 in\", \"thickness + 1\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "suppressed": {
+          "description": "Suppressed",
+          "type": "boolean"
+        },
+        "tabs": {
+          "description": "Holding tabs of a contour, {count, width, height} (count tabs on each outline, 1 to 64), {spacing, width, height} (a tab about every spacing mm along each outline, at least one; a value more than 0) or {positions, width, height} (one tab for each {\"kind\": \"point\", \"at\"} on the outline it is nearest, centered at its nearest place; an outline without one has no tabs); shape \"flat\" (the default) or \"triangular\" (ramped up along the outline to height at the tab's middle and down again); null clears them",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "tool": {
+          "description": "The tool's number in the setup's machine's library",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "setup": {
+      "description": "The setup: its id (a number) or its name",
+      "type": [
+        "integer",
+        "string"
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "setup",
+    "operation"
+  ],
+  "title": "cam_operation_add",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

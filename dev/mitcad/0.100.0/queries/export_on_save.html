@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>export_on_save – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Export on Save
+Native reference text Export on Save
+Query Fields Result export_on_save on, written (the formats a save writes), formats (each with its options), folder Queries Query Fields Result document features, marker, bodies (count), undo, redo (labels or null), redo_revision (the revision of the state Redo brings back, which no other state had, or null), undo_depth, pose_undo and pose_redo (a drag’s pose that comes first, only while there is one: The history of drag poses ), units {length, angle, length_display (Fractional inch display and input ), sketch_length_decimals (the places of sketch lengths in the design’s unit), sketch_length_decimals_by_unit (the places of every length unit by its symbol, 4 for one without a choice), sketch_length_trim, sketch_angle_decimals, sketch_angle_trim (set_units)}, warnings (what loading the file changed, such as renamed parameters), revision, modified (not the state last marked saved), names_replaced (true, only while the design is modified by nothing but its opening: mark_saved ), display {origin, isolated}, export_on_save (the formats a save writes too, only while any is ticked: Export on Save ); with components components, occurrences (counts), active_component timeline marker, entries and marker_entries (when any: when components were made and copied, When components were made and copied ), groups (when any: name, features in timeline order, folded true for one the timeline shows folded at first, a frame along sketch lines’ (A frame along sketch lines )) and features: uid, name, type, suppressed, status (ok, warning, error, suppressed, rolled_back, pending before the first recompute), error (only the error of a failed feature; null otherwise), level (error, warning, info for an import note alone, or null), acknowledged (true for a warning the user acknowledged, left out otherwise; see Acknowledged warnings ) and notices (when any: the error, the warnings and the import note with their levels; see Notices ), import (what the importer said about it, when it did: a fallback, a partial item, a placeholder; see The import’s outcomes on the timeline ), component (when not the root), made_component (for a feature that makes a component, a new-component operation or Component from Bodies: that component, which its bodies are in; the timeline marks the feature in its colour; see Features that follow an operation change ), made_components (all the components the feature makes, a list also of one; made_component is left out when there are several, New Bodies and New Components ), for a sketch before the marker dof (0 when fully constrained) and project_again (how many of its linked projections Project Again repairs; left out when none), for a sketch or construction feature visible and visible_set (its light bulb was set) and folder (when in one ), for a feature that uses sketches sketches (their uids in timeline order: profiles, paths, guides, curves or points it refers to, also while it is suppressed or after the marker; the browser lists the feature under each), for a curve feature curve_feature (true; left out otherwise) feature uid, brief (optional, false: a sketch’s def without what it draws, see A sketch’s brief definition ; a base feature’s without its bodies’ geometry data and control cages, see A base feature’s brief definition ) uid, name, type, suppressed, status, error (only a failure), level, notices (when any), visible, visible_set, folder (a sketch’s or construction feature’s, when in one ), warnings (when any; also as notices), import (the import note, when any), missing_profiles (when any: the profiles references of its definition that no region of their sketch shares a curve with any more, {&#34;sketch&#34;, &#34;region&#34;}; an edit panel leaves them out), def (parameters by name) parameters name, expression, unit (&#34;&#34; for unitless), value (mm or rad), text (the value in its unit, &#34;12.5 mm&#34;), number_text (the same without the unit, &#34;12.5&#34;; a text parameter’s text), shown_expression (the expression as the parameters table shows it: the number alone when the expression is one literal in the parameter’s own unit, &#34;10&#34; for 10 mm in a millimeter parameter, else the expression as written), comment, kind (user, model, reference: a driven dimension’s, read-only, linked: a linked skeleton’s, read-only), owner (the feature of a model or reference parameter), dependencies (names its expression and its limits use), favorite and published, type, and when set published_own, type_set, the form fields, overridden (Parameter forms ), group (a user parameter’s group, only when it is in one; Parameter groups ); for a user parameter something uses used_by (what keeps delete_parameter from deleting it, in words: features, bindings, CAM setups and operations, a sketch dimension of the drawing &lt;name&gt; and a dimensional constraint of the drawing &lt;name&gt; (of a component’s drawing with in &lt;component&gt;), the rule &lt;name&gt;, the configurations, and the parameters whose expressions use it, a feature’s as d1 of the feature Extrude1); with limits also limits, unclamped, unclamped_text, unclamped_number_text (without the unit), limited, limit_message, limit_references, and intrinsic for a feature’s own limits (Parameter limits ); for a driven dimension of a linked projection of a linked design’s circle or arc source_parameter and source_component (the parameter that drives that curve there and the linked component’s name; Linked parameter of a driven dimension ); for a linked one source_parameter, source_component and source_gone, and group under the component’s name (A linked skeleton’s parameters ) parameter_groups groups: every group of user parameters, a parent before its subgroups, in the order they were made: path, name (its own), parent (&#34;&#34; at the top), parameters (the names in it, not in its subgroups), its form fields (Parameter groups ); order: the top level’s form none: the design’s own form; or values alone: the design’s own form with these values tried, as the configure command takes them (null: the formula back); or component (or occurrence): an inserted component’s, with optional parameters (values to try, as set_component_parameters takes them; null: the row’s value) and config (a row of its source to try instead of its own); or library and values (as insert_component’s parameters): a library part’s before it is inserted (Options of inserted components ) the design’s form: fields, sections, rows, row, problems (Parameter forms ); with values the form they would give, with the cascade’s moves and refused (the rule that refuses them, or null) as configure answers them, without computing the design; a component’s: the source’s form in the component’s values, a bound field driven with bound and parameter, and parameters, config, row, designation, error, variants; a library part’s: the form with moves, refused, library, rev, component. Nothing changes evaluate expression, kind: length (default), angle or unitless; parameter (optional, Parameter limits ) value (mm or rad), text (in the document’s unit, &#34;40 mm&#34;), references (parameter names used), expression (with decimal points: &#34;d1 * 1,5&#34; gives &#34;d1 * 1.5&#34;); with parameter also limited, limited_value, limited_text appearances the library’s and the document’s appearances: its entry in Appearances appearance_image id, map (base_color default, normal, roughness, metalness, occlusion) an embedded image of an appearance’s texture set: data (base64), format, sha256 (Textures , Texture map sets ) render_settings the document’s render settings, every section and field (Render settings ) bodies properties, volumes, versions, bbox, bbox_known uid, name, component (when not the root’s), visible, material, appearance, face_appearances (Appearances of faces ) (when set), print_appearance (Print appearances ) (when it has one), kind (solid, sheet: a surface body, faces or open shells without a closed solid, mesh, empty; for every body, by which the Browser draws a body’s icon; none from a kernel that cannot tell), mesh: true for a mesh body (Mesh bodies in surface operations ); with &#34;properties&#34;: true also volume, area, center, bbox {min, max} (in the component’s coordinates), faces, edges (counts); with &#34;volumes&#34;: true only volume (cheaper); with &#34;versions&#34;: true also version, the shape’s version as 32 hexadecimal digits, which changes whenever the body’s shape does (MCP’s command results list the bodies a command changed); with &#34;bbox&#34;: true also bbox without the other properties (the boxes in MCP’s changes), measured beside each other, except for the bodies bbox_known names ({uid: version}) at their current versions (MCP’s snapshot after a command measures only the bodies it added or changed) profiles hashes, sketch (optional: a sketch’s uid or name, as Feature names are not unique reads it; only that sketch’s regions; a name or uid no sketch has is refused), measures (optional: each region’s area, center and box; MCP asks for them), point (optional, [u, v] in sketch coordinates: only the region that holds it), texts (optional, false: which regions are the letters of a sketch text) sketch, sketch_name, component (the sketch’s component, C0 for the root’s; the profile commands take a region by themselves only of the active component), region, consumed (an extrude uses it), face_bounded: true when an implicit supporting-face boundary participates; outline (whether the region is in its sketch’s outline set, false for a hole’s disc; left out for a face-bounded region and for a sketch whose closed curves cross) and curves_cross (true on every region of a sketch whose closed curves cross, see The outline set ); with &#34;hashes&#34;: true also hash (16 hex digits of the region’s geometry and sketch frame: the same while the profile’s face would be the same); with &#34;measures&#34;: true also area (mm², the outer loop less the holes, exact on its curves: lines, arcs, circles, ellipses, elliptical arcs and splines) and center (its centre of area, [u, v], exact too) and box ([[u, v], [u, v]], its least and greatest corner; a curved edge’s from points along it); with &#34;texts&#34;: true also text_ink (the ids of the texts, [&#34;t5&#34;], whose letters’ strokes the region is or is a piece of) and text_openings (those in whose letters it is an opening), each left out when there is none and for a QR code, see A whole sketch text as one profile ; point decides on the curves themselves (a point 1e-6 mm inside a curved edge is found), see Exact profile measures faces body; geometry, filters surface, min_area, max_area, normal, normal_tolerance, and offset, limit (Faces and edges with geometry ) per face: names, surface (plane, cylinder, …), area; with &#34;geometry&#34;: true also its surface’s geometry and bbox; with a filter, offset or limit an object: total, offset, faces (each also with index) edges body; geometry, filters curve, min_length, max_length, radius, between, and offset, limit (Faces and edges with geometry ) per edge: name, curve (line, circle, …), length; with &#34;geometry&#34;: true also its curve’s geometry and bbox; with a filter, offset or limit an object: total, offset, edges (each also with index) dependents uid dependents: uid, name of the features that refer to it, directly or through others, in timeline order (what delete_feature with dependents deletes too); a cut-scope exclusion is no reference, so a cut that only excludes the feature’s component or body is not listed; cam (left out when there is none): the CAM’s nests, setups and operations that pick the feature or one of those, {&#34;cam_nest&#34;|&#34;cam_setup&#34;|&#34;cam_operation&#34;: id, name}, an operation also with setup and setup_name: they stay when the features are deleted, without what they picked can_reorder uid, index ok, and error (the reason reorder_feature would give) when not threads cosmetic (optional, false: only the cosmetic threads, the ones the view draws; a modelled thread is in the geometry, and its faces are not measured then); linked (optional, false: the cosmetic threads of linked bodies and library components instead of the design’s own, The threads of linked bodies ) with bodies (optional: of these bodies only) threads on the bodies (thread features and tapped holes): feature, name, body, face, standard, designation, class, right_handed, modeled, major_diameter, minor_diameter, pitch, a multi-start thread’s starts and lead, a tapped hole’s thread along part of its wall its depth (mm from the hole’s start: its offset and length, as the hole’s callout gives it; the drawing sheet’s hole callouts write it), and from the face internal, radius, start, end (points on the axis where the thread begins and ends; a cosmetic thread’s end chamfers move them to where their cones meet the cylinder). A modelled thread whose crest lies on its face leaves pieces of the face between its grooves, and the face at the marker is measured. A modelled thread feature whose crest lies off its face (a class’s diameters, a radial clearance) takes or covers all of the face along its part, leaving nothing of it (over the whole face) or only what lies outside the part, which does not show where the thread runs: it is listed with the face measured on the body before the feature, as long as the faces it made from it are on the body, and its end chamfers move start and end to where their cones meet the crest. A tapped hole’s modelled thread whose crest lies off its wall (a radial clearance) is listed on the wall as the hole measured it before cutting the thread, as long as the thread’s faces made from it are on the body. A tapped hole’s cosmetic thread is listed on every copy of its wall too, whatever feature made the copy: a mirror or a pattern (of the hole, of faces or of bodies), a move with copy or a derive (so on a mirrored component’s body too), through copies of copies (F7:inst1(F3:hole0.wall)): under the hole’s feature with the copy’s body and face, its size, class, hand and part as the hole’s, measured on the copy’s wall from the copy’s start; a modelled one’s copies are in the geometry and are not listed. A copy a pattern scales (a Size per Step’s) is listed at the size it is built with: the size of the thread’s series at or below its major diameter times the copy’s factor (an M10 hole’s copies at 90 %: M9x1.25, M8x1.25, M7x1), with that size’s designation, diameters and pitch, a custom thread’s major diameter times the factor at its pitch, named &lt;major&gt;x&lt;pitch&gt;; a thread with no size that small is not listed on that copy (the pattern makes no such copy of a hole). Copies that are not scaled are listed at the hole’s size. Where a pattern steps the thread’s length, its offset, its starts or a custom thread’s major diameter or pitch for a copy of the hole, or a table pattern’s row sets them, the copy is listed with those values, as its hole callout writes them. Every thread is listed where its body is after later moves and scales, at the size it has there (The thread of a body scaled after it ). A cosmetic thread feature is listed on the copies of its faces the same way (F6:inst1(F4:side(c1))): under the thread’s feature with the copy’s body and face, its size, class, hand, part and end chamfers as the thread’s, measured on the copy from the copy’s own end, for the copies of a mirror or pattern (a table pattern too, but for a row that leaves the thread out) whose features include the thread (or a mirror or pattern that does), of a mirror or pattern of bodies or faces after the thread, and of a move with copy or a derive after it (so on a mirrored component’s body too), through copies of copies; a copy made without the thread (its feature mirrored alone, the body mirrored, moved or derived before the thread) is listed under no thread. A cosmetic thread feature that a pattern or mirror repeats alone is listed on each face it puts the thread on, a face at the place of the thread’s own moved there (another hole of an earlier pattern of the plain hole), under the thread’s feature with that face’s body and face, and on the copies of those that a later mirror or pattern of bodies or faces makes. A copy that a thread feature threads itself (a hole’s wall’s too) is listed under that feature only, and so are the copies made of it after that feature. Copies are listed in the order of their names thread_sizes standard (iso_metric, unified, whitworth, npt, tyre_valve, forming_screw, trapezoidal, iso_taper, iso_parallel or custom; all when left out) standards, ISO metric first, then Unified, Whitworth (bolt sizes, then the pipe sizes G 1/4), NPT, tyre valve, forming screw and trapezoidal threads (Tr8x1.5, the preferred pitch first), ISO 7-1’s taper threads (R, Rc) and its parallel internal ones (Rp, &#34;internal_only&#34;: true: for holes only), and last custom (&#34;custom&#34;: true, no sizes and no classes; its size is given): standard, title (the thread type’s name), default (true for ISO metric), sizes (smallest first: size as the table names it, 10, 1/4, #10; major_diameter mm; designations, the coarse pitch or UNC first, each one thread and hole accept; &#34;pitch_required&#34;: true where the standard has no coarse pitch, so that the size alone, M65, is no designation), classes_external, classes_internal, default_class_external (6g, 2A, Medium, Standard, 7e), default_class_internal (6H, 2B, Medium, Standard, 7H); a taper pipe thread’s size also tap_drill (mm: the minor diameter of the internal thread its effective length into it, NPT’s L2 and ISO 7-1’s gauge length); a size whose designations name the side (ISO 7-1’s taper threads) also designations_external (a shaft’s: R 1/4) and designations_internal (a hole’s: Rc 1/4) thread_chamfer designation, standard (iso_metric when left out), internal (false when left out); for custom major and pitch instead of designation, and optionally the diameters of a profile of its own the size’s default end chamfer (thread ): diameter (mm, from the size table), angle (45, degrees to the axis) named_views in the order added: name, eye, target, up, perspective (when true), orthographic_faces (when true), height, display_state (the Display State the view brings, when set) recompute_times the features the last recompute evaluated (cache hits left out), in timeline order: uid, name, type, ms (wall time of its evaluation); and ms, their sum changes_since_saved known (the state last marked saved is on the undo or redo stack, or is this one), steps: oldest first, the labels of the undo steps made since (Change d3), or Undo &lt;label&gt; for those undone since, leaving out those that changed only what is isolated; empty when nothing else changed or not known (never saved, a step dropped by a new command after undo) report timeline and bodies with properties; with components also components and instances (with properties) Export on Save in the design file The design file keeps which STEP, STL and 3MF files a save writes, their options and their folder as export_on_save (formats, folder), only when that is not the default: a design with nothing ticked is written as before. A folder on one computer alone is not in the file, which then says {&#34;in&#34;: &#34;computer&#34;}. The document query has export_on_save, the list of the formats, while any is ticked. The commands, the query and what a save writes: Export on Save ." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.100.0/queries/export_on_save.html" itemprop="url" />
+
+<meta property="og:title" content="export_on_save">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+Export on Save
+Native reference text
+    Export on Save
+
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					export_on_save
+					
+					on, written (the formats a save writes), formats (each with its options), folder
+			
+	
+
+Queries
+    
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					document
+					
+					features, marker, bodies (count), undo, redo (labels or null), redo_revision (the revision of the state Redo brings back, which no other state had, or null), undo_depth, pose_undo and pose_redo (a drag&rsquo;s pose that comes first, only while there is one: The history of drag poses
+), units {length, angle, length_display (Fractional inch display and input
+), sketch_length_decimals (the places of sketch lengths in the design&rsquo;s unit), sketch_length_decimals_by_unit (the places of every length unit by its symbol, 4 for one without a choice), sketch_length_trim, sketch_angle_decimals, sketch_angle_trim (set_units)}, warnings (what loading the file changed, such as renamed parameters), revision, modified (not the state last marked saved), names_replaced (true, only while the design is modified by nothing but its opening: mark_saved
+), display {origin, isolated}, export_on_save (the formats a save writes too, only while any is ticked: Export on Save
+); with components components, occurrences (counts), active_component
+			
+			
+					timeline
+					
+					marker, entries and marker_entries (when any: when components were made and copied, When components were made and copied
+), groups (when any: name, features in timeline order, folded true for one the timeline shows folded at first, a frame along sketch lines&rsquo; (A frame along sketch lines
+)) and features: uid, name, type, suppressed, status (ok, warning, error, suppressed, rolled_back, pending before the first recompute), error (only the error of a failed feature; null otherwise), level (error, warning, info for an import note alone, or null), acknowledged (true for a warning the user acknowledged, left out otherwise; see Acknowledged warnings
+) and notices (when any: the error, the warnings and the import note with their levels; see Notices
+), import (what the importer said about it, when it did: a fallback, a partial item, a placeholder; see The import&rsquo;s outcomes on the timeline
+), component (when not the root), made_component (for a feature that makes a component, a new-component operation or Component from Bodies: that component, which its bodies are in; the timeline marks the feature in its colour; see Features that follow an operation change
+), made_components (all the components the feature makes, a list also of one; made_component is left out when there are several, New Bodies and New Components
+), for a sketch before the marker dof (0 when fully constrained) and project_again (how many of its linked projections Project Again
+ repairs; left out when none), for a sketch or construction feature visible and visible_set (its light bulb was set) and folder (when in one
+), for a feature that uses sketches sketches (their uids in timeline order: profiles, paths, guides, curves or points it refers to, also while it is suppressed or after the marker; the browser lists the feature under each), for a curve feature
+ curve_feature (true; left out otherwise)
+			
+			
+					feature
+					uid, brief (optional, false: a sketch&rsquo;s def without what it draws, see A sketch&rsquo;s brief definition
+; a base feature&rsquo;s without its bodies&rsquo; geometry data and control cages, see A base feature&rsquo;s brief definition
+)
+					uid, name, type, suppressed, status, error (only a failure), level, notices (when any), visible, visible_set, folder (a sketch&rsquo;s or construction feature&rsquo;s, when in one
+), warnings (when any; also as notices), import (the import note, when any), missing_profiles (when any: the profiles references of its definition that no region of their sketch shares a curve with any more, {&quot;sketch&quot;, &quot;region&quot;}; an edit panel leaves them out), def (parameters by name)
+			
+			
+					parameters
+					
+					name, expression, unit (&quot;&quot; for unitless), value (mm or rad), text (the value in its unit, &quot;12.5 mm&quot;), number_text (the same without the unit, &quot;12.5&quot;; a text parameter&rsquo;s text), shown_expression (the expression as the parameters table shows it: the number alone when the expression is one literal in the parameter&rsquo;s own unit, &quot;10&quot; for 10 mm in a millimeter parameter, else the expression as written), comment, kind (user, model, reference: a driven dimension&rsquo;s, read-only, linked: a linked skeleton&rsquo;s, read-only), owner (the feature of a model or reference parameter), dependencies (names its expression and its limits use), favorite and published, type, and when set published_own, type_set, the form fields, overridden (Parameter forms
+), group (a user parameter&rsquo;s group, only when it is in one; Parameter groups
+); for a user parameter something uses used_by (what keeps delete_parameter from deleting it, in words: features, bindings, CAM setups and operations, a sketch dimension of the drawing &lt;name&gt; and a dimensional constraint of the drawing &lt;name&gt; (of a component&rsquo;s drawing with  in &lt;component&gt;), the rule &lt;name&gt;, the configurations, and the parameters whose expressions use it, a feature&rsquo;s as d1 of the feature Extrude1); with limits also limits, unclamped, unclamped_text, unclamped_number_text (without the unit), limited, limit_message, limit_references, and intrinsic for a feature&rsquo;s own limits (Parameter limits
+); for a driven dimension of a linked projection of a linked design&rsquo;s circle or arc source_parameter and source_component (the parameter that drives that curve there and the linked component&rsquo;s name; Linked parameter of a driven dimension
+); for a linked one source_parameter, source_component and source_gone, and group under the component&rsquo;s name (A linked skeleton&rsquo;s parameters
+)
+			
+			
+					parameter_groups
+					
+					groups: every group of user parameters, a parent before its subgroups, in the order they were made: path, name (its own), parent (&quot;&quot; at the top), parameters (the names in it, not in its subgroups), its form fields (Parameter groups
+); order: the top level&rsquo;s
+			
+			
+					form
+					none: the design&rsquo;s own form; or values alone: the design&rsquo;s own form with these values tried, as the configure command takes them (null: the formula back); or component (or occurrence): an inserted component&rsquo;s, with optional parameters (values to try, as set_component_parameters takes them; null: the row&rsquo;s value) and config (a row of its source to try instead of its own); or library and values (as insert_component&rsquo;s parameters): a library part&rsquo;s before it is inserted (Options of inserted components
+)
+					the design&rsquo;s form: fields, sections, rows, row, problems (Parameter forms
+); with values the form they would give, with the cascade&rsquo;s moves and refused (the rule that refuses them, or null) as configure answers them, without computing the design; a component&rsquo;s: the source&rsquo;s form in the component&rsquo;s values, a bound field driven with bound and parameter, and parameters, config, row, designation, error, variants; a library part&rsquo;s: the form with moves, refused, library, rev, component. Nothing changes
+			
+			
+					evaluate
+					expression, kind: length (default), angle or unitless; parameter (optional, Parameter limits
+)
+					value (mm or rad), text (in the document&rsquo;s unit, &quot;40 mm&quot;), references (parameter names used), expression (with decimal points: &quot;d1 * 1,5&quot; gives &quot;d1 * 1.5&quot;); with parameter also limited, limited_value, limited_text
+			
+			
+					appearances
+
+					
+					the library&rsquo;s and the document&rsquo;s appearances: its entry in Appearances
+
+			
+			
+					appearance_image
+					id, map (base_color default, normal, roughness, metalness, occlusion)
+					an embedded image of an appearance&rsquo;s texture set: data (base64), format, sha256 (Textures
+, Texture map sets
+)
+			
+			
+					render_settings
+					
+					the document&rsquo;s render settings, every section and field (Render settings
+)
+			
+			
+					bodies
+					properties, volumes, versions, bbox, bbox_known
+					uid, name, component (when not the root&rsquo;s), visible, material, appearance, face_appearances (Appearances of faces
+) (when set), print_appearance (Print appearances
+) (when it has one), kind (solid, sheet: a surface body, faces or open shells without a closed solid, mesh, empty; for every body, by which the Browser draws a body&rsquo;s icon; none from a kernel that cannot tell), mesh: true for a mesh body (Mesh bodies in surface operations
+); with &quot;properties&quot;: true also volume, area, center, bbox {min, max} (in the component&rsquo;s coordinates), faces, edges (counts); with &quot;volumes&quot;: true only volume (cheaper); with &quot;versions&quot;: true also version, the shape&rsquo;s version as 32 hexadecimal digits, which changes whenever the body&rsquo;s shape does (MCP&rsquo;s command results list the bodies a command changed); with &quot;bbox&quot;: true also bbox without the other properties (the boxes in MCP&rsquo;s changes), measured beside each other, except for the bodies bbox_known names ({uid: version}) at their current versions (MCP&rsquo;s snapshot after a command measures only the bodies it added or changed)
+			
+			
+					profiles
+					hashes, sketch (optional: a sketch&rsquo;s uid or name, as Feature names are not unique
+ reads it; only that sketch&rsquo;s regions; a name or uid no sketch has is refused), measures (optional: each region&rsquo;s area, center and box; MCP asks for them), point (optional, [u, v] in sketch coordinates: only the region that holds it), texts (optional, false: which regions are the letters of a sketch text)
+					sketch, sketch_name, component (the sketch&rsquo;s component, C0 for the root&rsquo;s; the profile commands take a region by themselves only of the active component), region, consumed (an extrude uses it), face_bounded: true when an implicit supporting-face boundary participates; outline (whether the region is in its sketch&rsquo;s outline set, false for a hole&rsquo;s disc; left out for a face-bounded region and for a sketch whose closed curves cross) and curves_cross (true on every region of a sketch whose closed curves cross, see The outline set
+); with &quot;hashes&quot;: true also hash (16 hex digits of the region&rsquo;s geometry and sketch frame: the same while the profile&rsquo;s face would be the same); with &quot;measures&quot;: true also area (mm², the outer loop less the holes, exact on its curves: lines, arcs, circles, ellipses, elliptical arcs and splines) and center (its centre of area, [u, v], exact too) and box ([[u, v], [u, v]], its least and greatest corner; a curved edge&rsquo;s from points along it); with &quot;texts&quot;: true also text_ink (the ids of the texts, [&quot;t5&quot;], whose letters&rsquo; strokes the region is or is a piece of) and text_openings (those in whose letters it is an opening), each left out when there is none and for a QR code, see A whole sketch text as one profile
+; point decides on the curves themselves (a point 1e-6 mm inside a curved edge is found), see Exact profile measures
+
+			
+			
+					faces
+					body; geometry, filters surface, min_area, max_area, normal, normal_tolerance, and offset, limit (Faces and edges with geometry
+)
+					per face: names, surface (plane, cylinder, …), area; with &quot;geometry&quot;: true also its surface&rsquo;s geometry and bbox; with a filter, offset or limit an object: total, offset, faces (each also with index)
+			
+			
+					edges
+					body; geometry, filters curve, min_length, max_length, radius, between, and offset, limit (Faces and edges with geometry
+)
+					per edge: name, curve (line, circle, …), length; with &quot;geometry&quot;: true also its curve&rsquo;s geometry and bbox; with a filter, offset or limit an object: total, offset, edges (each also with index)
+			
+			
+					dependents
+					uid
+					dependents: uid, name of the features that refer to it, directly or through others, in timeline order (what delete_feature with dependents deletes too); a cut-scope exclusion is no reference, so a cut that only excludes the feature&rsquo;s component or body is not listed; cam (left out when there is none): the CAM&rsquo;s nests, setups and operations that pick the feature or one of those, {&quot;cam_nest&quot;|&quot;cam_setup&quot;|&quot;cam_operation&quot;: id, name}, an operation also with setup and setup_name: they stay when the features are deleted, without what they picked
+			
+			
+					can_reorder
+					uid, index
+					ok, and error (the reason reorder_feature would give) when not
+			
+			
+					threads
+					cosmetic (optional, false: only the cosmetic threads, the ones the view draws; a modelled thread is in the geometry, and its faces are not measured then); linked (optional, false: the cosmetic threads of linked bodies and library components instead of the design&rsquo;s own, The threads of linked bodies
+) with bodies (optional: of these bodies only)
+					threads on the bodies (thread features and tapped holes): feature, name, body, face, standard, designation, class, right_handed, modeled, major_diameter, minor_diameter, pitch, a multi-start thread&rsquo;s starts and lead, a tapped hole&rsquo;s thread along part of its wall its depth (mm from the hole&rsquo;s start: its offset and length, as the hole&rsquo;s callout gives it; the drawing sheet&rsquo;s hole callouts write it), and from the face internal, radius, start, end (points on the axis where the thread begins and ends; a cosmetic thread&rsquo;s end chamfers move them to where their cones meet the cylinder). A modelled thread whose crest lies on its face leaves pieces of the face between its grooves, and the face at the marker is measured. A modelled thread feature whose crest lies off its face (a class&rsquo;s diameters, a radial clearance) takes or covers all of the face along its part, leaving nothing of it (over the whole face) or only what lies outside the part, which does not show where the thread runs: it is listed with the face measured on the body before the feature, as long as the faces it made from it are on the body, and its end chamfers move start and end to where their cones meet the crest. A tapped hole&rsquo;s modelled thread whose crest lies off its wall (a radial clearance) is listed on the wall as the hole measured it before cutting the thread, as long as the thread&rsquo;s faces made from it are on the body. A tapped hole&rsquo;s cosmetic thread is listed on every copy of its wall too, whatever feature made the copy: a mirror or a pattern (of the hole, of faces or of bodies), a move with copy or a derive (so on a mirrored component&rsquo;s body too), through copies of copies (F7:inst1(F3:hole0.wall)): under the hole&rsquo;s feature with the copy&rsquo;s body and face, its size, class, hand and part as the hole&rsquo;s, measured on the copy&rsquo;s wall from the copy&rsquo;s start; a modelled one&rsquo;s copies are in the geometry and are not listed. A copy a pattern scales (a Size per Step&rsquo;s) is listed at the size it is built with: the size of the thread&rsquo;s series at or below its major diameter times the copy&rsquo;s factor (an M10 hole&rsquo;s copies at 90 %: M9x1.25, M8x1.25, M7x1), with that size&rsquo;s designation, diameters and pitch, a custom thread&rsquo;s major diameter times the factor at its pitch, named &lt;major&gt;x&lt;pitch&gt;; a thread with no size that small is not listed on that copy (the pattern makes no such copy of a hole). Copies that are not scaled are listed at the hole&rsquo;s size. Where a pattern steps the thread&rsquo;s length, its offset, its starts or a custom thread&rsquo;s major diameter or pitch for a copy of the hole, or a table pattern&rsquo;s row sets them, the copy is listed with those values, as its hole callout writes them. Every thread is listed where its body is after later moves and scales, at the size it has there (The thread of a body scaled after it
+). A cosmetic thread feature is listed on the copies of its faces the same way (F6:inst1(F4:side(c1))): under the thread&rsquo;s feature with the copy&rsquo;s body and face, its size, class, hand, part and end chamfers as the thread&rsquo;s, measured on the copy from the copy&rsquo;s own end, for the copies of a mirror or pattern (a table pattern too, but for a row that leaves the thread out) whose features include the thread (or a mirror or pattern that does), of a mirror or pattern of bodies or faces after the thread, and of a move with copy or a derive after it (so on a mirrored component&rsquo;s body too), through copies of copies; a copy made without the thread (its feature mirrored alone, the body mirrored, moved or derived before the thread) is listed under no thread. A cosmetic thread feature that a pattern or mirror repeats alone is listed on each face it puts the thread on, a face at the place of the thread&rsquo;s own moved there (another hole of an earlier pattern of the plain hole), under the thread&rsquo;s feature with that face&rsquo;s body and face, and on the copies of those that a later mirror or pattern of bodies or faces makes. A copy that a thread feature threads itself (a hole&rsquo;s wall&rsquo;s too) is listed under that feature only, and so are the copies made of it after that feature. Copies are listed in the order of their names
+			
+			
+					thread_sizes
+					standard (iso_metric, unified, whitworth, npt, tyre_valve, forming_screw, trapezoidal, iso_taper, iso_parallel or custom; all when left out)
+					standards, ISO metric first, then Unified, Whitworth (bolt sizes, then the pipe sizes G 1/4), NPT, tyre valve, forming screw and trapezoidal threads (Tr8x1.5, the preferred pitch first), ISO 7-1&rsquo;s taper threads (R, Rc) and its parallel internal ones (Rp, &quot;internal_only&quot;: true: for holes only), and last custom (&quot;custom&quot;: true, no sizes and no classes; its size is given): standard, title (the thread type&rsquo;s name), default (true for ISO metric), sizes (smallest first: size as the table names it, 10, 1/4, #10; major_diameter mm; designations, the coarse pitch or UNC first, each one thread and hole accept; &quot;pitch_required&quot;: true where the standard has no coarse pitch, so that the size alone, M65, is no designation), classes_external, classes_internal, default_class_external (6g, 2A, Medium, Standard, 7e), default_class_internal (6H, 2B, Medium, Standard, 7H); a taper pipe thread&rsquo;s size also tap_drill (mm: the minor diameter of the internal thread its effective length into it, NPT&rsquo;s L2 and ISO 7-1&rsquo;s gauge length); a size whose designations name the side (ISO 7-1&rsquo;s taper threads) also designations_external (a shaft&rsquo;s: R 1/4) and designations_internal (a hole&rsquo;s: Rc 1/4)
+			
+			
+					thread_chamfer
+					designation, standard (iso_metric when left out), internal (false when left out); for custom major and pitch instead of designation, and optionally the diameters of a profile of its own
+
+					the size&rsquo;s default end chamfer (thread
+): diameter (mm, from the size table), angle (45, degrees to the axis)
+			
+			
+					named_views
+					
+					in the order added: name, eye, target, up, perspective (when true), orthographic_faces (when true), height, display_state (the Display State
+ the view brings, when set)
+			
+			
+					recompute_times
+					
+					the features the last recompute evaluated (cache hits left out), in timeline order: uid, name, type, ms (wall time of its evaluation); and ms, their sum
+			
+			
+					changes_since_saved
+					
+					known (the state last marked saved is on the undo or redo stack, or is this one), steps: oldest first, the labels of the undo steps made since (Change d3), or Undo &lt;label&gt; for those undone since, leaving out those that changed only what is isolated; empty when nothing else changed or not known (never saved, a step dropped by a new command after undo)
+			
+			
+					report
+					
+					timeline and bodies with properties; with components also components and instances (with properties)
+			
+	
+
+Export on Save in the design file
+    The design file keeps which STEP, STL and 3MF files a save writes, their
+options and their folder as export_on_save (formats, folder), only when
+that is not the default: a design with nothing ticked is written as before.
+A folder on one computer alone is not in the file, which then says
+{&quot;in&quot;: &quot;computer&quot;}. The document query has export_on_save, the list of
+the formats, while any is ticked. The commands, the query and what a save
+writes: Export on Save
+.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.100.0/queries/export_on_save.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="export_on_save">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Export on Save
+Native reference text Export on Save
+Query Fields Result export_on_save on, written (the formats a save writes), formats (each with its options), folder Queries Query Fields Result document features, marker, bodies (count), undo, redo (labels or null), redo_revision (the revision of the state Redo brings back, which no other state had, or null), undo_depth, pose_undo and pose_redo (a drag’s pose that comes first, only while there is one: The history of drag poses ), units {length, angle, length_display (Fractional inch display and input ), sketch_length_decimals (the places of sketch lengths in the design’s unit), sketch_length_decimals_by_unit (the places of every length unit by its symbol, 4 for one without a choice), sketch_length_trim, sketch_angle_decimals, sketch_angle_trim (set_units)}, warnings (what loading the file changed, such as renamed parameters), revision, modified (not the state last marked saved), names_replaced (true, only while the design is modified by nothing but its opening: mark_saved ), display {origin, isolated}, export_on_save (the formats a save writes too, only while any is ticked: Export on Save ); with components components, occurrences (counts), active_component timeline marker, entries and marker_entries (when any: when components were made and copied, When components were made and copied ), groups (when any: name, features in timeline order, folded true for one the timeline shows folded at first, a frame along sketch lines’ (A frame along sketch lines )) and features: uid, name, type, suppressed, status (ok, warning, error, suppressed, rolled_back, pending before the first recompute), error (only the error of a failed feature; null otherwise), level (error, warning, info for an import note alone, or null), acknowledged (true for a warning the user acknowledged, left out otherwise; see Acknowledged warnings ) and notices (when any: the error, the warnings and the import note with their levels; see Notices ), import (what the importer said about it, when it did: a fallback, a partial item, a placeholder; see The import’s outcomes on the timeline ), component (when not the root), made_component (for a feature that makes a component, a new-component operation or Component from Bodies: that component, which its bodies are in; the timeline marks the feature in its colour; see Features that follow an operation change ), made_components (all the components the feature makes, a list also of one; made_component is left out when there are several, New Bodies and New Components ), for a sketch before the marker dof (0 when fully constrained) and project_again (how many of its linked projections Project Again repairs; left out when none), for a sketch or construction feature visible and visible_set (its light bulb was set) and folder (when in one ), for a feature that uses sketches sketches (their uids in timeline order: profiles, paths, guides, curves or points it refers to, also while it is suppressed or after the marker; the browser lists the feature under each), for a curve feature curve_feature (true; left out otherwise) feature uid, brief (optional, false: a sketch’s def without what it draws, see A sketch’s brief definition ; a base feature’s without its bodies’ geometry data and control cages, see A base feature’s brief definition ) uid, name, type, suppressed, status, error (only a failure), level, notices (when any), visible, visible_set, folder (a sketch’s or construction feature’s, when in one ), warnings (when any; also as notices), import (the import note, when any), missing_profiles (when any: the profiles references of its definition that no region of their sketch shares a curve with any more, {&#34;sketch&#34;, &#34;region&#34;}; an edit panel leaves them out), def (parameters by name) parameters name, expression, unit (&#34;&#34; for unitless), value (mm or rad), text (the value in its unit, &#34;12.5 mm&#34;), number_text (the same without the unit, &#34;12.5&#34;; a text parameter’s text), shown_expression (the expression as the parameters table shows it: the number alone when the expression is one literal in the parameter’s own unit, &#34;10&#34; for 10 mm in a millimeter parameter, else the expression as written), comment, kind (user, model, reference: a driven dimension’s, read-only, linked: a linked skeleton’s, read-only), owner (the feature of a model or reference parameter), dependencies (names its expression and its limits use), favorite and published, type, and when set published_own, type_set, the form fields, overridden (Parameter forms ), group (a user parameter’s group, only when it is in one; Parameter groups ); for a user parameter something uses used_by (what keeps delete_parameter from deleting it, in words: features, bindings, CAM setups and operations, a sketch dimension of the drawing &lt;name&gt; and a dimensional constraint of the drawing &lt;name&gt; (of a component’s drawing with in &lt;component&gt;), the rule &lt;name&gt;, the configurations, and the parameters whose expressions use it, a feature’s as d1 of the feature Extrude1); with limits also limits, unclamped, unclamped_text, unclamped_number_text (without the unit), limited, limit_message, limit_references, and intrinsic for a feature’s own limits (Parameter limits ); for a driven dimension of a linked projection of a linked design’s circle or arc source_parameter and source_component (the parameter that drives that curve there and the linked component’s name; Linked parameter of a driven dimension ); for a linked one source_parameter, source_component and source_gone, and group under the component’s name (A linked skeleton’s parameters ) parameter_groups groups: every group of user parameters, a parent before its subgroups, in the order they were made: path, name (its own), parent (&#34;&#34; at the top), parameters (the names in it, not in its subgroups), its form fields (Parameter groups ); order: the top level’s form none: the design’s own form; or values alone: the design’s own form with these values tried, as the configure command takes them (null: the formula back); or component (or occurrence): an inserted component’s, with optional parameters (values to try, as set_component_parameters takes them; null: the row’s value) and config (a row of its source to try instead of its own); or library and values (as insert_component’s parameters): a library part’s before it is inserted (Options of inserted components ) the design’s form: fields, sections, rows, row, problems (Parameter forms ); with values the form they would give, with the cascade’s moves and refused (the rule that refuses them, or null) as configure answers them, without computing the design; a component’s: the source’s form in the component’s values, a bound field driven with bound and parameter, and parameters, config, row, designation, error, variants; a library part’s: the form with moves, refused, library, rev, component. Nothing changes evaluate expression, kind: length (default), angle or unitless; parameter (optional, Parameter limits ) value (mm or rad), text (in the document’s unit, &#34;40 mm&#34;), references (parameter names used), expression (with decimal points: &#34;d1 * 1,5&#34; gives &#34;d1 * 1.5&#34;); with parameter also limited, limited_value, limited_text appearances the library’s and the document’s appearances: its entry in Appearances appearance_image id, map (base_color default, normal, roughness, metalness, occlusion) an embedded image of an appearance’s texture set: data (base64), format, sha256 (Textures , Texture map sets ) render_settings the document’s render settings, every section and field (Render settings ) bodies properties, volumes, versions, bbox, bbox_known uid, name, component (when not the root’s), visible, material, appearance, face_appearances (Appearances of faces ) (when set), print_appearance (Print appearances ) (when it has one), kind (solid, sheet: a surface body, faces or open shells without a closed solid, mesh, empty; for every body, by which the Browser draws a body’s icon; none from a kernel that cannot tell), mesh: true for a mesh body (Mesh bodies in surface operations ); with &#34;properties&#34;: true also volume, area, center, bbox {min, max} (in the component’s coordinates), faces, edges (counts); with &#34;volumes&#34;: true only volume (cheaper); with &#34;versions&#34;: true also version, the shape’s version as 32 hexadecimal digits, which changes whenever the body’s shape does (MCP’s command results list the bodies a command changed); with &#34;bbox&#34;: true also bbox without the other properties (the boxes in MCP’s changes), measured beside each other, except for the bodies bbox_known names ({uid: version}) at their current versions (MCP’s snapshot after a command measures only the bodies it added or changed) profiles hashes, sketch (optional: a sketch’s uid or name, as Feature names are not unique reads it; only that sketch’s regions; a name or uid no sketch has is refused), measures (optional: each region’s area, center and box; MCP asks for them), point (optional, [u, v] in sketch coordinates: only the region that holds it), texts (optional, false: which regions are the letters of a sketch text) sketch, sketch_name, component (the sketch’s component, C0 for the root’s; the profile commands take a region by themselves only of the active component), region, consumed (an extrude uses it), face_bounded: true when an implicit supporting-face boundary participates; outline (whether the region is in its sketch’s outline set, false for a hole’s disc; left out for a face-bounded region and for a sketch whose closed curves cross) and curves_cross (true on every region of a sketch whose closed curves cross, see The outline set ); with &#34;hashes&#34;: true also hash (16 hex digits of the region’s geometry and sketch frame: the same while the profile’s face would be the same); with &#34;measures&#34;: true also area (mm², the outer loop less the holes, exact on its curves: lines, arcs, circles, ellipses, elliptical arcs and splines) and center (its centre of area, [u, v], exact too) and box ([[u, v], [u, v]], its least and greatest corner; a curved edge’s from points along it); with &#34;texts&#34;: true also text_ink (the ids of the texts, [&#34;t5&#34;], whose letters’ strokes the region is or is a piece of) and text_openings (those in whose letters it is an opening), each left out when there is none and for a QR code, see A whole sketch text as one profile ; point decides on the curves themselves (a point 1e-6 mm inside a curved edge is found), see Exact profile measures faces body; geometry, filters surface, min_area, max_area, normal, normal_tolerance, and offset, limit (Faces and edges with geometry ) per face: names, surface (plane, cylinder, …), area; with &#34;geometry&#34;: true also its surface’s geometry and bbox; with a filter, offset or limit an object: total, offset, faces (each also with index) edges body; geometry, filters curve, min_length, max_length, radius, between, and offset, limit (Faces and edges with geometry ) per edge: name, curve (line, circle, …), length; with &#34;geometry&#34;: true also its curve’s geometry and bbox; with a filter, offset or limit an object: total, offset, edges (each also with index) dependents uid dependents: uid, name of the features that refer to it, directly or through others, in timeline order (what delete_feature with dependents deletes too); a cut-scope exclusion is no reference, so a cut that only excludes the feature’s component or body is not listed; cam (left out when there is none): the CAM’s nests, setups and operations that pick the feature or one of those, {&#34;cam_nest&#34;|&#34;cam_setup&#34;|&#34;cam_operation&#34;: id, name}, an operation also with setup and setup_name: they stay when the features are deleted, without what they picked can_reorder uid, index ok, and error (the reason reorder_feature would give) when not threads cosmetic (optional, false: only the cosmetic threads, the ones the view draws; a modelled thread is in the geometry, and its faces are not measured then); linked (optional, false: the cosmetic threads of linked bodies and library components instead of the design’s own, The threads of linked bodies ) with bodies (optional: of these bodies only) threads on the bodies (thread features and tapped holes): feature, name, body, face, standard, designation, class, right_handed, modeled, major_diameter, minor_diameter, pitch, a multi-start thread’s starts and lead, a tapped hole’s thread along part of its wall its depth (mm from the hole’s start: its offset and length, as the hole’s callout gives it; the drawing sheet’s hole callouts write it), and from the face internal, radius, start, end (points on the axis where the thread begins and ends; a cosmetic thread’s end chamfers move them to where their cones meet the cylinder). A modelled thread whose crest lies on its face leaves pieces of the face between its grooves, and the face at the marker is measured. A modelled thread feature whose crest lies off its face (a class’s diameters, a radial clearance) takes or covers all of the face along its part, leaving nothing of it (over the whole face) or only what lies outside the part, which does not show where the thread runs: it is listed with the face measured on the body before the feature, as long as the faces it made from it are on the body, and its end chamfers move start and end to where their cones meet the crest. A tapped hole’s modelled thread whose crest lies off its wall (a radial clearance) is listed on the wall as the hole measured it before cutting the thread, as long as the thread’s faces made from it are on the body. A tapped hole’s cosmetic thread is listed on every copy of its wall too, whatever feature made the copy: a mirror or a pattern (of the hole, of faces or of bodies), a move with copy or a derive (so on a mirrored component’s body too), through copies of copies (F7:inst1(F3:hole0.wall)): under the hole’s feature with the copy’s body and face, its size, class, hand and part as the hole’s, measured on the copy’s wall from the copy’s start; a modelled one’s copies are in the geometry and are not listed. A copy a pattern scales (a Size per Step’s) is listed at the size it is built with: the size of the thread’s series at or below its major diameter times the copy’s factor (an M10 hole’s copies at 90 %: M9x1.25, M8x1.25, M7x1), with that size’s designation, diameters and pitch, a custom thread’s major diameter times the factor at its pitch, named &lt;major&gt;x&lt;pitch&gt;; a thread with no size that small is not listed on that copy (the pattern makes no such copy of a hole). Copies that are not scaled are listed at the hole’s size. Where a pattern steps the thread’s length, its offset, its starts or a custom thread’s major diameter or pitch for a copy of the hole, or a table pattern’s row sets them, the copy is listed with those values, as its hole callout writes them. Every thread is listed where its body is after later moves and scales, at the size it has there (The thread of a body scaled after it ). A cosmetic thread feature is listed on the copies of its faces the same way (F6:inst1(F4:side(c1))): under the thread’s feature with the copy’s body and face, its size, class, hand, part and end chamfers as the thread’s, measured on the copy from the copy’s own end, for the copies of a mirror or pattern (a table pattern too, but for a row that leaves the thread out) whose features include the thread (or a mirror or pattern that does), of a mirror or pattern of bodies or faces after the thread, and of a move with copy or a derive after it (so on a mirrored component’s body too), through copies of copies; a copy made without the thread (its feature mirrored alone, the body mirrored, moved or derived before the thread) is listed under no thread. A cosmetic thread feature that a pattern or mirror repeats alone is listed on each face it puts the thread on, a face at the place of the thread’s own moved there (another hole of an earlier pattern of the plain hole), under the thread’s feature with that face’s body and face, and on the copies of those that a later mirror or pattern of bodies or faces makes. A copy that a thread feature threads itself (a hole’s wall’s too) is listed under that feature only, and so are the copies made of it after that feature. Copies are listed in the order of their names thread_sizes standard (iso_metric, unified, whitworth, npt, tyre_valve, forming_screw, trapezoidal, iso_taper, iso_parallel or custom; all when left out) standards, ISO metric first, then Unified, Whitworth (bolt sizes, then the pipe sizes G 1/4), NPT, tyre valve, forming screw and trapezoidal threads (Tr8x1.5, the preferred pitch first), ISO 7-1’s taper threads (R, Rc) and its parallel internal ones (Rp, &#34;internal_only&#34;: true: for holes only), and last custom (&#34;custom&#34;: true, no sizes and no classes; its size is given): standard, title (the thread type’s name), default (true for ISO metric), sizes (smallest first: size as the table names it, 10, 1/4, #10; major_diameter mm; designations, the coarse pitch or UNC first, each one thread and hole accept; &#34;pitch_required&#34;: true where the standard has no coarse pitch, so that the size alone, M65, is no designation), classes_external, classes_internal, default_class_external (6g, 2A, Medium, Standard, 7e), default_class_internal (6H, 2B, Medium, Standard, 7H); a taper pipe thread’s size also tap_drill (mm: the minor diameter of the internal thread its effective length into it, NPT’s L2 and ISO 7-1’s gauge length); a size whose designations name the side (ISO 7-1’s taper threads) also designations_external (a shaft’s: R 1/4) and designations_internal (a hole’s: Rc 1/4) thread_chamfer designation, standard (iso_metric when left out), internal (false when left out); for custom major and pitch instead of designation, and optionally the diameters of a profile of its own the size’s default end chamfer (thread ): diameter (mm, from the size table), angle (45, degrees to the axis) named_views in the order added: name, eye, target, up, perspective (when true), orthographic_faces (when true), height, display_state (the Display State the view brings, when set) recompute_times the features the last recompute evaluated (cache hits left out), in timeline order: uid, name, type, ms (wall time of its evaluation); and ms, their sum changes_since_saved known (the state last marked saved is on the undo or redo stack, or is this one), steps: oldest first, the labels of the undo steps made since (Change d3), or Undo &lt;label&gt; for those undone since, leaving out those that changed only what is isolated; empty when nothing else changed or not known (never saved, a step dropped by a new command after undo) report timeline and bodies with properties; with components also components and instances (with properties) Export on Save in the design file The design file keeps which STEP, STL and 3MF files a save writes, their options and their folder as export_on_save (formats, folder), only when that is not the default: a design with nothing ticked is written as before. A folder on one computer alone is not in the file, which then says {&#34;in&#34;: &#34;computer&#34;}. The document query has export_on_save, the list of the formats, while any is ticked. The commands, the query and what a save writes: Export on Save .">
+	<meta itemprop="wordCount" content="3143">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="export_on_save">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Export on Save
+Native reference text Export on Save
+Query Fields Result export_on_save on, written (the formats a save writes), formats (each with its options), folder Queries Query Fields Result document features, marker, bodies (count), undo, redo (labels or null), redo_revision (the revision of the state Redo brings back, which no other state had, or null), undo_depth, pose_undo and pose_redo (a drag’s pose that comes first, only while there is one: The history of drag poses ), units {length, angle, length_display (Fractional inch display and input ), sketch_length_decimals (the places of sketch lengths in the design’s unit), sketch_length_decimals_by_unit (the places of every length unit by its symbol, 4 for one without a choice), sketch_length_trim, sketch_angle_decimals, sketch_angle_trim (set_units)}, warnings (what loading the file changed, such as renamed parameters), revision, modified (not the state last marked saved), names_replaced (true, only while the design is modified by nothing but its opening: mark_saved ), display {origin, isolated}, export_on_save (the formats a save writes too, only while any is ticked: Export on Save ); with components components, occurrences (counts), active_component timeline marker, entries and marker_entries (when any: when components were made and copied, When components were made and copied ), groups (when any: name, features in timeline order, folded true for one the timeline shows folded at first, a frame along sketch lines’ (A frame along sketch lines )) and features: uid, name, type, suppressed, status (ok, warning, error, suppressed, rolled_back, pending before the first recompute), error (only the error of a failed feature; null otherwise), level (error, warning, info for an import note alone, or null), acknowledged (true for a warning the user acknowledged, left out otherwise; see Acknowledged warnings ) and notices (when any: the error, the warnings and the import note with their levels; see Notices ), import (what the importer said about it, when it did: a fallback, a partial item, a placeholder; see The import’s outcomes on the timeline ), component (when not the root), made_component (for a feature that makes a component, a new-component operation or Component from Bodies: that component, which its bodies are in; the timeline marks the feature in its colour; see Features that follow an operation change ), made_components (all the components the feature makes, a list also of one; made_component is left out when there are several, New Bodies and New Components ), for a sketch before the marker dof (0 when fully constrained) and project_again (how many of its linked projections Project Again repairs; left out when none), for a sketch or construction feature visible and visible_set (its light bulb was set) and folder (when in one ), for a feature that uses sketches sketches (their uids in timeline order: profiles, paths, guides, curves or points it refers to, also while it is suppressed or after the marker; the browser lists the feature under each), for a curve feature curve_feature (true; left out otherwise) feature uid, brief (optional, false: a sketch’s def without what it draws, see A sketch’s brief definition ; a base feature’s without its bodies’ geometry data and control cages, see A base feature’s brief definition ) uid, name, type, suppressed, status, error (only a failure), level, notices (when any), visible, visible_set, folder (a sketch’s or construction feature’s, when in one ), warnings (when any; also as notices), import (the import note, when any), missing_profiles (when any: the profiles references of its definition that no region of their sketch shares a curve with any more, {&#34;sketch&#34;, &#34;region&#34;}; an edit panel leaves them out), def (parameters by name) parameters name, expression, unit (&#34;&#34; for unitless), value (mm or rad), text (the value in its unit, &#34;12.5 mm&#34;), number_text (the same without the unit, &#34;12.5&#34;; a text parameter’s text), shown_expression (the expression as the parameters table shows it: the number alone when the expression is one literal in the parameter’s own unit, &#34;10&#34; for 10 mm in a millimeter parameter, else the expression as written), comment, kind (user, model, reference: a driven dimension’s, read-only, linked: a linked skeleton’s, read-only), owner (the feature of a model or reference parameter), dependencies (names its expression and its limits use), favorite and published, type, and when set published_own, type_set, the form fields, overridden (Parameter forms ), group (a user parameter’s group, only when it is in one; Parameter groups ); for a user parameter something uses used_by (what keeps delete_parameter from deleting it, in words: features, bindings, CAM setups and operations, a sketch dimension of the drawing &lt;name&gt; and a dimensional constraint of the drawing &lt;name&gt; (of a component’s drawing with in &lt;component&gt;), the rule &lt;name&gt;, the configurations, and the parameters whose expressions use it, a feature’s as d1 of the feature Extrude1); with limits also limits, unclamped, unclamped_text, unclamped_number_text (without the unit), limited, limit_message, limit_references, and intrinsic for a feature’s own limits (Parameter limits ); for a driven dimension of a linked projection of a linked design’s circle or arc source_parameter and source_component (the parameter that drives that curve there and the linked component’s name; Linked parameter of a driven dimension ); for a linked one source_parameter, source_component and source_gone, and group under the component’s name (A linked skeleton’s parameters ) parameter_groups groups: every group of user parameters, a parent before its subgroups, in the order they were made: path, name (its own), parent (&#34;&#34; at the top), parameters (the names in it, not in its subgroups), its form fields (Parameter groups ); order: the top level’s form none: the design’s own form; or values alone: the design’s own form with these values tried, as the configure command takes them (null: the formula back); or component (or occurrence): an inserted component’s, with optional parameters (values to try, as set_component_parameters takes them; null: the row’s value) and config (a row of its source to try instead of its own); or library and values (as insert_component’s parameters): a library part’s before it is inserted (Options of inserted components ) the design’s form: fields, sections, rows, row, problems (Parameter forms ); with values the form they would give, with the cascade’s moves and refused (the rule that refuses them, or null) as configure answers them, without computing the design; a component’s: the source’s form in the component’s values, a bound field driven with bound and parameter, and parameters, config, row, designation, error, variants; a library part’s: the form with moves, refused, library, rev, component. Nothing changes evaluate expression, kind: length (default), angle or unitless; parameter (optional, Parameter limits ) value (mm or rad), text (in the document’s unit, &#34;40 mm&#34;), references (parameter names used), expression (with decimal points: &#34;d1 * 1,5&#34; gives &#34;d1 * 1.5&#34;); with parameter also limited, limited_value, limited_text appearances the library’s and the document’s appearances: its entry in Appearances appearance_image id, map (base_color default, normal, roughness, metalness, occlusion) an embedded image of an appearance’s texture set: data (base64), format, sha256 (Textures , Texture map sets ) render_settings the document’s render settings, every section and field (Render settings ) bodies properties, volumes, versions, bbox, bbox_known uid, name, component (when not the root’s), visible, material, appearance, face_appearances (Appearances of faces ) (when set), print_appearance (Print appearances ) (when it has one), kind (solid, sheet: a surface body, faces or open shells without a closed solid, mesh, empty; for every body, by which the Browser draws a body’s icon; none from a kernel that cannot tell), mesh: true for a mesh body (Mesh bodies in surface operations ); with &#34;properties&#34;: true also volume, area, center, bbox {min, max} (in the component’s coordinates), faces, edges (counts); with &#34;volumes&#34;: true only volume (cheaper); with &#34;versions&#34;: true also version, the shape’s version as 32 hexadecimal digits, which changes whenever the body’s shape does (MCP’s command results list the bodies a command changed); with &#34;bbox&#34;: true also bbox without the other properties (the boxes in MCP’s changes), measured beside each other, except for the bodies bbox_known names ({uid: version}) at their current versions (MCP’s snapshot after a command measures only the bodies it added or changed) profiles hashes, sketch (optional: a sketch’s uid or name, as Feature names are not unique reads it; only that sketch’s regions; a name or uid no sketch has is refused), measures (optional: each region’s area, center and box; MCP asks for them), point (optional, [u, v] in sketch coordinates: only the region that holds it), texts (optional, false: which regions are the letters of a sketch text) sketch, sketch_name, component (the sketch’s component, C0 for the root’s; the profile commands take a region by themselves only of the active component), region, consumed (an extrude uses it), face_bounded: true when an implicit supporting-face boundary participates; outline (whether the region is in its sketch’s outline set, false for a hole’s disc; left out for a face-bounded region and for a sketch whose closed curves cross) and curves_cross (true on every region of a sketch whose closed curves cross, see The outline set ); with &#34;hashes&#34;: true also hash (16 hex digits of the region’s geometry and sketch frame: the same while the profile’s face would be the same); with &#34;measures&#34;: true also area (mm², the outer loop less the holes, exact on its curves: lines, arcs, circles, ellipses, elliptical arcs and splines) and center (its centre of area, [u, v], exact too) and box ([[u, v], [u, v]], its least and greatest corner; a curved edge’s from points along it); with &#34;texts&#34;: true also text_ink (the ids of the texts, [&#34;t5&#34;], whose letters’ strokes the region is or is a piece of) and text_openings (those in whose letters it is an opening), each left out when there is none and for a QR code, see A whole sketch text as one profile ; point decides on the curves themselves (a point 1e-6 mm inside a curved edge is found), see Exact profile measures faces body; geometry, filters surface, min_area, max_area, normal, normal_tolerance, and offset, limit (Faces and edges with geometry ) per face: names, surface (plane, cylinder, …), area; with &#34;geometry&#34;: true also its surface’s geometry and bbox; with a filter, offset or limit an object: total, offset, faces (each also with index) edges body; geometry, filters curve, min_length, max_length, radius, between, and offset, limit (Faces and edges with geometry ) per edge: name, curve (line, circle, …), length; with &#34;geometry&#34;: true also its curve’s geometry and bbox; with a filter, offset or limit an object: total, offset, edges (each also with index) dependents uid dependents: uid, name of the features that refer to it, directly or through others, in timeline order (what delete_feature with dependents deletes too); a cut-scope exclusion is no reference, so a cut that only excludes the feature’s component or body is not listed; cam (left out when there is none): the CAM’s nests, setups and operations that pick the feature or one of those, {&#34;cam_nest&#34;|&#34;cam_setup&#34;|&#34;cam_operation&#34;: id, name}, an operation also with setup and setup_name: they stay when the features are deleted, without what they picked can_reorder uid, index ok, and error (the reason reorder_feature would give) when not threads cosmetic (optional, false: only the cosmetic threads, the ones the view draws; a modelled thread is in the geometry, and its faces are not measured then); linked (optional, false: the cosmetic threads of linked bodies and library components instead of the design’s own, The threads of linked bodies ) with bodies (optional: of these bodies only) threads on the bodies (thread features and tapped holes): feature, name, body, face, standard, designation, class, right_handed, modeled, major_diameter, minor_diameter, pitch, a multi-start thread’s starts and lead, a tapped hole’s thread along part of its wall its depth (mm from the hole’s start: its offset and length, as the hole’s callout gives it; the drawing sheet’s hole callouts write it), and from the face internal, radius, start, end (points on the axis where the thread begins and ends; a cosmetic thread’s end chamfers move them to where their cones meet the cylinder). A modelled thread whose crest lies on its face leaves pieces of the face between its grooves, and the face at the marker is measured. A modelled thread feature whose crest lies off its face (a class’s diameters, a radial clearance) takes or covers all of the face along its part, leaving nothing of it (over the whole face) or only what lies outside the part, which does not show where the thread runs: it is listed with the face measured on the body before the feature, as long as the faces it made from it are on the body, and its end chamfers move start and end to where their cones meet the crest. A tapped hole’s modelled thread whose crest lies off its wall (a radial clearance) is listed on the wall as the hole measured it before cutting the thread, as long as the thread’s faces made from it are on the body. A tapped hole’s cosmetic thread is listed on every copy of its wall too, whatever feature made the copy: a mirror or a pattern (of the hole, of faces or of bodies), a move with copy or a derive (so on a mirrored component’s body too), through copies of copies (F7:inst1(F3:hole0.wall)): under the hole’s feature with the copy’s body and face, its size, class, hand and part as the hole’s, measured on the copy’s wall from the copy’s start; a modelled one’s copies are in the geometry and are not listed. A copy a pattern scales (a Size per Step’s) is listed at the size it is built with: the size of the thread’s series at or below its major diameter times the copy’s factor (an M10 hole’s copies at 90 %: M9x1.25, M8x1.25, M7x1), with that size’s designation, diameters and pitch, a custom thread’s major diameter times the factor at its pitch, named &lt;major&gt;x&lt;pitch&gt;; a thread with no size that small is not listed on that copy (the pattern makes no such copy of a hole). Copies that are not scaled are listed at the hole’s size. Where a pattern steps the thread’s length, its offset, its starts or a custom thread’s major diameter or pitch for a copy of the hole, or a table pattern’s row sets them, the copy is listed with those values, as its hole callout writes them. Every thread is listed where its body is after later moves and scales, at the size it has there (The thread of a body scaled after it ). A cosmetic thread feature is listed on the copies of its faces the same way (F6:inst1(F4:side(c1))): under the thread’s feature with the copy’s body and face, its size, class, hand, part and end chamfers as the thread’s, measured on the copy from the copy’s own end, for the copies of a mirror or pattern (a table pattern too, but for a row that leaves the thread out) whose features include the thread (or a mirror or pattern that does), of a mirror or pattern of bodies or faces after the thread, and of a move with copy or a derive after it (so on a mirrored component’s body too), through copies of copies; a copy made without the thread (its feature mirrored alone, the body mirrored, moved or derived before the thread) is listed under no thread. A cosmetic thread feature that a pattern or mirror repeats alone is listed on each face it puts the thread on, a face at the place of the thread’s own moved there (another hole of an earlier pattern of the plain hole), under the thread’s feature with that face’s body and face, and on the copies of those that a later mirror or pattern of bodies or faces makes. A copy that a thread feature threads itself (a hole’s wall’s too) is listed under that feature only, and so are the copies made of it after that feature. Copies are listed in the order of their names thread_sizes standard (iso_metric, unified, whitworth, npt, tyre_valve, forming_screw, trapezoidal, iso_taper, iso_parallel or custom; all when left out) standards, ISO metric first, then Unified, Whitworth (bolt sizes, then the pipe sizes G 1/4), NPT, tyre valve, forming screw and trapezoidal threads (Tr8x1.5, the preferred pitch first), ISO 7-1’s taper threads (R, Rc) and its parallel internal ones (Rp, &#34;internal_only&#34;: true: for holes only), and last custom (&#34;custom&#34;: true, no sizes and no classes; its size is given): standard, title (the thread type’s name), default (true for ISO metric), sizes (smallest first: size as the table names it, 10, 1/4, #10; major_diameter mm; designations, the coarse pitch or UNC first, each one thread and hole accept; &#34;pitch_required&#34;: true where the standard has no coarse pitch, so that the size alone, M65, is no designation), classes_external, classes_internal, default_class_external (6g, 2A, Medium, Standard, 7e), default_class_internal (6H, 2B, Medium, Standard, 7H); a taper pipe thread’s size also tap_drill (mm: the minor diameter of the internal thread its effective length into it, NPT’s L2 and ISO 7-1’s gauge length); a size whose designations name the side (ISO 7-1’s taper threads) also designations_external (a shaft’s: R 1/4) and designations_internal (a hole’s: Rc 1/4) thread_chamfer designation, standard (iso_metric when left out), internal (false when left out); for custom major and pitch instead of designation, and optionally the diameters of a profile of its own the size’s default end chamfer (thread ): diameter (mm, from the size table), angle (45, degrees to the axis) named_views in the order added: name, eye, target, up, perspective (when true), orthographic_faces (when true), height, display_state (the Display State the view brings, when set) recompute_times the features the last recompute evaluated (cache hits left out), in timeline order: uid, name, type, ms (wall time of its evaluation); and ms, their sum changes_since_saved known (the state last marked saved is on the undo or redo stack, or is this one), steps: oldest first, the labels of the undo steps made since (Change d3), or Undo &lt;label&gt; for those undone since, leaving out those that changed only what is isolated; empty when nothing else changed or not known (never saved, a step dropped by a new command after undo) report timeline and bodies with properties; with components also components and instances (with properties) Export on Save in the design file The design file keeps which STEP, STL and 3MF files a save writes, their options and their folder as export_on_save (formats, folder), only when that is not the default: a design with nothing ticked is written as before. A folder on one computer alone is not in the file, which then says {&#34;in&#34;: &#34;computer&#34;}. The document query has export_on_save, the list of the formats, while any is ticked. The commands, the query and what a save writes: Export on Save .">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.100.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.100.0/" aria-current="true">0.100.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-commands"><span>commands</span><small>662</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-features"><span>features</span><small>182</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-queries" aria-current="true"><span>queries</span><small>405</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.100.0/">0.100.0</a></nav>
+  <h1>export_on_save</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.100.0/queries/export_on_save.json">Native JSON</a>
+</p>
+<p>Export on Save</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Export on Save</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>export_on_save</code></td>
+					<td></td>
+					<td><code>on</code>, <code>written</code> (the formats a save writes), <code>formats</code> (each with its options), <code>folder</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="queries">Queries<span class="hx:absolute hx:-mt-20" id="queries"></span>
+    <a href="#queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>document</code></td>
+					<td></td>
+					<td><code>features</code>, <code>marker</code>, <code>bodies</code> (count), <code>undo</code>, <code>redo</code> (labels or null), <code>redo_revision</code> (the revision of the state Redo brings back, which no other state had, or null), <code>undo_depth</code>, <code>pose_undo</code> and <code>pose_redo</code> (a drag&rsquo;s pose that comes first, only while there is one: <a href="assemblies.md#the-history-of-drag-poses">The history of drag poses</a>
+), <code>units</code> {<code>length</code>, <code>angle</code>, <code>length_display</code> (<a href="#fractional-inch-display-and-input">Fractional inch display and input</a>
+), <code>sketch_length_decimals</code> (the places of sketch lengths in the design&rsquo;s unit), <code>sketch_length_decimals_by_unit</code> (the places of every length unit by its symbol, 4 for one without a choice), <code>sketch_length_trim</code>, <code>sketch_angle_decimals</code>, <code>sketch_angle_trim</code> (<code>set_units</code>)}, <code>warnings</code> (what loading the file changed, such as renamed parameters), <code>revision</code>, <code>modified</code> (not the state last marked saved), <code>names_replaced</code> (true, only while the design is modified by nothing but its opening: <a href="documents.md#undo-revisions-and-the-saved-state"><code>mark_saved</code></a>
+), <code>display</code> {<code>origin</code>, <code>isolated</code>}, <code>export_on_save</code> (the formats a save writes too, only while any is ticked: <a href="import-export.md#export-on-save">Export on Save</a>
+); with components <code>components</code>, <code>occurrences</code> (counts), <code>active_component</code></td>
+			</tr>
+			<tr>
+					<td><code>timeline</code></td>
+					<td></td>
+					<td><code>marker</code>, <code>entries</code> and <code>marker_entries</code> (when any: when components were made and copied, <a href="assemblies.md#when-components-were-made-and-copied">When components were made and copied</a>
+), <code>groups</code> (when any: <code>name</code>, <code>features</code> in timeline order, <code>folded</code> true for one the timeline shows folded at first, a frame along sketch lines&rsquo; (<a href="build.md#a-frame-along-sketch-lines">A frame along sketch lines</a>
+)) and <code>features</code>: <code>uid</code>, <code>name</code>, <code>type</code>, <code>suppressed</code>, <code>status</code> (<code>ok</code>, <code>warning</code>, <code>error</code>, <code>suppressed</code>, <code>rolled_back</code>, <code>pending</code> before the first recompute), <code>error</code> (only the error of a failed feature; null otherwise), <code>level</code> (<code>error</code>, <code>warning</code>, <code>info</code> for an import note alone, or null), <code>acknowledged</code> (true for a warning the user acknowledged, left out otherwise; see <a href="app-and-agents.md#acknowledged-warnings">Acknowledged warnings</a>
+) and <code>notices</code> (when any: the error, the warnings and the import note with their levels; see <a href="#notices">Notices</a>
+), <code>import</code> (what the importer said about it, when it did: a fallback, a partial item, a placeholder; see <a href="import-export.md#the-imports-outcomes-on-the-timeline">The import&rsquo;s outcomes on the timeline</a>
+), <code>component</code> (when not the root), <code>made_component</code> (for a feature that makes a component, a new-component operation or Component from Bodies: that component, which its bodies are in; the timeline marks the feature in its colour; see <a href="#features-that-follow-an-operation-change">Features that follow an operation change</a>
+), <code>made_components</code> (all the components the feature makes, a list also of one; <code>made_component</code> is left out when there are several, <a href="solid-features.md#new-bodies-and-new-components">New Bodies and New Components</a>
+), for a sketch before the marker <code>dof</code> (0 when fully constrained) and <code>project_again</code> (how many of its linked projections <a href="sketch-projections.md#project-again">Project Again</a>
+ repairs; left out when none), for a sketch or construction feature <code>visible</code> and <code>visible_set</code> (its light bulb was set) and <code>folder</code> (when <a href="app-and-agents.md#folders-of-sketches-and-construction">in one</a>
+), for a feature that uses sketches <code>sketches</code> (their uids in timeline order: profiles, paths, guides, curves or points it refers to, also while it is suppressed or after the marker; the browser lists the feature under each), for a <a href="sketch-3d.md#curve-features">curve feature</a>
+ <code>curve_feature</code> (true; left out otherwise)</td>
+			</tr>
+			<tr>
+					<td><code>feature</code></td>
+					<td><code>uid</code>, <code>brief</code> (optional, false: a sketch&rsquo;s <code>def</code> without what it draws, see <a href="#a-sketchs-brief-definition">A sketch&rsquo;s brief definition</a>
+; a base feature&rsquo;s without its bodies&rsquo; geometry data and control cages, see <a href="#a-base-features-brief-definition">A base feature&rsquo;s brief definition</a>
+)</td>
+					<td><code>uid</code>, <code>name</code>, <code>type</code>, <code>suppressed</code>, <code>status</code>, <code>error</code> (only a failure), <code>level</code>, <code>notices</code> (when any), <code>visible</code>, <code>visible_set</code>, <code>folder</code> (a sketch&rsquo;s or construction feature&rsquo;s, when <a href="app-and-agents.md#folders-of-sketches-and-construction">in one</a>
+), <code>warnings</code> (when any; also as notices), <code>import</code> (the import note, when any), <code>missing_profiles</code> (when any: the <code>profiles</code> references of its definition that no region of their sketch shares a curve with any more, <code>{&quot;sketch&quot;, &quot;region&quot;}</code>; an edit panel leaves them out), <code>def</code> (parameters by name)</td>
+			</tr>
+			<tr>
+					<td><code>parameters</code></td>
+					<td></td>
+					<td><code>name</code>, <code>expression</code>, <code>unit</code> (<code>&quot;&quot;</code> for unitless), <code>value</code> (mm or rad), <code>text</code> (the value in its unit, <code>&quot;12.5 mm&quot;</code>), <code>number_text</code> (the same without the unit, <code>&quot;12.5&quot;</code>; a text parameter&rsquo;s text), <code>shown_expression</code> (the expression as the parameters table shows it: the number alone when the expression is one literal in the parameter&rsquo;s own unit, <code>&quot;10&quot;</code> for <code>10 mm</code> in a millimeter parameter, else the expression as written), <code>comment</code>, <code>kind</code> (<code>user</code>, <code>model</code>, <code>reference</code>: a driven dimension&rsquo;s, read-only, <code>linked</code>: a linked skeleton&rsquo;s, read-only), <code>owner</code> (the feature of a model or reference parameter), <code>dependencies</code> (names its expression and its limits use), <code>favorite</code> and <code>published</code>, <code>type</code>, and when set <code>published_own</code>, <code>type_set</code>, the form fields, <code>overridden</code> (<a href="parameters.md#typed-parameters-and-parameter-forms">Parameter forms</a>
+), <code>group</code> (a user parameter&rsquo;s group, only when it is in one; <a href="parameters.md#parameter-groups">Parameter groups</a>
+); for a user parameter something uses <code>used_by</code> (what keeps <code>delete_parameter</code> from deleting it, in words: features, bindings, CAM setups and operations, <code>a sketch dimension of the drawing &lt;name&gt;</code> and <code>a dimensional constraint of the drawing &lt;name&gt;</code> (of a component&rsquo;s drawing with <code> in &lt;component&gt;</code>), <code>the rule &lt;name&gt;</code>, <code>the configurations</code>, and the parameters whose expressions use it, a feature&rsquo;s as <code>d1 of the feature Extrude1</code>); with limits also <code>limits</code>, <code>unclamped</code>, <code>unclamped_text</code>, <code>unclamped_number_text</code> (without the unit), <code>limited</code>, <code>limit_message</code>, <code>limit_references</code>, and <code>intrinsic</code> for a feature&rsquo;s own limits (<a href="parameters.md#parameter-limits">Parameter limits</a>
+); for a driven dimension of a linked projection of a linked design&rsquo;s circle or arc <code>source_parameter</code> and <code>source_component</code> (the parameter that drives that curve there and the linked component&rsquo;s name; <a href="linked-designs.md#linked-parameter-of-a-driven-dimension">Linked parameter of a driven dimension</a>
+); for a <code>linked</code> one <code>source_parameter</code>, <code>source_component</code> and <code>source_gone</code>, and <code>group</code> under the component&rsquo;s name (<a href="linked-designs.md#a-linked-skeletons-parameters">A linked skeleton&rsquo;s parameters</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>parameter_groups</code></td>
+					<td></td>
+					<td><code>groups</code>: every group of user parameters, a parent before its subgroups, in the order they were made: <code>path</code>, <code>name</code> (its own), <code>parent</code> (<code>&quot;&quot;</code> at the top), <code>parameters</code> (the names in it, not in its subgroups), its form fields (<a href="parameters.md#parameter-groups">Parameter groups</a>
+); <code>order</code>: the top level&rsquo;s</td>
+			</tr>
+			<tr>
+					<td><code>form</code></td>
+					<td>none: the design&rsquo;s own form; or <code>values</code> alone: the design&rsquo;s own form with these values tried, as the <code>configure</code> command takes them (<code>null</code>: the formula back); or <code>component</code> (or <code>occurrence</code>): an inserted component&rsquo;s, with optional <code>parameters</code> (values to try, as <code>set_component_parameters</code> takes them; null: the row&rsquo;s value) and <code>config</code> (a row of its source to try instead of its own); or <code>library</code> and <code>values</code> (as <code>insert_component</code>&rsquo;s <code>parameters</code>): a library part&rsquo;s before it is inserted (<a href="parameters.md#options-of-inserted-components">Options of inserted components</a>
+)</td>
+					<td>the design&rsquo;s form: <code>fields</code>, <code>sections</code>, <code>rows</code>, <code>row</code>, <code>problems</code> (<a href="parameters.md#typed-parameters-and-parameter-forms">Parameter forms</a>
+); with <code>values</code> the form they would give, with the cascade&rsquo;s <code>moves</code> and <code>refused</code> (the rule that refuses them, or null) as <code>configure</code> answers them, without computing the design; a component&rsquo;s: the source&rsquo;s form in the component&rsquo;s values, a bound field <code>driven</code> with <code>bound</code> and <code>parameter</code>, and <code>parameters</code>, <code>config</code>, <code>row</code>, <code>designation</code>, <code>error</code>, <code>variants</code>; a library part&rsquo;s: the form with <code>moves</code>, <code>refused</code>, <code>library</code>, <code>rev</code>, <code>component</code>. Nothing changes</td>
+			</tr>
+			<tr>
+					<td><code>evaluate</code></td>
+					<td><code>expression</code>, <code>kind</code>: <code>length</code> (default), <code>angle</code> or <code>unitless</code>; <code>parameter</code> (optional, <a href="parameters.md#parameter-limits">Parameter limits</a>
+)</td>
+					<td><code>value</code> (mm or rad), <code>text</code> (in the document&rsquo;s unit, <code>&quot;40 mm&quot;</code>), <code>references</code> (parameter names used), <code>expression</code> (with decimal points: <code>&quot;d1 * 1,5&quot;</code> gives <code>&quot;d1 * 1.5&quot;</code>); with <code>parameter</code> also <code>limited</code>, <code>limited_value</code>, <code>limited_text</code></td>
+			</tr>
+			<tr>
+					<td><a href="app-and-agents.md#appearances">appearances</a>
+</td>
+					<td></td>
+					<td>the library&rsquo;s and the document&rsquo;s appearances: its entry in <a href="app-and-agents.md#appearances">Appearances</a>
+</td>
+			</tr>
+			<tr>
+					<td><code>appearance_image</code></td>
+					<td><code>id</code>, <code>map</code> (<code>base_color</code> default, <code>normal</code>, <code>roughness</code>, <code>metalness</code>, <code>occlusion</code>)</td>
+					<td>an embedded image of an appearance&rsquo;s texture set: <code>data</code> (base64), <code>format</code>, <code>sha256</code> (<a href="app-and-agents.md#textures">Textures</a>
+, <a href="app-and-agents.md#texture-map-sets">Texture map sets</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>render_settings</code></td>
+					<td></td>
+					<td>the document&rsquo;s render settings, every section and field (<a href="app-and-agents.md#render-settings">Render settings</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>bodies</code></td>
+					<td><code>properties</code>, <code>volumes</code>, <code>versions</code>, <code>bbox</code>, <code>bbox_known</code></td>
+					<td><code>uid</code>, <code>name</code>, <code>component</code> (when not the root&rsquo;s), <code>visible</code>, <code>material</code>, <code>appearance</code>, <code>face_appearances</code> (<a href="app-and-agents.md#appearances-of-faces">Appearances of faces</a>
+) (when set), <code>print_appearance</code> (<a href="printing.md#print-appearances">Print appearances</a>
+) (when it has one), <code>kind</code> (<code>solid</code>, <code>sheet</code>: a surface body, faces or open shells without a closed solid, <code>mesh</code>, <code>empty</code>; for every body, by which the Browser draws a body&rsquo;s icon; none from a kernel that cannot tell), <code>mesh</code>: true for a mesh body (<a href="import-export.md#mesh-bodies-in-surface-operations">Mesh bodies in surface operations</a>
+); with <code>&quot;properties&quot;: true</code> also <code>volume</code>, <code>area</code>, <code>center</code>, <code>bbox</code> {<code>min</code>, <code>max</code>} (in the component&rsquo;s coordinates), <code>faces</code>, <code>edges</code> (counts); with <code>&quot;volumes&quot;: true</code> only <code>volume</code> (cheaper); with <code>&quot;versions&quot;: true</code> also <code>version</code>, the shape&rsquo;s version as 32 hexadecimal digits, which changes whenever the body&rsquo;s shape does (MCP&rsquo;s command results list the bodies a command changed); with <code>&quot;bbox&quot;: true</code> also <code>bbox</code> without the other properties (the boxes in MCP&rsquo;s <code>changes</code>), measured beside each other, except for the bodies <code>bbox_known</code> names ({uid: version}) at their current versions (MCP&rsquo;s snapshot after a command measures only the bodies it added or changed)</td>
+			</tr>
+			<tr>
+					<td><code>profiles</code></td>
+					<td><code>hashes</code>, <code>sketch</code> (optional: a sketch&rsquo;s uid or name, as <a href="#feature-names-are-not-unique">Feature names are not unique</a>
+ reads it; only that sketch&rsquo;s regions; a name or uid no sketch has is refused), <code>measures</code> (optional: each region&rsquo;s <code>area</code>, <code>center</code> and <code>box</code>; MCP asks for them), <code>point</code> (optional, <code>[u, v]</code> in sketch coordinates: only the region that holds it), <code>texts</code> (optional, false: which regions are the letters of a sketch text)</td>
+					<td><code>sketch</code>, <code>sketch_name</code>, <code>component</code> (the sketch&rsquo;s component, <code>C0</code> for the root&rsquo;s; the profile commands take a region by themselves only of the active component), <code>region</code>, <code>consumed</code> (an extrude uses it), <code>face_bounded</code>: true when an implicit supporting-face boundary participates; <code>outline</code> (whether the region is in its sketch&rsquo;s outline set, false for a hole&rsquo;s disc; left out for a face-bounded region and for a sketch whose closed curves cross) and <code>curves_cross</code> (true on every region of a sketch whose closed curves cross, see <a href="sketch-projections.md#the-outline-set">The outline set</a>
+); with <code>&quot;hashes&quot;: true</code> also <code>hash</code> (16 hex digits of the region&rsquo;s geometry and sketch frame: the same while the profile&rsquo;s face would be the same); with <code>&quot;measures&quot;: true</code> also <code>area</code> (mm², the outer loop less the holes, exact on its curves: lines, arcs, circles, ellipses, elliptical arcs and splines) and <code>center</code> (its centre of area, <code>[u, v]</code>, exact too) and <code>box</code> (<code>[[u, v], [u, v]]</code>, its least and greatest corner; a curved edge&rsquo;s from points along it); with <code>&quot;texts&quot;: true</code> also <code>text_ink</code> (the ids of the texts, <code>[&quot;t5&quot;]</code>, whose letters&rsquo; strokes the region is or is a piece of) and <code>text_openings</code> (those in whose letters it is an opening), each left out when there is none and for a QR code, see <a href="sketch-projections.md#a-whole-sketch-text-as-one-profile">A whole sketch text as one profile</a>
+; <code>point</code> decides on the curves themselves (a point 1e-6 mm inside a curved edge is found), see <a href="sketch-projections.md#exact-profile-measures">Exact profile measures</a>
+</td>
+			</tr>
+			<tr>
+					<td><code>faces</code></td>
+					<td><code>body</code>; <code>geometry</code>, filters <code>surface</code>, <code>min_area</code>, <code>max_area</code>, <code>normal</code>, <code>normal_tolerance</code>, and <code>offset</code>, <code>limit</code> (<a href="#faces-and-edges-with-geometry">Faces and edges with geometry</a>
+)</td>
+					<td>per face: <code>names</code>, <code>surface</code> (<code>plane</code>, <code>cylinder</code>, …), <code>area</code>; with <code>&quot;geometry&quot;: true</code> also its surface&rsquo;s geometry and <code>bbox</code>; with a filter, <code>offset</code> or <code>limit</code> an object: <code>total</code>, <code>offset</code>, <code>faces</code> (each also with <code>index</code>)</td>
+			</tr>
+			<tr>
+					<td><code>edges</code></td>
+					<td><code>body</code>; <code>geometry</code>, filters <code>curve</code>, <code>min_length</code>, <code>max_length</code>, <code>radius</code>, <code>between</code>, and <code>offset</code>, <code>limit</code> (<a href="#faces-and-edges-with-geometry">Faces and edges with geometry</a>
+)</td>
+					<td>per edge: <code>name</code>, <code>curve</code> (<code>line</code>, <code>circle</code>, …), <code>length</code>; with <code>&quot;geometry&quot;: true</code> also its curve&rsquo;s geometry and <code>bbox</code>; with a filter, <code>offset</code> or <code>limit</code> an object: <code>total</code>, <code>offset</code>, <code>edges</code> (each also with <code>index</code>)</td>
+			</tr>
+			<tr>
+					<td><code>dependents</code></td>
+					<td><code>uid</code></td>
+					<td><code>dependents</code>: <code>uid</code>, <code>name</code> of the features that refer to it, directly or through others, in timeline order (what <code>delete_feature</code> with <code>dependents</code> deletes too); a cut-scope exclusion is no reference, so a cut that only excludes the feature&rsquo;s component or body is not listed; <code>cam</code> (left out when there is none): the CAM&rsquo;s nests, setups and operations that pick the feature or one of those, <code>{&quot;cam_nest&quot;|&quot;cam_setup&quot;|&quot;cam_operation&quot;: id, name}</code>, an operation also with <code>setup</code> and <code>setup_name</code>: they stay when the features are deleted, without what they picked</td>
+			</tr>
+			<tr>
+					<td><code>can_reorder</code></td>
+					<td><code>uid</code>, <code>index</code></td>
+					<td><code>ok</code>, and <code>error</code> (the reason <code>reorder_feature</code> would give) when not</td>
+			</tr>
+			<tr>
+					<td><code>threads</code></td>
+					<td><code>cosmetic</code> (optional, false: only the cosmetic threads, the ones the view draws; a modelled thread is in the geometry, and its faces are not measured then); <code>linked</code> (optional, false: the cosmetic threads of linked bodies and library components instead of the design&rsquo;s own, <a href="linked-designs.md#the-threads-of-linked-bodies">The threads of linked bodies</a>
+) with <code>bodies</code> (optional: of these bodies only)</td>
+					<td>threads on the bodies (thread features and tapped holes): <code>feature</code>, <code>name</code>, <code>body</code>, <code>face</code>, <code>standard</code>, <code>designation</code>, <code>class</code>, <code>right_handed</code>, <code>modeled</code>, <code>major_diameter</code>, <code>minor_diameter</code>, <code>pitch</code>, a multi-start thread&rsquo;s <code>starts</code> and <code>lead</code>, a tapped hole&rsquo;s thread along part of its wall its <code>depth</code> (mm from the hole&rsquo;s start: its offset and length, as the hole&rsquo;s callout gives it; the drawing sheet&rsquo;s hole callouts write it), and from the face <code>internal</code>, <code>radius</code>, <code>start</code>, <code>end</code> (points on the axis where the thread begins and ends; a cosmetic thread&rsquo;s end chamfers move them to where their cones meet the cylinder). A modelled thread whose crest lies on its face leaves pieces of the face between its grooves, and the face at the marker is measured. A modelled thread feature whose crest lies off its face (a class&rsquo;s diameters, a radial clearance) takes or covers all of the face along its part, leaving nothing of it (over the whole face) or only what lies outside the part, which does not show where the thread runs: it is listed with the face measured on the body before the feature, as long as the faces it made from it are on the body, and its end chamfers move <code>start</code> and <code>end</code> to where their cones meet the crest. A tapped hole&rsquo;s modelled thread whose crest lies off its wall (a radial clearance) is listed on the wall as the hole measured it before cutting the thread, as long as the thread&rsquo;s faces made from it are on the body. A tapped hole&rsquo;s cosmetic thread is listed on every copy of its wall too, whatever feature made the copy: a mirror or a pattern (of the hole, of faces or of bodies), a <code>move</code> with <code>copy</code> or a <code>derive</code> (so on a mirrored component&rsquo;s body too), through copies of copies (<code>F7:inst1(F3:hole0.wall)</code>): under the hole&rsquo;s <code>feature</code> with the copy&rsquo;s <code>body</code> and <code>face</code>, its size, class, hand and part as the hole&rsquo;s, measured on the copy&rsquo;s wall from the copy&rsquo;s start; a modelled one&rsquo;s copies are in the geometry and are not listed. A copy a pattern scales (a Size per Step&rsquo;s) is listed at the size it is built with: the size of the thread&rsquo;s series at or below its major diameter times the copy&rsquo;s factor (an M10 hole&rsquo;s copies at 90 %: M9x1.25, M8x1.25, M7x1), with that size&rsquo;s <code>designation</code>, diameters and <code>pitch</code>, a custom thread&rsquo;s major diameter times the factor at its pitch, named <code>&lt;major&gt;x&lt;pitch&gt;</code>; a thread with no size that small is not listed on that copy (the pattern makes no such copy of a hole). Copies that are not scaled are listed at the hole&rsquo;s size. Where a pattern steps the thread&rsquo;s length, its offset, its starts or a custom thread&rsquo;s major diameter or pitch for a copy of the hole, or a table pattern&rsquo;s row sets them, the copy is listed with those values, as its hole callout writes them. Every thread is listed where its body is after later moves and scales, at the size it has there (<a href="#the-thread-of-a-body-scaled-after-it">The thread of a body scaled after it</a>
+). A cosmetic thread feature is listed on the copies of its faces the same way (<code>F6:inst1(F4:side(c1))</code>): under the thread&rsquo;s <code>feature</code> with the copy&rsquo;s <code>body</code> and <code>face</code>, its size, class, hand, part and end chamfers as the thread&rsquo;s, measured on the copy from the copy&rsquo;s own end, for the copies of a mirror or pattern (a table pattern too, but for a row that leaves the thread out) whose features include the thread (or a mirror or pattern that does), of a mirror or pattern of bodies or faces after the thread, and of a <code>move</code> with <code>copy</code> or a <code>derive</code> after it (so on a mirrored component&rsquo;s body too), through copies of copies; a copy made without the thread (its feature mirrored alone, the body mirrored, moved or derived before the thread) is listed under no thread. A cosmetic thread feature that a pattern or mirror repeats alone is listed on each face it puts the thread on, a face at the place of the thread&rsquo;s own moved there (another hole of an earlier pattern of the plain hole), under the thread&rsquo;s <code>feature</code> with that face&rsquo;s <code>body</code> and <code>face</code>, and on the copies of those that a later mirror or pattern of bodies or faces makes. A copy that a thread feature threads itself (a hole&rsquo;s wall&rsquo;s too) is listed under that feature only, and so are the copies made of it after that feature. Copies are listed in the order of their names</td>
+			</tr>
+			<tr>
+					<td><code>thread_sizes</code></td>
+					<td><code>standard</code> (<code>iso_metric</code>, <code>unified</code>, <code>whitworth</code>, <code>npt</code>, <code>tyre_valve</code>, <code>forming_screw</code>, <code>trapezoidal</code>, <code>iso_taper</code>, <code>iso_parallel</code> or <code>custom</code>; all when left out)</td>
+					<td><code>standards</code>, ISO metric first, then Unified, Whitworth (bolt sizes, then the pipe sizes <code>G 1/4</code>), NPT, tyre valve, forming screw and trapezoidal threads (<code>Tr8x1.5</code>, the preferred pitch first), ISO 7-1&rsquo;s taper threads (<code>R</code>, <code>Rc</code>) and its parallel internal ones (<code>Rp</code>, <code>&quot;internal_only&quot;: true</code>: for holes only), and last <code>custom</code> (<code>&quot;custom&quot;: true</code>, no sizes and no classes; its size is given): <code>standard</code>, <code>title</code> (the thread type&rsquo;s name), <code>default</code> (true for ISO metric), <code>sizes</code> (smallest first: <code>size</code> as the table names it, <code>10</code>, <code>1/4</code>, <code>#10</code>; <code>major_diameter</code> mm; <code>designations</code>, the coarse pitch or UNC first, each one <code>thread</code> and <code>hole</code> accept; <code>&quot;pitch_required&quot;: true</code> where the standard has no coarse pitch, so that the size alone, <code>M65</code>, is no designation), <code>classes_external</code>, <code>classes_internal</code>, <code>default_class_external</code> (6g, 2A, Medium, Standard, 7e), <code>default_class_internal</code> (6H, 2B, Medium, Standard, 7H); a taper pipe thread&rsquo;s size also <code>tap_drill</code> (mm: the minor diameter of the internal thread its effective length into it, NPT&rsquo;s L2 and ISO 7-1&rsquo;s gauge length); a size whose designations name the side (ISO 7-1&rsquo;s taper threads) also <code>designations_external</code> (a shaft&rsquo;s: <code>R 1/4</code>) and <code>designations_internal</code> (a hole&rsquo;s: <code>Rc 1/4</code>)</td>
+			</tr>
+			<tr>
+					<td><code>thread_chamfer</code></td>
+					<td><code>designation</code>, <code>standard</code> (<code>iso_metric</code> when left out), <code>internal</code> (false when left out); for <code>custom</code> <code>major</code> and <code>pitch</code> instead of <code>designation</code>, and optionally the <code>diameters</code> of <a href="holes-machine-elements.md#a-custom-threads-own-profile-diameters">a profile of its own</a>
+</td>
+					<td>the size&rsquo;s default end chamfer (<a href="holes-machine-elements.md#thread">thread</a>
+): <code>diameter</code> (mm, from the size table), <code>angle</code> (45, degrees to the axis)</td>
+			</tr>
+			<tr>
+					<td><code>named_views</code></td>
+					<td></td>
+					<td>in the order added: <code>name</code>, <code>eye</code>, <code>target</code>, <code>up</code>, <code>perspective</code> (when true), <code>orthographic_faces</code> (when true), <code>height</code>, <code>display_state</code> (the <a href="app-and-agents.md#display-states">Display State</a>
+ the view brings, when set)</td>
+			</tr>
+			<tr>
+					<td><code>recompute_times</code></td>
+					<td></td>
+					<td>the features the last recompute evaluated (cache hits left out), in timeline order: <code>uid</code>, <code>name</code>, <code>type</code>, <code>ms</code> (wall time of its evaluation); and <code>ms</code>, their sum</td>
+			</tr>
+			<tr>
+					<td><code>changes_since_saved</code></td>
+					<td></td>
+					<td><code>known</code> (the state last marked saved is on the undo or redo stack, or is this one), <code>steps</code>: oldest first, the labels of the undo steps made since (<code>Change d3</code>), or <code>Undo &lt;label&gt;</code> for those undone since, leaving out those that changed only what is isolated; empty when nothing else changed or not known (never saved, a step dropped by a new command after undo)</td>
+			</tr>
+			<tr>
+					<td><code>report</code></td>
+					<td></td>
+					<td><code>timeline</code> and <code>bodies</code> with properties; with components also <code>components</code> and <code>instances</code> (with properties)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="export-on-save-in-the-design-file">Export on Save in the design file<span class="hx:absolute hx:-mt-20" id="export-on-save-in-the-design-file"></span>
+    <a href="#export-on-save-in-the-design-file" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The design file keeps which STEP, STL and 3MF files a save writes, their
+options and their folder as <code>export_on_save</code> (<code>formats</code>, <code>folder</code>), only when
+that is not the default: a design with nothing ticked is written as before.
+A folder on one computer alone is not in the file, which then says
+<code>{&quot;in&quot;: &quot;computer&quot;}</code>. The <code>document</code> query has <code>export_on_save</code>, the list of
+the formats, while any is ticked. The commands, the query and what a save
+writes: <a href="import-export.md#export-on-save">Export on Save</a>
+.</p>
+<h2 data-hextra-search-id="export-on-save">Export on Save<span class="hx:absolute hx:-mt-20" id="export-on-save"></span>
+    <a href="#export-on-save" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A save by a command, <code>mitcad-cli</code> or MCP writes the design alone. The files
+follow when the caller asks: <code>write_export_on_save</code> after the save,
+<code>mitcad-cli run … --save &lt;file&gt; --export-on-save</code> or <code>document_save</code>&rsquo;s
+<code>export_on_save</code> (<a href="../../../../docs/mcp.md">docs/mcp.md</a>
+).</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

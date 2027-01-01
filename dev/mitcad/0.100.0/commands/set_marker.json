@@ -1,0 +1,69 @@
+[
+  {
+    "brief": false,
+    "command": "set_marker",
+    "path": "Commands > Timeline and parameters",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Moves the timeline marker: the features from position on are rolled back. Its reference: model_reference {\"command\": \"set_marker\"}.",
+      "examples": [
+        {
+          "cmd": "set_marker",
+          "position": 2
+        },
+        {
+          "cmd": "set_marker",
+          "entries": 1,
+          "position": 2
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_marker"
+        },
+        "entries": {
+          "description": "Of the timeline's entries (made and copied components) at that position, how many are before the marker, so that what is added next goes between two of them; all when left out. Not with temporary, hold_results or hold_placements",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "hold_placements": {
+          "default": false,
+          "description": "For a sketch edit, with what hold_results does: the occurrences are shown where they were before the move until the marker leaves the sketch, also those only a rolled-back joint places",
+          "type": "boolean"
+        },
+        "hold_results": {
+          "default": false,
+          "description": "For a sketch edit: the results of the features rolled back stay in memory until the marker is back where it was, so moving it back evaluates none of them again",
+          "type": "boolean"
+        },
+        "position": {
+          "description": "The number of features before the marker",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "temporary": {
+          "default": false,
+          "description": "For a command's preview only: no undo step, no new revision; the marker must be put back before anything is committed or saved",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cmd",
+        "position"
+      ],
+      "title": "set_marker",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Timeline and parameters",
+    "sections": [],
+    "text": "Commands > Timeline and parameters\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_marker` | `position`: the number of features before the marker; `temporary` (default false); `hold_results` (default false, [Rolled-back results held](sketch-geometry.md#rolled-back-results-held)); `hold_placements` (default false: the results held as with `hold_results`, and the occurrences shown where they were, [Where a sketch edit shows the components](sketch-geometry.md#where-a-sketch-edit-shows-the-components)); `entries` (optional: of the timeline's entries at `position`, how many are before the marker, [When components were made and copied](assemblies.md#when-components-were-made-and-copied)) | |\n\n## Commands\n\nA command that brings a warning to a feature that was there before it\nsays so in its result: `\"warnings\"` lists each warning such\na feature has now and did not have before the command, as\n`\"<feature's name>: <warning>\"` in timeline order, the text the `feature`\nquery gives (with the names, for agents), and `\"warning_messages\"` says\nthe same in plain words. So `set_parameter`, `suppress_feature`,\n`set_marker`, `undo` and the others tell, for example, that a driven\ndimension split an extruded profile and the extrude kept its region as\nthe pieces (`\"Extrude1: region r{…} found as r{…} + r{…} after a change in\nSketch1\"`), without a look at the timeline; a warning that stays as it\nwas is not repeated, and one that goes brings nothing. In `add_feature`\nand `edit_feature` they come after the feature's own warnings (which are\nwithout its name; no `\"warning_messages\"` there); in a sketch command\nafter its own, in both lists. A feature the command added is left out\n(`add_feature` gives its own, an import reports its items). A command\nwhose `\"warnings\"` say something else (an export's, a count) keeps them\nas they are. In every case each is also a warning among the result's\n`\"notices\"`, with the feature's uid as its `target` and its places.\nTests: `core.model.sketch-refs` (`profile_selection_tests.rs`), `cli.mcp`\n(`mcp-test.py`, with `\"timeline\": \"none\"`).\n\n### Commands > Timeline and parameters\n\n- `set_marker` with `\"temporary\": true` evaluates a command editor's\n  rollback without adding an undo step, dropping redo or changing the\n  revision. The editor must restore the original marker with the same flag\n  before committing an edit or saving. Cancellation leaves the marker,\n  history, revision and displayed results unchanged. Ordinary marker moves\n  keep their existing undo behavior.\n\n### Sketch-wide behaviour > Rolled-back results held\n\nEdit Sketch (2D and 3D sketches, also a sketch of a component's\noccurrence) rolls the timeline back with `set_marker` and `hold_results`\ntrue: the results of the features before the move stay held while the\nmarker is before where it was, and are released once a recompute brings\nthe marker back there or past it (a `set_marker`, or the undo of the\nmarker's move), or to the timeline's end when a feature went during the\nedit, with the memory cache trimmed to its budget at once.\nHeld results are not dropped for the budget (nor by `clear_cache`), so\nthe move back takes every feature nothing changed for from them: nothing\nis evaluated after an unchanged edit, whatever the budget, and the bodies\nkeep their display meshes. A move forward or to where the marker is\nholds nothing; a failed or cancelled move keeps what was held before;\nRecompute All releases them. `hold_results` defaults to false: a marker\nmoved by hand holds nothing, and the cache budget applies as usual. The\nanswer is that of any `set_marker` (`recomputed`: the number of features\nevaluated, 0 for the move back after an unchanged edit; `error`); the\nundo step is the same \"Move Timeline Marker\".\n\n```json\n{\"cmd\": \"set_marker\", \"position\": 1, \"hold_results\": true}\n→ {\"recomputed\": 0, \"error\": null, …}\n{\"cmd\": \"set_marker\", \"position\": 4}\n→ {\"recomputed\": 0, \"error\": null, …}\n```\n\nCode: `Document::set_marker_holding` in\n`core/model/src/document/held_results.rs`, released in\n`Document::set_result`. Test:\n`core/model-tests/api/src/held_sketch_results_4952_tests.rs`.\n\n## Where a sketch edit shows the components\n\nA component can be placed by a feature after its sketch: a joint, a Move.\nEdit Sketch rolls the timeline back to just after the sketch, so at the\nmarker the component is where the features before the joint leave it,\nusually at the design's origin. `set_marker` with `hold_placements` true\nkeeps showing every occurrence where it was before the move:\n\n```json\n{\"cmd\": \"set_marker\", \"position\": 3, \"hold_placements\": true}\n→ {\"recomputed\": 0, \"error\": null, …}\n{\"query\": \"components\"}\n→ {\"occurrences\": [{\"name\": \"Pulley:1\", \"world\": [[1, 0, 0, 60], …], …}], …}\n```\n\n- It also holds the results, as `hold_results` does\n  ([Rolled-back results held](#rolled-back-results-held)).\n\n- Everything that says where the design shows something reads the held\n  placements: `components` (`transform`, `world`), `instances`, and the\n  queries that place their answer in the design. An occurrence that a\n  rolled-back feature makes (a component pattern's) is not there.\n\n- What features evaluate is not changed by it. A sketch's plane and its\n  linked projections on another component's geometry take the placements at\n  the sketch's point of the timeline, before the joint, as they do once the\n  timeline is rolled forward. What is picked meanwhile is where it is shown\n  ([Geometry a later feature moves](sketch-projections.md#geometry-a-later-feature-moves)).\n\n- The hold ends when the marker leaves the sketch (the move back, its undo,\n  any other move) or the sketch is deleted; Recompute All keeps it. A move\n  forward, or to where the marker is, holds nothing. It is not part of the\n  design: never saved, no undo step of its own.\n\n- Left out, a marker move shows the occurrences where the timeline has them\n  at the marker.\n\n## Geometry a later feature moves\n\nWhile a sketch edit holds the placements (`set_marker` with\n`hold_placements`, [Where a sketch edit shows the\ncomponents](sketch-geometry.md#where-a-sketch-edit-shows-the-components)),\na feature after the sketch, a joint or a Move, may move another component\nrelative to the sketch's. A linked projection of its geometry would have it\nwhere it is before that feature, away from where it is shown. So, for the\ntwo components' geometry only when such a feature moves one against the\nother (by more than the model's tolerance):\n\n- `plane_geometry` (in the plane, `out_of_plane` and `section`) lists the\n  geometry where the design shows it, and its key follows.\n\n- `sketch.project` without `linked` makes the curves where the geometry is\n  shown. `keep_source` remembers no source: linked later, they would leave\n  that place.\n\n- `sketch.project` with `linked` is refused (`a later feature, such as a\n  joint, moves the picked geometry relative to the sketch's component, …:\n  project it without Projection Link`), as a linked end of\n  `sketch.blend_curve` on a model edge is. With `unlink_if_moved` true it\n  is made as without `linked`, and `notes` (`note_messages`) say so.\n  `position` (a saved Position) places both components itself: no change.\n\n- `sketch3d.add_point`, `sketch3d.add_line`, `sketch3d.add_arc` and\n  `sketch3d.attach` refuse such a source; with `unlink_if_moved` true the\n  source is left out, the point stays where the command gives it, and\n  `notes` say so (`sketch3d.attach` then changes nothing).\n  `sketch3d.include` and `sketch3d.replace_reference` refuse it.\n\n```json\n{\"cmd\": \"sketch.project\", \"sketch\": \"F5\", \"source\": \"E{F2:end(…)|F2:side(…)}\",\n \"body\": \"F2.b0\", \"occurrence\": \"O1\", \"linked\": true, \"unlink_if_moved\": true}\n→ {\"entities\": [\"p1\", \"p2\", \"c3\"], \"notes\": [\"projected where it is shown, …\"], …}\n```\n\n## When components were made and copied\n\nAn operation that places a component without a feature of its own leaves an\n**entry** in the timeline, between the features: `timeline`\nlists them, `set_marker` and `reorder_feature` can go between two of them.\nAn entry evaluates nothing and counts as no feature: `marker`, `position`\nand `index` stay feature counts, and rolling the marker back before an\nentry hides no component.\n\n`set_marker` with `entries` puts the marker after that many of the entries\nat `position`; what is added next goes there. Not with `temporary`,\n`hold_results` or `hold_placements`. More than there are is refused.\nWithout `entries` the marker goes after them all, except when it comes back\nto where a command rolled it back from: then to the side it was on.\n`reorder_feature` takes `entries` the same way for the moved feature.\n\n```json\n{\"cmd\": \"copy_occurrence\", \"occurrence\": \"O1\"}\n{\"cmd\": \"copy_occurrence\", \"occurrence\": \"O1\"}\n{\"query\": \"timeline\"}\n→ {\"marker\": 3, \"marker_entries\": 3, \"entries\": [\n     {\"occurrence\": \"O1\", \"kind\": \"new_component\", \"name\": \"Bolt:1\", \"component\": \"C1\",\n      \"parent\": \"C0\", \"position\": 3, \"before_marker\": true},\n     {\"occurrence\": \"O2\", \"kind\": \"paste\", \"name\": \"Bolt:2\", …},\n     {\"occurrence\": \"O3\", \"kind\": \"paste\", \"name\": \"Bolt:3\", …}], \"features\": […]}\n{\"cmd\": \"set_marker\", \"position\": 3, \"entries\": 2}\n{\"cmd\": \"sketch.create\"}\n```\n\nThe new sketch is after Bolt:2's entry and before Bolt:3's.\n",
+    "truncated": false
+  }
+]

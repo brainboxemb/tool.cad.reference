@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>curve_on_face – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; curve_on_face
+Native reference text curve_on_face curve_on_face makes a free curve through fit points on one face, or on several faces of one body that meet at edges, as one curve:
+{&#34;type&#34;: &#34;curve_on_face&#34;, &#34;face&#34;: {&#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F1:side0&#34;}, &#34;points&#34;: [[7.0710678118654755, -7.0710678118654755, 15], [10, 0, 15], [7.0710678118654755, 7.0710678118654755, 15]]} face: a face of a body of the feature’s component, or of another component’s body by links. faces (optional): the further faces after face, faces of the same body, each chosen once (Curve on Face across several faces ); left out for a curve on one face. points: 2 to 200 points in order, in the coordinates of the face’s body (where the view’s clicks give them: the linked component’s for a linked face); none twice in a row, all finite. Reorient Design turns them with the design (with the linked component for a linked face). start, end (optional): what each end is held at (Curve on Face’s held ends ); left out when free. links (optional, by body): {&#34;F7.b0&#34;: {&#34;source&#34;: &#34;O1&#34;}}, a body of another component linked from the occurrence it was picked at, as an Isoparametric Curve’s face: the face’s body, and the body of the edges ({&#34;body&#34;, &#34;edges&#34;}) or of the vertex an end meets. The body is read in its component and moved, with the points, into the feature’s coordinates by the placements at its point of the timeline. A links body that is neither the face’s nor that of an edge or a vertex an end meets is refused (the curve on a face links a body that is not the one of its face or of an edge or a vertex its ends meet). datum_links (optional, by feature, as a construction point’s): the sketch, 3D sketch, construction point, curve feature or derived part (its mount frame, {&#34;mount&#34;: &#34;F7:mount(end_b)&#34;}) an end meets, in another component (Curve on Face’s ends at other components&#39; curves ). Each link is {&#34;source&#34;: &lt;occurrence path&gt;, &#34;target&#34;: &lt;where the curve&#39;s component is seen&gt;}, the root’s empty path left out. faces, start, end, links and datum_links are left out when empty, so a curve without them reads and writes as a plain curve on one face. The kernel (Kernel::curve_on_face) takes each point to the face’s point nearest to it and lays a spline through them in the face’s own surface parameters (chord-length spaced, continuous across a periodic surface’s seam), so the curve lies on the surface all along; the 3D curve is a B-spline within 1e-6 mm of it, F5:curve1. A face of several pieces takes the piece nearest to the first point. It is a curve feature : a path for Sweep and Surface Sweep paths, Loft and Surface Loft rails, Pipe, Pattern on Path." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.100.0/features/curve_on_face.html" itemprop="url" />
+
+<meta property="og:title" content="curve_on_face">
+<meta
+  property="og:description"
+  content="
+    
+      Features · headless MCP
+Native JSON
+
+Feature definitions &gt; curve_on_face
+Native reference text
+    curve_on_face
+    curve_on_face makes a free curve through fit points on one face, or on
+several faces of one body that meet at edges, as one curve:
+
+
+{&#34;type&#34;: &#34;curve_on_face&#34;, &#34;face&#34;: {&#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F1:side0&#34;},
+ &#34;points&#34;: [[7.0710678118654755, -7.0710678118654755, 15], [10, 0, 15], [7.0710678118654755, 7.0710678118654755, 15]]}
+  
+    
+
+  
+
+
+
+face: a face of a body of the feature&rsquo;s component, or of another
+component&rsquo;s body by links.
+faces (optional): the further faces after face, faces of the same
+body, each chosen once (Curve on Face across several
+faces
+); left out for a curve on one
+face.
+points: 2 to 200 points in order, in the coordinates of the face&rsquo;s
+body (where the view&rsquo;s clicks give them: the linked component&rsquo;s for a
+linked face); none twice in a row, all finite. Reorient Design turns
+them with the design (with the linked component for a linked face).
+start, end (optional): what each end is held at (Curve on Face&rsquo;s
+held ends
+); left out when free.
+links (optional, by body): {&quot;F7.b0&quot;: {&quot;source&quot;: &quot;O1&quot;}}, a body of
+another component linked from the occurrence it was picked at, as an
+Isoparametric Curve&rsquo;s face: the face&rsquo;s body, and the body of the edges
+({&quot;body&quot;, &quot;edges&quot;}) or of the vertex an end meets. The body is read in
+its component and moved, with the points, into the feature&rsquo;s coordinates
+by the placements at its point of the timeline. A links body that is
+neither the face&rsquo;s nor that of an edge or a vertex an end meets is
+refused (the curve on a face links a body that is not the one of its face or of an edge or a vertex its ends meet).
+datum_links (optional, by feature, as a construction point&rsquo;s): the
+sketch, 3D sketch, construction point, curve feature or derived part
+(its mount frame, {&quot;mount&quot;: &quot;F7:mount(end_b)&quot;}) an end meets, in
+another component (Curve on Face&rsquo;s ends at other components&#39;
+curves
+).
+Each link is {&quot;source&quot;: &lt;occurrence path&gt;, &quot;target&quot;: &lt;where the curve&#39;s component is seen&gt;}, the root&rsquo;s empty path left out. faces, start,
+end, links and datum_links are left out when empty, so a curve
+without them reads and writes as a plain curve on one face.
+
+The kernel (Kernel::curve_on_face) takes each point to the face&rsquo;s point
+nearest to it and lays a spline through them in the face&rsquo;s own surface
+parameters (chord-length spaced, continuous across a periodic surface&rsquo;s
+seam), so the curve lies on the surface all along; the 3D curve is a
+B-spline within 1e-6 mm of it, F5:curve1. A face of several pieces takes
+the piece nearest to the first point. It is a curve
+feature
+: a path for Sweep and Surface Sweep paths, Loft
+and Surface Loft rails, Pipe, Pattern on Path.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.100.0/features/curve_on_face.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="curve_on_face">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; curve_on_face
+Native reference text curve_on_face curve_on_face makes a free curve through fit points on one face, or on several faces of one body that meet at edges, as one curve:
+{&#34;type&#34;: &#34;curve_on_face&#34;, &#34;face&#34;: {&#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F1:side0&#34;}, &#34;points&#34;: [[7.0710678118654755, -7.0710678118654755, 15], [10, 0, 15], [7.0710678118654755, 7.0710678118654755, 15]]} face: a face of a body of the feature’s component, or of another component’s body by links. faces (optional): the further faces after face, faces of the same body, each chosen once (Curve on Face across several faces ); left out for a curve on one face. points: 2 to 200 points in order, in the coordinates of the face’s body (where the view’s clicks give them: the linked component’s for a linked face); none twice in a row, all finite. Reorient Design turns them with the design (with the linked component for a linked face). start, end (optional): what each end is held at (Curve on Face’s held ends ); left out when free. links (optional, by body): {&#34;F7.b0&#34;: {&#34;source&#34;: &#34;O1&#34;}}, a body of another component linked from the occurrence it was picked at, as an Isoparametric Curve’s face: the face’s body, and the body of the edges ({&#34;body&#34;, &#34;edges&#34;}) or of the vertex an end meets. The body is read in its component and moved, with the points, into the feature’s coordinates by the placements at its point of the timeline. A links body that is neither the face’s nor that of an edge or a vertex an end meets is refused (the curve on a face links a body that is not the one of its face or of an edge or a vertex its ends meet). datum_links (optional, by feature, as a construction point’s): the sketch, 3D sketch, construction point, curve feature or derived part (its mount frame, {&#34;mount&#34;: &#34;F7:mount(end_b)&#34;}) an end meets, in another component (Curve on Face’s ends at other components&#39; curves ). Each link is {&#34;source&#34;: &lt;occurrence path&gt;, &#34;target&#34;: &lt;where the curve&#39;s component is seen&gt;}, the root’s empty path left out. faces, start, end, links and datum_links are left out when empty, so a curve without them reads and writes as a plain curve on one face. The kernel (Kernel::curve_on_face) takes each point to the face’s point nearest to it and lays a spline through them in the face’s own surface parameters (chord-length spaced, continuous across a periodic surface’s seam), so the curve lies on the surface all along; the 3D curve is a B-spline within 1e-6 mm of it, F5:curve1. A face of several pieces takes the piece nearest to the first point. It is a curve feature : a path for Sweep and Surface Sweep paths, Loft and Surface Loft rails, Pipe, Pattern on Path.">
+	<meta itemprop="wordCount" content="2789">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="curve_on_face">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Feature definitions &gt; curve_on_face
+Native reference text curve_on_face curve_on_face makes a free curve through fit points on one face, or on several faces of one body that meet at edges, as one curve:
+{&#34;type&#34;: &#34;curve_on_face&#34;, &#34;face&#34;: {&#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F1:side0&#34;}, &#34;points&#34;: [[7.0710678118654755, -7.0710678118654755, 15], [10, 0, 15], [7.0710678118654755, 7.0710678118654755, 15]]} face: a face of a body of the feature’s component, or of another component’s body by links. faces (optional): the further faces after face, faces of the same body, each chosen once (Curve on Face across several faces ); left out for a curve on one face. points: 2 to 200 points in order, in the coordinates of the face’s body (where the view’s clicks give them: the linked component’s for a linked face); none twice in a row, all finite. Reorient Design turns them with the design (with the linked component for a linked face). start, end (optional): what each end is held at (Curve on Face’s held ends ); left out when free. links (optional, by body): {&#34;F7.b0&#34;: {&#34;source&#34;: &#34;O1&#34;}}, a body of another component linked from the occurrence it was picked at, as an Isoparametric Curve’s face: the face’s body, and the body of the edges ({&#34;body&#34;, &#34;edges&#34;}) or of the vertex an end meets. The body is read in its component and moved, with the points, into the feature’s coordinates by the placements at its point of the timeline. A links body that is neither the face’s nor that of an edge or a vertex an end meets is refused (the curve on a face links a body that is not the one of its face or of an edge or a vertex its ends meet). datum_links (optional, by feature, as a construction point’s): the sketch, 3D sketch, construction point, curve feature or derived part (its mount frame, {&#34;mount&#34;: &#34;F7:mount(end_b)&#34;}) an end meets, in another component (Curve on Face’s ends at other components&#39; curves ). Each link is {&#34;source&#34;: &lt;occurrence path&gt;, &#34;target&#34;: &lt;where the curve&#39;s component is seen&gt;}, the root’s empty path left out. faces, start, end, links and datum_links are left out when empty, so a curve without them reads and writes as a plain curve on one face. The kernel (Kernel::curve_on_face) takes each point to the face’s point nearest to it and lays a spline through them in the face’s own surface parameters (chord-length spaced, continuous across a periodic surface’s seam), so the curve lies on the surface all along; the 3D curve is a B-spline within 1e-6 mm of it, F5:curve1. A face of several pieces takes the piece nearest to the first point. It is a curve feature : a path for Sweep and Surface Sweep paths, Loft and Surface Loft rails, Pipe, Pattern on Path.">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.100.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.100.0/" aria-current="true">0.100.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-commands"><span>commands</span><small>662</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-features" aria-current="true"><span>features</span><small>182</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-queries"><span>queries</span><small>405</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.100.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.100.0/">0.100.0</a></nav>
+  <h1>curve_on_face</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.100.0/features/curve_on_face.json">Native JSON</a>
+</p>
+<p>Feature definitions &gt; curve_on_face</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="curve_on_face">curve_on_face<span class="hx:absolute hx:-mt-20" id="curve_on_face"></span>
+    <a href="#curve_on_face" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>curve_on_face</code> makes a free curve through fit points on one face, or on
+several faces of one body that meet at edges, as one curve:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;curve_on_face&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F1:side0&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;points&#34;</span>: [[<span style="color:#ae81ff">7.0710678118654755</span>, <span style="color:#ae81ff">-7.0710678118654755</span>, <span style="color:#ae81ff">15</span>], [<span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">15</span>], [<span style="color:#ae81ff">7.0710678118654755</span>, <span style="color:#ae81ff">7.0710678118654755</span>, <span style="color:#ae81ff">15</span>]]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><code>face</code>: a face of a body of the feature&rsquo;s component, or of another
+component&rsquo;s body by <code>links</code>.</li>
+<li><code>faces</code> (optional): the further faces after <code>face</code>, faces of the same
+body, each chosen once (<a href="#curve-on-face-across-several-faces">Curve on Face across several
+faces</a>
+); left out for a curve on one
+face.</li>
+<li><code>points</code>: 2 to 200 points in order, in the coordinates of the face&rsquo;s
+body (where the view&rsquo;s clicks give them: the linked component&rsquo;s for a
+linked face); none twice in a row, all finite. Reorient Design turns
+them with the design (with the linked component for a linked face).</li>
+<li><code>start</code>, <code>end</code> (optional): what each end is held at (<a href="#curve-on-faces-held-ends">Curve on Face&rsquo;s
+held ends</a>
+); left out when free.</li>
+<li><code>links</code> (optional, by body): <code>{&quot;F7.b0&quot;: {&quot;source&quot;: &quot;O1&quot;}}</code>, a body of
+another component linked from the occurrence it was picked at, as an
+Isoparametric Curve&rsquo;s face: the face&rsquo;s body, and the body of the edges
+(<code>{&quot;body&quot;, &quot;edges&quot;}</code>) or of the vertex an end meets. The body is read in
+its component and moved, with the points, into the feature&rsquo;s coordinates
+by the placements at its point of the timeline. A <code>links</code> body that is
+neither the face&rsquo;s nor that of an edge or a vertex an end meets is
+refused (<code>the curve on a face links a body that is not the one of its face or of an edge or a vertex its ends meet</code>).</li>
+<li><code>datum_links</code> (optional, by feature, as a construction point&rsquo;s): the
+sketch, 3D sketch, construction point, curve feature or derived part
+(its mount frame, <code>{&quot;mount&quot;: &quot;F7:mount(end_b)&quot;}</code>) an end meets, in
+another component (<a href="#curve-on-faces-ends-at-other-components-curves">Curve on Face&rsquo;s ends at other components'
+curves</a>
+).</li>
+<li>Each link is <code>{&quot;source&quot;: &lt;occurrence path&gt;, &quot;target&quot;: &lt;where the curve's component is seen&gt;}</code>, the root&rsquo;s empty path left out. <code>faces</code>, <code>start</code>,
+<code>end</code>, <code>links</code> and <code>datum_links</code> are left out when empty, so a curve
+without them reads and writes as a plain curve on one face.</li>
+</ul>
+<p>The kernel (<code>Kernel::curve_on_face</code>) takes each point to the face&rsquo;s point
+nearest to it and lays a spline through them in the face&rsquo;s own surface
+parameters (chord-length spaced, continuous across a periodic surface&rsquo;s
+seam), so the curve lies on the surface all along; the 3D curve is a
+B-spline within 1e-6 mm of it, <code>F5:curve1</code>. A face of several pieces takes
+the piece nearest to the first point. It is a <a href="#curve-features">curve
+feature</a>
+: a path for Sweep and Surface Sweep paths, Loft
+and Surface Loft rails, Pipe, Pattern on Path.</p>
+<p>Refusals in words: fewer than two points (<code>a curve on a face needs at least two points on the face</code>), two points at one place, a reference that
+is no face; at evaluation, a curve that runs outside the face between two
+points (<code>the curve leaves the face between its points: it would cross a hole or the face's boundary; move or add points so that it stays on the face</code>, placed on the face).</p>
+<p>Code: <code>core/model/src/features/curve_on_face.rs</code> (<code>CurveOnFaceDef</code>),
+<code>core/model-base/src/kernel.rs</code> (<code>Kernel::curve_on_face</code>),
+<code>geometry/src/curve_on_face.cpp</code> (<code>geometry::curve_on_face</code>), the bridge in
+<code>core/ffi-kernel/src/kernel/intersection_curve.rs</code>. App:
+<code>app/commands/SweepCommands.cpp</code> (<code>curveOnFaceCommand</code>, <code>pickFitPoint</code>,
+<code>dragFitPoint</code>). Tests:
+<code>core/model-tests/features-curves/src/curves_on_faces_3532_tests.rs</code> (the
+mock kernel: the curve through its points, a Pipe and a Surface Sweep
+along it, a Timeline edit and save/reopen, the refusals),
+<code>geometry/tests/test_curve_on_face.cpp</code> (<code>geometry.curve_on_face</code>: arcs on
+a cylinder across its seam, a trimmed B-spline face, a hole refused),
+<code>tools/cli/tests/surface_curves_3532.json</code> (<code>cli.surface_curves_3532</code>: the
+real kernel on a cylinder with a window through its side, each curve a
+pipe&rsquo;s path, through Timeline edits), <code>tools/ui-curve-on-face-test.sh</code>.</p>
+<h4 data-hextra-search-id="curve-on-faces-held-ends">Curve on Face&rsquo;s held ends<span class="hx:absolute hx:-mt-20" id="curve-on-faces-held-ends"></span>
+    <a href="#curve-on-faces-held-ends" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;curve_on_face&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:end(...)&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;points&#34;</span>: [[<span style="color:#ae81ff">20</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">20</span>], [<span style="color:#ae81ff">35</span>, <span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">20</span>], [<span style="color:#ae81ff">50</span>, <span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">20</span>]],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;start&#34;</span>: {<span style="color:#f92672">&#34;condition&#34;</span>: <span style="color:#e6db74">&#34;tangent&#34;</span>, <span style="color:#f92672">&#34;curve&#34;</span>: {<span style="color:#f92672">&#34;feature&#34;</span>: <span style="color:#e6db74">&#34;F3&#34;</span>}},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;end&#34;</span>: {<span style="color:#f92672">&#34;condition&#34;</span>: <span style="color:#e6db74">&#34;coincident&#34;</span>, <span style="color:#f92672">&#34;point&#34;</span>: {<span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F4&#34;</span>, <span style="color:#f92672">&#34;point&#34;</span>: <span style="color:#e6db74">&#34;p1&#34;</span>}}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><code>start</code> and <code>end</code> each hold:</p>
+<ul>
+<li><code>condition</code>: <code>free</code> (the default: the fit alone), <code>coincident</code> (G0: the
+end at what it meets), <code>tangent</code> (G1: also on along the other curve&rsquo;s
+direction there) or <code>curvature</code> (G2: also with its curvature there), as
+Blend Curve names them.</li>
+<li><code>curve</code>: what the end meets, a path as an Offset Curve&rsquo;s source (sketch
+curves, edges of a body, a curve feature&rsquo;s <code>{&quot;feature&quot;: &quot;F3&quot;}</code>, a 3D
+sketch&rsquo;s <code>{&quot;spatial_sketch&quot;, &quot;curves&quot;}</code>), at one of its ends: <code>end</code>
+(<code>start</code> or <code>end</code>, along the path&rsquo;s own direction), left out the one
+nearer the curve&rsquo;s own end point (its first point for <code>start</code>, its last
+for <code>end</code>).</li>
+<li><code>point</code>: Coincident only, instead of <code>curve</code>: a point reference (a
+sketch or 3D sketch point, a vertex, a construction point).</li>
+<li><code>run</code> (optional, with a curve feature as <code>curve</code> and with <code>end</code>): the run
+that <code>end</code> is an end of, of a curve in several runs apart (<a href="#one-run-of-a-curve-in-several-as-an-end">One run of a
+curve in several, as an end</a>
+).</li>
+<li><code>flip</code>: Tangent and Curvature, the other way along the direction.</li>
+</ul>
+<p>Refused by the definition&rsquo;s check, in words: a free end with a curve, a
+point, <code>end</code> or <code>flip</code>; a coincident end with neither or both of <code>curve</code>
+and <code>point</code>, or with <code>flip</code>; a tangent or curvature end without <code>curve</code> or
+with <code>point</code>; <code>end</code> without <code>curve</code>. The ends&rsquo; curves and points are the
+feature&rsquo;s references; they are read in the feature&rsquo;s own component, or in
+another one by the feature&rsquo;s links.</p>
+<p>At each recompute what an end meets is read again (the curve follows it),
+and the end&rsquo;s fit point (still stored, the hint for the nearer end) is
+replaced by its place: the other curve&rsquo;s end, or the point. With every end
+free the kernel&rsquo;s <code>Kernel::curve_on_face</code> makes the curve; with a held end
+<code>Kernel::curve_on_face_with_ends</code> (<code>FaceCurveEnd</code>: the hold, the direction
+the curve runs there, the curvature vector):</p>
+<ul>
+<li>A held end&rsquo;s place must lie within 0.01 mm of the face (the import&rsquo;s
+geometric tolerance); else <code>the curve's start is held at a point off the face: …</code> (or end), with the face and the place painted.</li>
+<li>Tangent: the direction (the other curve&rsquo;s outward direction at its end
+leaving the start; taken back arriving at the end; flipped with <code>flip</code>)
+is carried into the face&rsquo;s tangent plane and taken as the first
+derivative of unit length (the parameters are chord-length spaced);
+within half a degree of the face&rsquo;s normal it is refused: <code>the direction the curve's start takes stands square to the face: …</code>.</li>
+<li>Curvature: also the second derivative whose part in the tangent plane
+across the direction is the other curve&rsquo;s curvature vector&rsquo;s (the
+geodesic curvature); the part along the normal is the face&rsquo;s own bend
+in that direction, as on any curve on it, so on the same face the
+whole curvature vectors meet.</li>
+<li>The derivatives are mapped into the face&rsquo;s surface parameters by the
+surface&rsquo;s first and second derivatives (u&rsquo; from Su u&rsquo; + Sv v&rsquo; = t; u&rsquo;'
+from Su u&rsquo;&rsquo; + Sv v&rsquo;&rsquo; = k - (Suu u&rsquo;^2 + 2 Suv u&rsquo;v&rsquo; + Svv v&rsquo;^2) in the
+tangent plane) and the spline in u,v is fitted through the points with
+them (a cubic, its knots averaged from the conditions&rsquo; parameters,
+OCCT&rsquo;s interpolation with orders of contact); the 3D curve is built on
+the surface as a free one is (C2 with a Curvature end). Held at points
+only, the fit is the free curve&rsquo;s.</li>
+<li>The free curve&rsquo;s refusals hold: a curve that leaves the face between
+its points, two points at one place.</li>
+</ul>
+<p><strong>In the preview.</strong> A preview (<code>add_feature</code> or <code>edit_feature</code>) of a
+<code>curve_on_face</code> with a held end reports where its curve starts or ends
+there, at what holds it, under <code>curve_on_face</code>, in the feature&rsquo;s
+component&rsquo;s coordinates (as the preview&rsquo;s <code>curve</code>):</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;curve_on_face&#34;</span>: {<span style="color:#f92672">&#34;start&#34;</span>: [<span style="color:#ae81ff">12.0</span>, <span style="color:#ae81ff">8.0</span>, <span style="color:#ae81ff">20.0</span>]}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><code>start</code> is given when <code>start</code> is held (Coincident, Tangent or Curvature),
+<code>end</code> when <code>end</code> is; a free end is left out, and a curve with both ends
+free, or a preview that failed, reports no <code>curve_on_face</code>. A held end&rsquo;s
+fit point only picks the target&rsquo;s nearer end (the model replaces it by
+that end), so the panel marks the held end here rather than at that point.</p>
+<p>The mock kernel records <code>curve_on_face_with_ends &lt;face&gt; through &lt;n&gt; points: &lt;x,y,z;…&gt;; start &lt;hold&gt;; end &lt;hold&gt;</code> (<code>free</code>, <code>point</code>, `tangent</p>
+<!-- raw HTML omitted -->
+<p>Code: <code>core/model/src/features/curve_on_face.rs</code> (<code>CurveOnFaceEnd</code>,
+<code>EndCondition</code>, <code>held_ends</code>), <code>core/model/src/features/blend_curve.rs</code>
+(<code>curve_space_end</code>), <code>core/model/src/document/datums.rs</code>
+(<code>preview_curve_on_face_held</code>), <code>core/model-base/src/kernel.rs</code>
+(<code>Kernel::curve_on_face_with_ends</code>, <code>FaceCurveEnd</code>, <code>FaceCurveHold</code>),
+<code>geometry/src/curve_on_face.cpp</code> (<code>curve_on_face</code> with <code>CurveOnFaceEnd</code>s), the
+bridge <code>curve_on_face_with_ends</code>
+(<code>core/ffi-kernel/src/kernel/intersection_curve.rs</code>,
+<code>core/cpp/bridge/intersection_curve.cpp</code>). Tests:
+<code>geometry/tests/test_curve_on_face.cpp</code> (<code>geometry.curve_on_face</code>: on a
+cylinder&rsquo;s side and on a freeform face a curve held at another curve&rsquo;s end
+or start meets it within 0.01 degrees and 1 % of its
+curvature, the curve through its middle point by projection; held at
+points only it is the free curve; a held point off the face and a
+direction square to it refused),
+<code>core/model-tests/features-curves/src/curve_on_face_ends_4145_tests.rs</code>
+(the mock: ends at a 3D sketch&rsquo;s line and point and at another Curve on
+Face, following the line, the nearer end, flip, save and reopen, the
+refusals), <code>curve_on_face_held_ends_4413_tests.rs</code> in
+<code>core/model-tests/features-curves</code> (the preview).</p>
+<h4 data-hextra-search-id="curve-on-faces-ends-at-other-components-curves">Curve on Face&rsquo;s ends at other components&rsquo; curves<span class="hx:absolute hx:-mt-20" id="curve-on-faces-ends-at-other-components-curves"></span>
+    <a href="#curve-on-faces-ends-at-other-components-curves" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>What a held end meets (its <code>curve</code> or <code>point</code>) may be in another component
+than the curve&rsquo;s. It is linked as the face of another component&rsquo;s body
+is, through the occurrence it was picked at:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;curve_on_face&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:end(...)&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;points&#34;</span>: [[<span style="color:#ae81ff">20</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">20</span>], [<span style="color:#ae81ff">40</span>, <span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">20</span>]],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;start&#34;</span>: {<span style="color:#f92672">&#34;condition&#34;</span>: <span style="color:#e6db74">&#34;tangent&#34;</span>, <span style="color:#f92672">&#34;curve&#34;</span>: {<span style="color:#f92672">&#34;spatial_sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;curves&#34;</span>: [<span style="color:#e6db74">&#34;c3&#34;</span>]}},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;datum_links&#34;</span>: {<span style="color:#f92672">&#34;F1&#34;</span>: {<span style="color:#f92672">&#34;source&#34;</span>: <span style="color:#e6db74">&#34;O1&#34;</span>}}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><code>links</code>: the body of the edges or of the vertex an end meets, read in
+its component and moved into the curve&rsquo;s coordinates.</li>
+<li><code>datum_links</code>: the sketch, 3D sketch, construction point or curve
+feature (<code>{&quot;feature&quot;: &quot;F3&quot;}</code>) whose curve or point an end meets; a
+joint origin&rsquo;s point is its origin. Its
+curves and points are moved into the curve&rsquo;s coordinates by the link&rsquo;s
+placements (a sketch&rsquo;s or 3D sketch&rsquo;s pieces moved whole, a curve
+feature&rsquo;s as a linked Intersection Curve&rsquo;s; a sketch point, a
+construction point and a derived part&rsquo;s mount frame, linked by the part,
+as a construction feature&rsquo;s datum references).</li>
+</ul>
+<p>At each recompute the link&rsquo;s placements are read again, so the end
+follows the other component&rsquo;s curve when that curve changes and when its
+occurrence moves or turns (the place, the direction and the curvature
+vector moved together); the nearer end of the curve is chosen in the
+curve&rsquo;s coordinates. Without the link a sketch or curve feature of
+another component is refused (<code>… is in Rail; a feature of Root cannot use it</code>), and a body of another component fails the curve.</p>
+<p>Refused by the definition&rsquo;s check: a <code>datum_links</code> feature no end meets
+(<code>the curve on a face links F7, which none of its ends meets</code>). The
+document&rsquo;s component check takes <code>datum_links</code> as a construction
+feature&rsquo;s: the link must lead to the feature&rsquo;s component.</p>
+<p>The links are carried wherever links are: copy and paste and patterns of
+components (<code>document/copy.rs</code>, the datum links mapped as a construction
+point&rsquo;s), Move to Component and reparenting (<code>move_features.rs</code>,
+<code>move_destination.rs</code>, <code>reparent.rs</code>), Replace Component&rsquo;s picks (the
+feature map <code>datum_links</code>), the occurrence and policy lists (<code>joints.rs</code>,
+<code>policy.rs</code>), the Browser&rsquo;s geometry links (<code>geometry_links.rs</code>), and Save
+Component as Design (<code>save_component.rs</code>): a body outside is frozen as the
+face&rsquo;s is; an end at a sketch, construction point or curve feature
+outside is let go, free at its fit point (listed as a cut reference), and
+replacing a component by a link is refused while an end meets a sketch or
+curve in it, as for a construction feature.</p>
+<p>Code: <code>core/model/src/features/curve_on_face.rs</code> (<code>datum_links</code>, <code>end_curve</code>,
+<code>CurveOnFaceEnd::body</code>, <code>CurveOnFaceEnd::datum</code>). Tests:
+<code>core/model-tests/features-curves/src/curve_on_face_linked_ends_4183_tests.rs</code>
+(the mock: an end Tangent to a 3D sketch&rsquo;s line in another component follows
+the line&rsquo;s change and its occurrence&rsquo;s move and turn, the direction turned
+with it; unlinked refused; save and reopen).</p>
+<h4 data-hextra-search-id="curve-on-face-across-several-faces">Curve on Face across several faces<span class="hx:absolute hx:-mt-20" id="curve-on-face-across-several-faces"></span>
+    <a href="#curve-on-face-across-several-faces" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>A <code>curve_on_face</code> may run over several faces of one body that meet at
+edges (the flat top of a part and the rounded ends beside it), as one
+curve:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;curve_on_face&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:end(r{c1})&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;faces&#34;</span>: [{<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:side(c1)&#34;</span>}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;points&#34;</span>: [[<span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">20</span>, <span style="color:#ae81ff">20</span>], [<span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">5</span>, <span style="color:#ae81ff">20</span>], [<span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">10</span>]]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li>A curve on one face (no <code>faces</code>) is made by <code>Kernel::curve_on_face</code> and
+<code>Kernel::curve_on_face_with_ends</code>. <code>links</code>, the points&rsquo; coordinates and
+their carrying go by the faces&rsquo; one body, as for one face.</li>
+<li>The kernel (<code>Kernel::curve_on_faces</code>, <code>geometry::curve_on_faces</code>) takes
+each point to the chosen face nearest to it (on a tie, the face of the
+point before) and to that face&rsquo;s nearest point. Points of one face in a
+row are a run; between two runs the curve crosses an edge the two
+faces share, where the edge comes nearest a provisional spline through
+all the points (chord-length spaced), between the run&rsquo;s last point and
+the next run&rsquo;s first (a point within 0.01 mm of that place is taken as
+the crossing). There the curve runs as that spline does: its direction
+and curvature are laid into the faces&rsquo; tangent planes (the two faces'
+views averaged, carried over the edge as the faces would unfold about
+it). Each run is fitted in its face&rsquo;s surface parameters with those
+ends held Curvature (the held-end fit above), the curve&rsquo;s own Start and
+End held on the first and the last point&rsquo;s faces, and the pieces are
+joined into the one 3D B-spline <code>F5:curve1</code>, a path for Sweep, Loft
+rails, Pipe and Project.</li>
+<li>At each crossing the pieces have one place, one direction and the same
+curvature along the faces (the geodesic curvature); across the faces
+each bends as its own face does, so on faces that meet smoothly and
+bend alike (coplanar faces) the curve is smooth to curvature, and over
+a sharp edge it folds, keeping its direction&rsquo;s part along the edge.</li>
+<li>Refusals in words: <code>the faces of a curve on several faces must all be faces of one body: …</code>, <code>a face of the curve on several faces is chosen twice: …</code> (the definition&rsquo;s check); at evaluation, with the faces
+painted, <code>the faces of a curve on faces must meet at edges: pick faces that join one another, each sharing an edge with another of them</code>, <code>two points of the curve, one after the other, lie on faces that do not meet at an edge: add a point on each face the curve crosses between them</code>,
+and the one face&rsquo;s refusals (a curve that leaves the face between its
+points, held ends off the face).</li>
+</ul>
+<p>Code: <code>core/model/src/features/curve_on_face.rs</code> (<code>CurveOnFaceDef::faces</code>,
+<code>check_faces</code>), <code>core/model-base/src/kernel.rs</code> (<code>Kernel::curve_on_faces</code>),
+<code>geometry/src/curve_on_face.cpp</code> (<code>geometry::curve_on_faces</code>,
+<code>crossing_between</code>, <code>carried_over</code>), the bridge
+(<code>core/cpp/bridge/intersection_curve.cpp</code>, <code>curve_on_faces</code>). Tests:
+<code>core/model-tests/features-curves/src/curve_on_faces_4640_tests.rs</code> (two and
+three faces of a block, a Pipe along the curve, save and reopen, faces that do
+not meet, a placed component&rsquo;s faces by their link),
+<code>geometry/tests/test_curve_on_faces.cpp</code> (<code>geometry.curve_on_faces</code>: a plane
+between two cylinders meeting it smoothly, G2 along the faces at both
+crossings within 0.01 degrees and 1 %, a pipe along it; two coplanar faces,
+the whole curvature vector within 1 %; a box&rsquo;s sharp edge, the fold; the
+refusals), <code>tools/ui-curve-on-face-test.sh</code> (a second curve over the block&rsquo;s
+front and top).</p>
+<h4 data-hextra-search-id="curve-on-face-carried-through-copies-moves-saves-and-replacements">Curve on Face carried through copies, moves, saves and replacements<span class="hx:absolute hx:-mt-20" id="curve-on-face-carried-through-copies-moves-saves-and-replacements"></span>
+    <a href="#curve-on-face-carried-through-copies-moves-saves-and-replacements" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>face</code>, every entry of <code>faces</code>, the links and the points go through the
+edits of the design together, so the curve keeps lying on its faces and a
+Sweep, Loft or Pipe along it still builds:</p>
+<ul>
+<li><strong>Copy and Paste New</strong> of the component holding the body and the curve:
+<code>face</code> and every entry of <code>faces</code> name the copy&rsquo;s body and its faces
+(Copy maps every reference of the definition); of a component whose
+curve reads another component&rsquo;s body through <code>links</code>: the faces stay
+that body&rsquo;s, seen from the copy&rsquo;s occurrence.</li>
+<li><strong>Move Features into a Component</strong> (<code>move_to_component</code>, a new
+component or an existing one placed the same way): the faces keep
+their names; a body moved along stays the curve&rsquo;s own, a linked one is
+seen from the new component. An existing destination placed
+differently is refused, saying that the curve cannot keep its geometry
+between placements.</li>
+<li><strong>Save Component as Design</strong>: a body inside the saved component is
+kept; a body outside is frozen into the new design as a hidden copy
+(<code>{&quot;kind&quot;: &quot;body&quot;, &quot;frozen&quot;: true, …}</code>), and <code>face</code> and every entry of
+<code>faces</code> name that copy and its faces, without a link.</li>
+<li><strong>Reparent</strong> (<code>reparent_occurrence</code>) of the body&rsquo;s or of the curve&rsquo;s
+occurrence: the link takes the new paths; the faces are unchanged.</li>
+<li><strong>Replace Component</strong> of the linked body&rsquo;s component: <code>face</code> and every
+entry of <code>faces</code> name the replacement&rsquo;s matching faces, by the same
+link.</li>
+<li><strong>Reorient Design</strong>: the points turn with the faces&rsquo; body; the faces
+are unchanged.</li>
+</ul>
+<p>Code: the definition&rsquo;s references are remapped by the walks of its JSON
+form that carry <code>face</code> (<code>copy.rs</code> <code>copy_def</code>, <code>save_component.rs</code>
+<code>Renames</code>, <code>replace_component/picks.rs</code>), which take arrays as they take
+one object; the links and points by the per-type code of
+<code>curve_on_face.rs</code>. Tests:
+<code>core/model-tests/features-curves/src/curve_on_faces_carried_4725_tests.rs</code>
+(a two-face curve on a cube and a Sweep along it, through each edit
+above, the cube in the curve&rsquo;s own component and linked).</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

@@ -1,0 +1,17 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "query": "simulation_flight_modes",
+      "study": "Aircraft1"
+    },
+    "path": "Simulation: test flight",
+    "permitted": true,
+    "purpose": "Gives the steady flight of an aircraft study's aircraft (speed, angle of attack, elevator, glide angle, how far the neutral point is behind the center of gravity) and its own motions about it: each one's period, the time in which it halves or doubles, and how the aircraft moves in it.",
+    "query": "simulation_flight_modes",
+    "section": "Simulation: test flight",
+    "sections": [],
+    "text": "Simulation: test flight\n\n| Query | Fields | Result |\n|---|---|---|\n| `simulation_flight_modes` | `study`, `start` | `trim`, `modes`, `stable`, `notes` |\n\n## Simulation: experimental\n\n- **Answers with results** have `experimental` (`true`) and\n  `experimental_notice`, the text for the user: \"MitCad Simulate is\n  experimental: its results can be wrong. Do not size a real part, wing or\n  machine by them alone. Check them by hand or with another program.\" They are\n  the answers of `solve_simulation_study` and `solve_simulation_range`, and of\n  the queries `simulation_results`, `simulation_report`,\n  `simulation_comparison`, `simulation_range`, `simulation_air_forces`,\n  `simulation_flight` and `simulation_flight_modes`. An answer with `solved`\n  false has no numbers and neither field.\n\n## Linked wings\n\n**What follows a change.** The results are `current: false` after a change of\nthe wing, its structure and control surfaces, a part's material or the\nplacement, and current again when it is undone. `simulation_surfaces`,\n`simulation_flight` and `simulation_flight_modes` always have the wing as it is;\nsolving again brings the results after it. A link to a wing that is deleted\nstays in the study, and `simulation_check` names it (`Wing: the wing it is\nlinked to is gone`); a suppressed or failed one is told too. A surface that has\na Wing Structure's parts as its `bodies` cannot be read off them: the message\nsays to link it.\n",
+    "truncated": false
+  }
+]

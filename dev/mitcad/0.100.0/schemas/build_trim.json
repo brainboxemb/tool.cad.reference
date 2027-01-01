@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Trims or extends the ends of several profiles cut to length to one flat face or plane, whatever angle each meets it at: a profile that passes the face is shortened, one that does not reach it lengthened, its other end stays, and the cut is parallel to the face. The ends keep to the face when it moves. All of them in one undo step, or none when one cannot be. Result: ends (component, name, end, from_length, length, angle, from, point, outline, coped), count, warnings; refusals in words (a face along the profile, one that leaves nothing of it, one that follows from it, an end with a cap or a plate, a profile held by the end asked for). The build_trims query previews them and lists the trimmed ends. model_reference {\"section\": \"Ends trimmed to a face\"}. Its reference: model_reference {\"command\": \"build_trim\"}.",
+  "examples": [
+    {
+      "cmd": "build_trim",
+      "gap": "2 mm",
+      "members": [
+        {
+          "component": "C2"
+        },
+        {
+          "component": "C3",
+          "end": "b"
+        }
+      ],
+      "to": {
+        "geometry": {
+          "body": "F3.b0",
+          "face": "F3:end"
+        },
+        "occurrence": "O1"
+      }
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "build_trim"
+    },
+    "gap": {
+      "description": "How far the ends stay off the face, square to it; left out: 0: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "members": {
+      "description": "The profiles to trim",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "component": {
+            "description": "The profile's component (uid or name)",
+            "type": "string"
+          },
+          "end": {
+            "description": "Its end; left out: the one nearer to the face",
+            "enum": [
+              "a",
+              "b"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "component"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "to": {
+      "additionalProperties": false,
+      "description": "The flat face, the construction plane or the end of a profile they are trimmed to",
+      "properties": {
+        "geometry": {
+          "description": "The face: {\"body\", \"face\"}, a construction plane or a profile's mount frame",
+          "type": "object"
+        },
+        "occurrence": {
+          "description": "The occurrence path the face is seen in; left out: the design's own",
+          "type": "string"
+        }
+      },
+      "required": [
+        "geometry"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "to",
+    "members"
+  ],
+  "title": "build_trim",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

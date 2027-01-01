@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Edits a drawing's scale list (mitcad#4901) in one undo step: the standard list of its measurement back first (reset), then scales added (typed 1:25 or 3/8\" = 1'-0\") and taken out by name. The current annotation scale is not taken out; objects keep their representations. Result: drawing, scales, current, own_list. Its reference: model_reference {\"command\": \"drafting_scale_list\"}.",
+  "examples": [
+    {
+      "add": [
+        "1:25"
+      ],
+      "cmd": "drafting_scale_list",
+      "drawing": "D1"
+    }
+  ],
+  "properties": {
+    "add": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "cmd": {
+      "const": "drafting_scale_list"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "remove": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "reset": {
+      "description": "The standard list of the drawing's measurement back first",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing"
+  ],
+  "title": "drafting_scale_list",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

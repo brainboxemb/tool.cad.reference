@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Removes a mount and keeps its component: everything the mount made goes (the joint that placed the component, the linked points, the holes cut into the profile, the screws, washers and nuts), with the features that depend on them; the component stays where it was, unmounted. With set false that mount alone, the others of its set staying joined; with set true every mount of its operation; left out: it and the mounts of its repeated or patterned set. One undo step. Result: component, unmounted (the components), removed {features, components}. Refused in words for a component that is not mounted. model_reference {\"section\": \"Mount Component\"}. Its reference: model_reference {\"command\": \"build_mount_remove\"}.",
+  "examples": [
+    {
+      "cmd": "build_mount_remove",
+      "component": "Bracket"
+    },
+    {
+      "cmd": "build_mount_remove",
+      "component": "Bracket",
+      "set": true
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "build_mount_remove"
+    },
+    "component": {
+      "description": "The mounted component (uid or name)",
+      "type": "string"
+    },
+    "set": {
+      "description": "true: every mount of its operation (build_mounts' operation); false: this mount alone; left out: this mount with those of its repeated or patterned set, one of a series alone",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd",
+    "component"
+  ],
+  "title": "build_mount_remove",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

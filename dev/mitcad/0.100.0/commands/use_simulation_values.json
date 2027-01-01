@@ -1,0 +1,58 @@
+[
+  {
+    "brief": false,
+    "command": "use_simulation_values",
+    "path": "Simulation: parameters and kept results",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Puts the parameters' values of a kept result, or of a step of the study's last range, back into the design, and the angle and the speed of a static study's Aircraft Loads into them. Refused where the design has a parameter no more, an expression drives it now or its limits do not take the value. One undo step (none when the design has the values). Result: changed. Give either result or step. Its reference: model_reference {\"command\": \"use_simulation_values\"}.",
+      "examples": [
+        {
+          "cmd": "use_simulation_values",
+          "name": "Propeller1",
+          "result": "Pitch 150"
+        },
+        {
+          "cmd": "use_simulation_values",
+          "name": "Propeller1",
+          "step": 3
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "use_simulation_values"
+        },
+        "name": {
+          "description": "The study, such as a propeller, wind turbine, fan, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study, or a static study",
+          "type": "string"
+        },
+        "result": {
+          "description": "The kept result",
+          "type": "string"
+        },
+        "step": {
+          "description": "The step of the study's last range (simulation_range), from 1",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cmd",
+        "name"
+      ],
+      "title": "use_simulation_values",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Simulation: parameters and kept results",
+    "sections": [],
+    "text": "Simulation: parameters and kept results\n\n| Command | Fields | Result |\n|---|---|---|\n| `use_simulation_values` | `name`, and either `result` or `step` (of the last range, from 1) | `changed` |\n\n## Simulation: parameters and kept results\n\n```json\n{\"cmd\": \"set_simulation_parameters\", \"name\": \"Propeller1\", \"parameters\": [\"Pitch\"]}\n{\"cmd\": \"solve_simulation_range\", \"name\": \"Propeller1\",\n \"parameters\": [{\"parameter\": \"Pitch\", \"first\": \"120 mm\", \"last\": \"180 mm\", \"steps\": 5}]}\n{\"query\": \"simulation_range\", \"study\": \"Propeller1\", \"best_by\": \"efficiency\"}\n{\"cmd\": \"use_simulation_values\", \"name\": \"Propeller1\", \"step\": 4}\n```\n\n`mitcad-cli simulate <design> <study> --range \"Pitch=120 mm:180 mm:5\"` solves a\nrange of a saved design whose study lists the parameter.\n\n## Simulation: aircraft loads\n\n**A static study's parameters, kept results and range** go by the commands of\n\"Simulation: parameters and kept results\". Besides the listed parameters,\n`solve_simulation_range` takes `<load>.angle` (degrees) and `<load>.speed` (m/s)\nof an Aircraft Load, which are not listed:\n\n- The load has the row's own flight in place of the solved one; the design and\n  the study stay as they are. `use_simulation_values` puts the step's parameters\n  into the design and its flight into the load, in one undo step.\n",
+    "truncated": false
+  }
+]

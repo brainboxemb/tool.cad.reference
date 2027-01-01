@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Detaches an image file or a PDF page from a drawing's 2D drafting (mitcad#5219), one undo step: its definition and every image or underlay of it in the spaces and blocks go. Result: drawing, definition, removed (how many images or underlays). Its reference: model_reference {\"command\": \"drafting_detach_image\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_detach_image",
+      "drawing": "D1",
+      "image": "site"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drafting_detach_image"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "image": {
+      "description": "The image file's or PDF page's name as drafting_images gives it, or its definition's handle",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "image"
+  ],
+  "title": "drafting_detach_image",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

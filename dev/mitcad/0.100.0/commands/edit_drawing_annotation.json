@@ -1,0 +1,948 @@
+[
+  {
+    "brief": false,
+    "command": "edit_drawing_annotation",
+    "next_offset": 65522,
+    "note": "cut at 64 kB: call again with the same arguments and offset 65522 for the rest",
+    "path": "Drawing annotations' commands and queries > `edit_drawing_annotation`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Changes an annotation; what is given changes, null sets a field back to its default. Its reference: model_reference {\"command\": \"edit_drawing_annotation\"}.",
+      "examples": [
+        {
+          "annotation": 3,
+          "cmd": "edit_drawing_annotation",
+          "drawing": "D1",
+          "move": [
+            5,
+            0
+          ]
+        },
+        {
+          "annotation": 4,
+          "cmd": "edit_drawing_annotation",
+          "drawing": "D1",
+          "height": null,
+          "text": "2x"
+        },
+        {
+          "add_missing_balloons": true,
+          "annotation": 6,
+          "cmd": "edit_drawing_annotation",
+          "drawing": "D1"
+        }
+      ],
+      "properties": {
+        "add_missing_balloons": {
+          "default": false,
+          "description": "Given alone on a parts list: a balloon on each of its rows that no balloon of its view shows (hidden ones count), placed as its balloons are and clear of every balloon's circle, in one undo step; the result lists their ids (balloons) and the rows left without one (unfilled: item and reason, no_edge, other_list or no_room)",
+          "type": "boolean"
+        },
+        "along": {
+          "description": "A linear dimension's direction; parallel_to_edge and perpendicular_to_edge measure the picks' distance projected along or square to the straight edge given as reference (an ordinate takes horizontal or vertical only)",
+          "enum": [
+            "horizontal",
+            "vertical",
+            "aligned",
+            "parallel_to_edge",
+            "perpendicular_to_edge"
+          ],
+          "type": "string"
+        },
+        "angle": {
+          "description": "A hatch's angle, degrees",
+          "enum": [
+            45,
+            135
+          ],
+          "type": "integer"
+        },
+        "angular_spacing": {
+          "description": "On that line, how the holes are spaced: EQSP all the way round, else the angle between neighbors",
+          "type": "boolean"
+        },
+        "annotation": {
+          "description": "The annotation by its id",
+          "type": "integer"
+        },
+        "arrows": {
+          "description": "A linear, a diameter's or an angle's arrows inside pointing out or outside pointing in; null: Auto, outside where the line or the circle is too small for two arrows",
+          "enum": [
+            "inside",
+            "outside",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "at": {
+          "description": "Its dimension line or text through this point; a text note's new place: [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "center_text": {
+          "default": false,
+          "description": "Center Text: a linear dimension's text back in the middle between its extension lines, and the middle of its line on the grid while Snap to Grid and Center Dimension Text are on",
+          "type": "boolean"
+        },
+        "cmd": {
+          "const": "edit_drawing_annotation"
+        },
+        "color": {
+          "description": "An annotation's, a text's, a surface finish symbol's or a table's own color on the sheet and in the exported files (its lines, arrows and grid; its texts too while text_color is left out); null: Auto, the sheet's ink. A line, an arc, a hatch or a text drawn in a view takes none",
+          "enum": [
+            "red",
+            "yellow",
+            "green",
+            "cyan",
+            "blue",
+            "magenta",
+            "gray",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "custom_table_edit": {
+          "description": "A custom table's change in one undo step: insert_row, insert_column, remove_row or remove_column (one, by index), then columns [{index, width, align}], rows [{index, height}] and cells [{row, column, text, align (null: the column's), style (null: Normal)}] (model_reference {\"section\": \"Text styles and custom tables on drawings\"})",
+          "type": "object"
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        },
+        "edge_break": {
+          "description": "An edge break symbol's type of edge and signed limits as a whole (model_reference {\"section\": \"Edge break symbols on drawing views\"})",
+          "type": "object"
+        },
+        "finish": {
+          "description": "A surface finish symbol; null removes it",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "format": {
+          "description": "What of its value's format changes (model_reference {\"section\": \"Annotations on drawing views\"})",
+          "type": "object"
+        },
+        "frame": {
+          "description": "A feature control frame (model_reference {\"section\": \"Annotations on drawing views\"})",
+          "type": "object"
+        },
+        "height": {
+          "description": "Its letters' height, mm (null: the drawing's); null sets it back to its default",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "hidden": {
+          "description": "An annotation on a view hidden on the sheet (kept, not drawn, exported or printed), or shown again",
+          "type": "boolean"
+        },
+        "hide_end": {
+          "description": "One end hidden, its arrow and extension line: a linear's, a diameter's or a radius's seen from the side, by the picks' order (the drawing query's end_names names them as the sheet shows them); null: both shown again",
+          "enum": [
+            "first",
+            "second",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inspection": {
+          "description": "An inspection balloon's cells typed in the tables by the columns' keys ({name: Shaft bore}; null clears one: name, dimension and tolerance where the annotation writes none, own:<column>); or an inspection table's own_columns (all their names) and sign_off (the final sign-off row) (model_reference {\"section\": \"Inspection balloons and tables\"})",
+          "type": "object"
+        },
+        "inspection_outline": {
+          "description": "A rounded outline around a dimension's value, its tolerance and its own texts, whatever the inspection balloons",
+          "type": "boolean"
+        },
+        "letter": {
+          "description": "A datum label's letter",
+          "type": "string"
+        },
+        "line_offset": {
+          "description": "Its dimension line's offset, mm; null sets it back to its default",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "move": {
+          "description": "Its line or text moved by this (a drag): [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "notebook_page": {
+          "description": "What changes of a page of the Notebook on a sheet: page, section (null: the whole page) and size (the frame's [width, height], mm); its words are changed with edit_page (model_reference {\"section\": \"Pages of the Notebook on drawings\"})",
+          "type": "object"
+        },
+        "on_grid": {
+          "default": false,
+          "description": "With move, at or picks: while the drawing's Snap to Grid and Center Dimension Text are on, a linear dimension keeps its text in the middle between its extension lines, the middle of its line on its view's grid; a move clearly beyond an extension line keeps the text there",
+          "type": "boolean"
+        },
+        "parameter_table": {
+          "description": "Which parameters a parameter table lists: rows (user, published, all or chosen) and parameters (the chosen ones' names, all of them) (model_reference {\"section\": \"Parameter tables on drawings\"})",
+          "type": "object"
+        },
+        "pattern": {
+          "description": "A line's or an arc's pattern; a center mark's or a centerline's own (null: Auto, the drawing's)",
+          "enum": [
+            "continuous",
+            "dashed",
+            "chain",
+            "phantom",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pen": {
+          "description": "A line's or an arc's pen by its older name",
+          "enum": [
+            "thin",
+            "thick",
+            "extra_thick",
+            "hidden",
+            "chain"
+          ],
+          "type": "string"
+        },
+        "picks": {
+          "description": "What it is attached to: picks of model topology seen in the view ({\"body\", \"occurrence\", \"edge\" or \"face\", \"point\": start|end|center, \"leg\": on an angled section the leg it is on, from 1 after the first bend, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found",
+          "items": {
+            "type": [
+              "object",
+              "array"
+            ]
+          },
+          "type": "array"
+        },
+        "pitch_circle": {
+          "description": "A hole callout's extra line with the diameter of the circle its holes lie on (@ Ø190 PCD; Ø190 B.C. under ASME)",
+          "type": "boolean"
+        },
+        "points": {
+          "description": "A line's or an arc's points, as when it was added",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "reach": {
+          "description": "A center mark's or a centerline's ends, paper mm, signed (positive runs on, negative stops short, 0 where it always ended): a line's or an arc's start and end, a cross's left, right, top and bottom arms; each given changes; with linked (Link Ends) an end given moves its opposite by as much; null: all 0, not linked",
+          "properties": {
+            "bottom": {
+              "type": "number"
+            },
+            "end": {
+              "type": "number"
+            },
+            "left": {
+              "type": "number"
+            },
+            "linked": {
+              "type": "boolean"
+            },
+            "right": {
+              "type": "number"
+            },
+            "start": {
+              "type": "number"
+            },
+            "top": {
+              "type": "number"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "rectangle": {
+          "description": "Given on any side of a rectangle drawn with type rectangle: its first and third corner on the sheet, mm; all four sides drawn anew along the sheet's axes in one step, each keeping its id and pen; with refs alone (four, one per corner, in a view)",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "reference": {
+          "description": "A new reference edge with along parallel_to_edge or perpendicular_to_edge: a straight edge of the same view, picked whole ({\"body\", \"edge\"}) or a sheet point [x, y] on it; along set to horizontal, vertical or aligned drops the one it has",
+          "type": [
+            "object",
+            "array"
+          ]
+        },
+        "refs": {
+          "description": "With points: what a line's or an arc's points refer to, one per point (a pick or null); without it a point left where it was keeps its reference and one moved drops it",
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "type": "array"
+        },
+        "reverse_a": {
+          "description": "An angle's sector: its first line's ray from the corner away from the pick's far end (along the line's extension)",
+          "type": "boolean"
+        },
+        "reverse_b": {
+          "description": "An angle's sector: its second line's ray from the corner away from the pick's far end",
+          "type": "boolean"
+        },
+        "slide": {
+          "description": "A datum label's triangle, a frame's arrow, a finish symbol's tip, a weld symbol's arrow, or a note's or a balloon's arrowhead dragged by this: its tip slides along its pick (on a straight edge past its ends too, but a note's and a balloon's): [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "spacing": {
+          "description": "A hatch's spacing, paper mm, 0.5 to 20",
+          "type": "number"
+        },
+        "style": {
+          "description": "A text's or a note's Bold, Italic and Underline as a whole (bold, italic, underline: true); null: Normal (model_reference {\"section\": \"Text styles and custom tables on drawings\"})",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "supplementary": {
+          "default": false,
+          "description": "An angle measures its supplementary angle (Flip to Supplementary Angle): one of its rays reversed, the one whose sector lies nearer its value; not with reverse_a or reverse_b",
+          "type": "boolean"
+        },
+        "table": {
+          "description": "A hole table's, a parts list's, a bend table's or a parameter table's settings; split_rows, repeat_header, split_side and split_gap split a long table into blocks side by side (model_reference {\"section\": \"Tables on drawing views\"})",
+          "type": "object"
+        },
+        "terminator": {
+          "description": "A datum label's terminator; null: by its pick",
+          "enum": [
+            "triangle",
+            "dot",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "description": "Its words",
+          "type": "string"
+        },
+        "text_align": {
+          "description": "A note's Alignment: where its lines stand in its text's box; null: Auto, at its leader's end",
+          "enum": [
+            "left",
+            "center",
+            "right",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text_color": {
+          "description": "Its texts' color apart from its lines (a table's cells' texts): auto for the sheet's ink or a color; null: Same as Color. Not on a center mark, a centerline or an edge extension, which write no text",
+          "enum": [
+            "auto",
+            "red",
+            "yellow",
+            "green",
+            "cyan",
+            "blue",
+            "magenta",
+            "gray",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text_offset": {
+          "description": "Its text's offset [x, y], mm; null sets it back",
+          "items": {
+            "type": "number"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "text_width": {
+          "description": "A note's Width, paper mm, 5 to 1500: its lines are broken between words to fit it; null: as wide as its text; null sets it back to its default",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "tolerance": {
+          "description": "Its tolerance; null removes it (model_reference {\"section\": \"Annotations on drawing views\"})",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "type": {
+          "description": "With picks, re-attached: a linear, angle, radius or diameter dimension's new type; dimension lets its picks choose it as a new one's (one circle its diameter, one arc its radius, one straight edge its length, two edges not parallel an angle, any other two a linear one); the settings the new type has stay",
+          "enum": [
+            "dimension",
+            "linear",
+            "angle",
+            "radius",
+            "diameter"
+          ],
+          "type": "string"
+        },
+        "view": {
+          "description": "With picks, re-attached: the view of its sheet the picks are on; another than its own moves the annotation to it in the same step (its id and settings kept)",
+          "type": "integer"
+        },
+        "weld": {
+          "description": "A weld symbol's welds, sizes and tail as a whole (model_reference {\"section\": \"Weld symbols on drawing views\"})",
+          "type": "object"
+        },
+        "width": {
+          "description": "A line's or an arc's width",
+          "enum": [
+            "thin",
+            "thick",
+            "extra_thick"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "annotation"
+      ],
+      "title": "edit_drawing_annotation",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`edit_drawing_annotation`",
+    "sections": [
+      "`edit_drawing_annotation`"
+    ],
+    "text": "Drawing annotations' commands and queries > `edit_drawing_annotation`\n\n| Command | Fields | Result |\n|---|---|---|\n| `edit_drawing_annotation` | `drawing`, `annotation`, and what changes: `move` (`[dx, dy]`, a drag on the sheet), `shift`, `slide` (a leader's tip along its pick), `at`, `picks` (re-attached), `type` and `view` (with `picks`), `along`, `reference` (a new edge for `parallel_to_edge` and `perpendicular_to_edge`), `format` (the fields that change; `null` back to the default), `tolerance` (`null`: none), `text`, `height`, `letter`, `frame`, `finish`, `weld`, `edge_break`, `terminator`, `line_offset`, `text_offset` (`null`: the default), `text_width`, `text_align` (a note's box, below), `arrows` (`null`: Auto), `reverse_a`, `reverse_b`, `supplementary`, `reach`, `pattern`, `color`, `hidden`, `table`, `parameter_table`, `add_missing_balloons`, `points`, `refs`, `pen`, `width`, `angle`, `spacing`; a text note's `text`, `at`, `move`, `height` | `drawing`, `annotation`, a slide's `warning`, `add_missing_balloons`' `balloons` and `unfilled`; undo step `Move dimension 3 of Drawing1` (a move alone) or `Edit dimension 3 of Drawing1` |\n\n## Update Link's preview and Re-attach\n\nA drawing's annotation takes its new pick through\n`edit_drawing_annotation`'s `picks`, its format, tolerance, place and\ntexts kept.\n\n## Drawing settings\n\nA value out of its range or not one of its values is refused in words.\n`add_drawing_annotation` and `edit_drawing_annotation` take `height` for\nevery annotation (`null`: the drawing's again). File: the drawing's\n`defaults` (`decimals`, `text_height`, `standard`, …) and an annotation's\n`height`, each left out when none.\n\n### Views > Hidden views\n\n**Hidden, kept.** `edit_drawing_view` with `\"hidden\": true` hides a view\non its sheet, `false` shows it again; `edit_drawing_annotation` with\n`hidden` does the same for an annotation on a view (dimensions, centre\nmarks, notes, symbols, tables, balloons). Alone, the undo step is `Hide\nview 3 of Drawing1`, `Show view 3 of Drawing1`, `Hide dimension 4 of\nDrawing1`, `Show note 5 of Drawing1`; with other fields it is the edit's\n(`Edit view 3 of Drawing1`). Hiding or showing projects nothing and\nrecomputes nothing, and an annotation is hidden without its view being\nworked out (so one whose view cannot be drawn hides too). A text note on\nthe sheet and a line, an arc or a text drawn on the sheet or in a view\nare not hidden (`a text note has a text, a place and a height only`,\n`only an annotation on a view is hidden or shown again`). Nothing is\nremoved: the view keeps its place, scale, style, subject, breaks, label,\nannotations and the views from it; the annotation its picks and places.\nThe design file writes `\"hidden\": true` on them (left out when shown); a\nMitCad version without the field refuses such a file.\n\n### Local sections > Linked sketched boundaries\n\n- **Edits follow:** every drawing change (`set_drawing`) makes a linked\n  boundary's `sides` again of its lines and arcs when one of them changed\n  (`edit_drawing_annotation` `points`, a move, a turn of the view): the\n  loop of those lines and arcs only, from the first, their ends joining\n  within 0.5 mm of paper as when picked. Lines drawn after it do not\n  change it, even where they branch from it. While the lines and arcs do\n  not close it (a corner moved by editing one line after the other) the\n  local section keeps the sides it had, and follows again once they close.\n  A change of anything else (a view's scale) leaves it as it is.\n\n## Line styles in drawing views\n\n**The long dash double dotted pattern.** Every pattern choice takes\n`phantom` (ISO 128 type 05, the phantom line: 12, 1.5, 0.5, 1.5, 0.5,\n1.5 mm), the lines and arcs drawn by hand too (`add_drawing_annotation`,\n`edit_drawing_annotation`;\n[Lines, arcs, texts and centre patterns](#lines-arcs-texts-and-centre-patterns)),\nwritten as `width` and `pattern` in files. Pens of the `drawing` query:\n`phantom`, `phantom_thick`, `phantom_extra_thick`.\n\n### Shaded drawing views > A dragged balloon's preview\n\n`drawing_snap` of a balloon's drag (`edit_drawing_annotation` with its\n`move`) answers its `preview` as for a dimension or a hole callout: the\nballoon's group where the drag puts it (its circle with its number, the\nrow's of the sheet's first parts list that lists its pick, its own view's\nlists first, `?` when none does, and its leader from its anchor) and its\nbox. Off the grid the drag is not snapped (`snapped: false`, `move` as\ngiven, its `text_offset`); on the grid it is snapped, with the preview.\n\n### Lines, arcs, texts and centre patterns > Lines, arcs and texts outside the model\n\n`add_drawing_annotation` takes `\"type\": \"line\"` (`points`: its two ends),\n`\"arc\"` (`points`: its centre, its start and its end, counter-clockwise\nfrom the start; an end the way the start lies makes a whole circle) and\n`\"text\"` with a `view` (`at`, `text`, `height`), each with a pen (below;\nnot a text's) and, instead of a view, a `sheet` (0): points are sheet\nmillimetres. On the sheet they are kept in sheet millimetres (a text on\nthe sheet is a text note); in a view in its coordinates (model\nmillimetres in the view's plane), so that they move, scale and turn with\nthe view; they pick nothing of the model and follow nothing else. Their\nids are the drawing's annotation ids: `edit_drawing_annotation` takes\n`points` (as when added), `pen`, `width`, `pattern`, `text`, `height`,\n`at` (a text's place) and `move` (a drag on the sheet), undo steps `Add\nline 4 to Drawing1`, `Move arc 5 of Drawing1`, `Edit text 6 of\nDrawing1`; `delete_drawing_annotation` deletes them, and a view's\ndeletion takes its own along. The `drawing` query lists them among the\nsheet's `annotations` in their file form (`type`, `id`, `from` and `to`;\n`center`, `radius`, `start`, `end` in radians; `text`, `at`, `height`;\n`pen`) with `view` (null on the sheet), `label` (a text's lines joined by\n` / `, else `line` or `arc`) and `box`; a view lists their ids under\n`sketch`. Group: `sketch` (`A<id>`). Files: a sheet's and a view's\n`sketch`, left out when empty. Refused: other annotations' fields on\nthem, a line of no length, an arc of no size or turning backwards, a\ntext without its text or place, a pen for a text, `points` or `pen` for\nother annotations, a text in a sheet's `sketch` in a file.\n\n### Lines, arcs, texts and centre patterns > A drawn line's width and pattern\n\nA line's or an arc's pen is a `width` (`thin` (default, 0.18 mm),\n`thick` (0.35 mm), `extra_thick` (0.7 mm, ISO 128's extra wide line))\nand a `pattern` (`continuous` (default), `dashed` (3 mm dashes, 1 mm\ngaps), `chain` (long dash dotted, 12, 1.5, 0.5, 1.5 mm)), any width with\nany pattern; the dashes are the same at every width (the widths are the\ndrawing's [Line Widths](#drawing-settings)). `add_drawing_annotation` and\n`edit_drawing_annotation` take both (an edit changes the one given and\nkeeps the other), and take `pen`: `thin`, `thick` and `extra_thick` are\nthat width and continuous, `hidden` thin and dashed, `chain` thin and\nchain; given with `width` or `pattern`, `pen` sets both first and those\nchange their part. Refused where `pen` is (a text, other annotations: \"no\npoints or pen\"), and an unknown width or pattern. The `drawing` query\ngives every line and arc its `width` and `pattern` beside its file form.\n\n### Lines, arcs, texts and centre patterns > Centre marks' and centrelines' ends and pattern\n\nA `center_mark` or `centerline` added by hand takes a reach and a pattern\nof its own: `edit_drawing_annotation`'s `reach`, an object of signed paper\nmm, each end given changing and the others staying: a line's or an arc's\n`start` and `end` (a centerline's first and second end by its picks,\nbetween parallel edges along the first edge's direction; a curved slot's\narc its counter-clockwise start and its end, along the arc; a round\nface's axis seen from the side from its start), a cross's `left`,\n`right`, `top` and `bottom` arms on the sheet's axes it draws them along.\nPositive runs the end on beyond its default end (the circle's rim or the\nline's last pick and 2.5 mm), negative stops it short, 0 is the default\nend. `linked` (Link Ends, off by default) is stored with them: an end\ngiven while it is on moves the opposite end on its axis (start with end,\nleft with right, top with bottom) by as much, unless that one is given\ntoo. `reach: null` sets every end back to 0 and Link Ends off. `pattern`\nsets its pattern (`continuous`, `dashed`, `chain`, `phantom`, narrow);\n`null` is Auto, the drawing's `center_pattern`, else long dash dotted (a\nsmall circle's cross is continuous). They are stored as the annotation's\n`reach` (its non-zero ends and `linked`) and `pattern`, left out when\nunset; the `drawing` query's annotation entries list them. The drawing's\n`center_reach` is added to every end ([Drawing settings](#drawing-settings)).\n\n### Snap to Grid > What `drawing_snap` snaps\n\nThe commands place exactly where they are told; the `drawing_snap` query\n([Dimension spacing](drawing-annotations.md#dimension-spacing)) says where\na placing click or a drag snaps. While the drawing's `snap_grid` is on and\nthe query is not `free`:\n\n- `edit_drawing_annotation` with its `move`: the annotation's placing\n  point (`mitcad_model_drawing::annotate::placing_point`: a dimension's\n  line under its text, an ordinate's end, a leader's text, a table's\n  place) to the grid point nearest where the drag takes it, a text note's\n  or a text's place likewise. A note's, a datum label's, a frame's, a hole\n  callout's or an edge break symbol's leader snaps to 45 degrees where it\n  would, its text then moved along the leader to the grid's line across\n  it (`angle` and `grid` in the answer; only `angle` where the leader\n  would not keep its angle so). The answer's `move` is the drag that puts\n  it there, with `snapped` and `grid`.\n\nSeveral selected items dragged together are moved by one snap, the one of\nthe item the drag starts on: the application asks `drawing_snap` for that\nview's or annotation's `move` and gives the answer's `move` to every\n`edit_drawing_view` and `edit_drawing_annotation` of the selection (an\nannotation whose view moves with the selection keeps its place on its\nview's grid and is not asked).\n\n# Drawing annotations\n\nEach command and query of this topic has one entry, a heading with its\nname: [`add_annotation`](#add_annotation), [`edit_annotation`](#edit_annotation),\n[`delete_annotation`](#delete_annotation), [`annotations`](#annotations-1),\n[`next_datum_letter`](#next_datum_letter),\n[`geometric_characteristics`](#geometric_characteristics),\n[`set_annotation_text_height`](#set_annotation_text_height),\n[`annotation_text_height`](#annotation_text_height) (the model's\nannotations); [`add_drawing_annotation`](#add_drawing_annotation),\n[`edit_drawing_annotation`](#edit_drawing_annotation),\n[`delete_drawing_annotation`](#delete_drawing_annotation),\n[`propose_drawing_welds`](#propose_drawing_welds),\n[`drawing_pick`](#drawing_pick), [`drawing_snap`](#drawing_snap),\n[`drawing`](#drawing) (a drawing's annotations, picks and sheets);\n[`edit_drawing_sheet`](#edit_drawing_sheet),\n[`edit_drawing_title_block`](#edit_drawing_title_block) (sheets and title\nblocks); [`sheet_metal_list`](#sheet_metal_list). The sections before\nthe entries say what the entries share: the annotations' fields, the\npicks on a drawing's views, the annotation types and how they are drawn.\n\n## Annotations on drawing views\n\nDimensions, centre marks and centrelines, leader notes, datum labels,\nfeature control frames, surface finish, weld and edge break symbols, hole\ncallouts, tables and balloons on a drawing's views, lines, arcs, texts and\nhatches drawn in them, and text notes, symbols, lines and texts on its\nsheets (`core/model/src/drawing/annotate_def.rs`,\n`core/model-drawing/src/annotate.rs`, `api/drawing_annotations.rs`). One\nengine with the [annotations of the model](#annotations): a dimension's\nvalue is written by the same code, with its prefix (Ø, R), decimals, own\ntext (`format`: `decimals`, `prefix`, `before`, `after`, `replace`, and\nthe length display), tolerance (`tolerance`: `symmetric`, `deviations`,\n`limits` or an ISO 286 `fit` code) and the same checks; a datum label's\nletter and a frame's `frame` are those of [Datums and feature control\nframes](#datums-and-feature-control-frames). The commands are\n[`add_drawing_annotation`](#add_drawing_annotation),\n[`edit_drawing_annotation`](#edit_drawing_annotation) and\n[`delete_drawing_annotation`](#delete_drawing_annotation); the queries\n[`drawing_pick`](#drawing_pick) (what a click picks),\n[`drawing_snap`](#drawing_snap) (where a placing click or a drag lands)\nand [`drawing`](#drawing) (the sheet as drawn).\n\n**Datum letters** are one set for the model and its drawings: a datum\nlabel of a drawing takes the first letter that neither the model's nor\nany drawing's datum labels have and no frame refers to (the model's\n[`next_datum_letter`](#next_datum_letter), which counts the drawings'\ntoo), and a letter in use anywhere is refused (`datum A exists: DatumA`,\n`datum B exists: a datum label of Drawing1`), in the model as on a\ndrawing. An edit that keeps an annotation's letter is no new claim (a file\nwhere two drawings share a letter edits as it is). A copy of a component\n(Paste New, Insert Component as a copy) gives its drawings' datum labels\nthe next free letters where theirs are in use in the design, and their\nframes refer to the new letters. A datum's new letter reaches every frame\nthat refers to its old one, in the same undo step: a model datum's\n(`edit_annotation` with `letter`) the model's frames and every\ndrawing's, a drawing datum's (`edit_drawing_annotation` with `letter`)\nits own drawing's frames, the other drawings' and the model's. A frame,\nof the model or of a drawing, warns of a datum no label has only when\nneither the model nor any drawing has that label.\n\n#### Annotations on drawing views > Dimensions > Angles\n\n```json\n{\"cmd\": \"add_drawing_annotation\", \"drawing\": \"D1\", \"view\": 1, \"type\": \"angle\", \"picks\": [[150, 165], [158, 163]], \"at\": [166, 163]}\n{\"cmd\": \"add_drawing_annotation\", \"drawing\": \"D1\", \"view\": 1, \"type\": \"angle\", \"picks\": [[150, 165], [158, 163]], \"reverse_a\": true}\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 3, \"supplementary\": true}\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 3, \"reverse_a\": false, \"reverse_b\": true}\n```\n\n#### Annotations on drawing views > Dimensions > Arrows inside or outside\n\n- **`arrows`**: `\"inside\"` or `\"outside\"`, kept in the file (left out for\n  Auto). Taken by a linear dimension (horizontal, vertical or aligned), a\n  diameter (seen end on or from the side) and an angle; anything else\n  refuses it (`only a linear, a diameter or an angle dimension has its\n  arrows inside or outside by choice`; a text note: `a text note has a\n  text, a place and a height only`). `edit_drawing_annotation` sets it or\n  sets it back to Auto (`\"arrows\": null`), one undo step (`Edit dimension\n  3 of Drawing1`); other edits keep it. An ASME dimension on an upright\n  line too short for its value (its value on an elbow) set to Inside keeps\n  the line run on from its end to the elbow. An angle set to Outside has\n  its arrows beyond the arc's ends, pointing in, the arc run on past each;\n  where that run-on would close the arc into a circle, its arrows stay\n  inside.\n\n### Annotations on drawing views > Leaders and symbols\n\n**Sliding the tip** (`edit_drawing_annotation`'s `slide`, `[dx, dy]`, a\ndrag on the sheet), for a datum label's triangle, a frame's arrow, a\nsurface finish symbol's tip, a weld symbol's arrow and a note's or a\nballoon's arrow (any other annotation refuses it: `a … has no tip to slide\nalong its edge: a datum label's triangle, a feature control frame's arrow,\na surface finish symbol's tip, a weld symbol's arrow and a note's or a\nballoon's arrow slide`): the tip moves to the pick's point nearest where\nthe drag takes it, clamped to the pick's ends (`at` and `tip_along` then\nthat point's), so it keeps its place along the edge when the model or the\nview changes.\n\n```json\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 7, \"slide\": [0, 5]}\n→ {\"drawing\": \"D1\", \"annotation\": 7, \"warning\": \"the arrow is on a point and cannot slide\"}\n```\n\n**Datum labels.** `terminator`: `\"triangle\"` or `\"dot\"` (a filled dot, 1\nmm radius, the leader from its middle), given on `add_drawing_annotation`\nand `edit_drawing_annotation` (`null`: the default); left out, a dot on a\nface picked face on and a triangle on anything else. Only a datum label\nhas one.\n\n**Surface finish symbols** (ISO 1302). `finish` takes `process` (`any`,\n`removal`, `no_removal`), `text` (the requirement, `Ra 1.6`), `rotation`\n(degrees counter-clockwise from upright, a whole turn at most either way)\nand `stand` (`\"left\"` or `\"right\"`: the side of its pick it stands on, by\nthe pick's own direction at the tip as its view shows it: an edge's from\nits start to its end, a circle's counter-clockwise, a round face's outline\nalong its axis). Without `rotation`, a symbol with a `stand` rises square\nto its pick at its tip on that side; with `rotation` it is turned so on\nthe sheet whatever its pick (and turns with its view when the view is\nrotated); without either (a finish on a point, one of an older file) it\nstands upright. Its requirement reads from the bottom or the right: where\nit would read from the top or the left, the symbol is drawn mirrored, its\nlong leg on the other side. A new symbol on a view gets its `stand`\nunless the command gives `rotation` or `stand`: the side its symbol was\nplaced to when `at` puts it off its tip, else the side where the view\nshows no material 1 mm of paper from the tip (inside a section's cut\nface, or inside a planar face the view sees face on), else, where both\nsides or neither show material, the side away from the view's middle;\nnone on a pick that runs no way (a point). It is worked out again when the\nsymbol's `picks` change and when an edit leaves its `finish` with neither\n`rotation` nor `stand`. **On the sheet**: `\"type\": \"finish\"` with no\n`view` makes a symbol of the sheet (a general requirement, a legend's\nsymbol): `sheet` (0), `at` (its root, sheet mm), `finish` (`process`,\n`text`, `rotation`; no `stand`), `height`; no picks, points, pen or\n`text` (`a surface finish symbol has no text of its own: its requirement\nis its finish's text`). It is kept as one of the sheet's `notes` with its\n`finish` and no `text`; the `drawing` query lists it with `\"type\":\n\"finish\"`, `\"view\": null`, its `finish` and its requirement as `label`;\nits group is `surface-finish`, upright or turned by its rotation, no\nleader. `edit_drawing_annotation` takes its `finish`, `at`, `move` and\n`height` (anything else refused, and a `finish` for a text note);\n`delete_drawing_annotation` deletes it. Undo steps `Add surface finish\nsymbol 4 to Drawing1`, `Move surface finish symbol 4 of Drawing1`, `Edit\nsurface finish symbol 4 of Drawing1`. The application: Surface Finish\nclicked on the sheet away from every view adds the sheet's symbol there;\nits panel's Rotation (°) row (empty: Auto) sends `finish` with `rotation`;\na drag that starts on a finish symbol's root (its leader's arrow once it\nhas one) or on a weld symbol's arrow slides the tip.\n\n### Annotations on drawing views > Hole callouts on drawing views\n\nA drawing annotation of the type `hole_callout` writes a hole's size\ninformation on a leader note, picked on the view instead of a hole table:\n\n- **Its arrow**: on a circle seen end on its text is kept from the hole's\n  centre, as a diameter dimension's is (`text_offset`: the shoulder from\n  the centre, paper mm; stored with `\"text_from_center\": true`), and the\n  arrow lands where the line from the shoulder to the centre crosses the\n  circle, so the leader always points at the centre: placed left of the\n  hole the arrow is on its left, and a drag of the text (`shift`) takes the\n  arrow round the hole; the 45° snap of a leader's drag (`drawing_snap`)\n  turns it about the centre. Without `at` its text goes up and right of\n  the circle's right side. On a round face seen from the side the arrow\n  stays at the pick's point nearest where it was clicked, its text kept\n  from it. A callout of an older file (no `text_from_center`) keeps its\n  text where it was drawn: its `text_offset` (from where its arrow was) is\n  read so when it is drawn, its arrow then pointing at the centre, and\n  stored from the centre at its next move. `edit_drawing_annotation`'s\n  `text_offset` is from the centre.\n\n- **Its pitch circle**: `pitch_circle` (`true` or `false`,\n  in `add_drawing_annotation` and `edit_drawing_annotation`; off when left\n  out) adds a line after the hole's with the diameter of the circle\n  through the centers of the holes counted, `@ Ø190 PCD`, under ASME\n  `Ø190 B.C.`, in the sheet's length unit. `angular_spacing` writes on\n  that line, or alone, how they are spaced: `EQSP` evenly all the way\n  round, else the angle between neighbors evenly spaced on a part of the\n  circle (`@ Ø190 PCD 30°`). Both are worked out on every draw from the\n  holes' axes on the body, so the diameter is twice the pattern's radius\n  whatever it is changed to. Three or more holes with parallel axes lie on\n  a circle when each center is within 0.01 mm of it, as a\n  `center_pattern`'s; where they are on none (or not evenly spaced) the\n  line is left out and the entry has a `warning`. A hole's axis is read\n  from its round faces: its wall or, where a modeled thread took all of it\n  (one with a radial clearance), the thread's crests and roots, on copies\n  and on a moved body too. Holes with no round face left (a\n  [thread](holes-machine-elements.md#thread) feature with `rounded` crests\n  and roots, right through) are counted, but have no circle.\n  Refused on another type of annotation.\n\n- **Its own texts** are `format`'s `before`, `after` and `replace`, as a\n  dimension's (no `decimals`, `prefix` or `tolerance`, no `text`:\n  refused). `before` goes in front of the first line and `after` after the\n  last, a space between; a line break in either makes a line of its own\n  (the lines of `before` but its last stand above the first line, the\n  lines of `after` but its first below the last). A line break at the end\n  of `before` puts all its lines above the first line (`\"TYP\\n\"`: `TYP` on\n  a line of its own), one at the start of `after` all its lines below the\n  last (`\"\\n2 PLACES\"`); `edit_drawing_annotation` keeps such a line\n  break, the spaces around it and further empty lines trimmed, and the\n  sheet trims each line's spaces and drops empty lines. They are kept\n  while the hole's lines change. `replace` puts the drawing's own text\n  (its lines split at line breaks) in place of the hole's lines, `before`\n  and `after` kept, so that its own words do not follow the hole while\n  set; an empty one (`null`) is the hole's lines again.\n\n### Annotations on drawing views > Centre marks, centrelines and extensions\n\n**Ends and pattern of one's own.** A `center_mark` or `centerline` added\nby hand takes a reach and a pattern of its own: `edit_drawing_annotation`'s\n`reach`, an object of signed paper mm, each end given changing and the\nothers staying: a line's or an arc's `start` and `end` (a centreline's\nfirst and second end by its picks, between parallel edges along the first\nedge's direction; a curved slot's arc its counter-clockwise start and its\nend, along the arc; a round face's axis seen from the side from its\nstart), a cross's `left`, `right`, `top` and `bottom` arms on the sheet's\naxes it draws them along. Positive runs the end on beyond where it ends by\ndefault (the circle's rim or the line's last pick and 2.5 mm), negative\nstops it short, 0 is the default end. `linked` (Link Ends, off by\ndefault) is stored with them: an end given while it is on moves the\nopposite end on its axis (start with end, left with right, top with\nbottom) by as much, unless that one is given too. `reach: null` sets every\nend back to 0 and Link Ends off. `pattern` sets its pattern\n(`continuous`, `dashed`, `chain`, `phantom`, narrow); `null` is Auto, the\ndrawing's `center_pattern`, else long dash dotted (a small circle's cross\ncontinuous). They are stored as the annotation's `reach` (its non-zero\nends and `linked`) and `pattern`, left out when unset; the `drawing`\nquery's annotation entries list them. An edit of the ends lays the\nannotation out on its picks first and is refused in words where an arm\nwould end at or behind its centre (`a center mark's arm is shortened past\nits center`), a line's ends would meet or pass one another, or an arc's\nwould (`… past its other end`); every end moves at most 500 mm either way.\nA reach or a pattern on another annotation, a pattern of Auto or a reach\non a line or an arc drawn in a view, is refused in words. The undo step is\n`Edit <kind> <id> of <drawing>`. The drawing's `center_reach` is added to\nevery end of the centre marks and centrelines added by hand\n([Drawing center line ends, section letters and Drawing\nsettings](drawing-views.md#drawing-settings)).\nThe pattern and the colour combine; the SVG, the PDF, the DXF and the DWG\ndraw the pen the group carries.\n\n### Annotations on drawing views > Lines, arcs, texts, rectangles and hatches\n\n- **A hatch** (`\"type\": \"hatch\"`) with a `view`, `at` (a sheet point\n  inside the area), `angle` (45 (default) or 135 degrees) and `spacing`\n  (paper mm, 0.5 to 20; default 2.5, section hatching's plain one): the\n  area of the view around `at` that its visible edges (lines, arcs and\n  circles as they are, polylines as lines, B-splines as themselves) and\n  its own lines and arcs as drawn close, found with the sketches' region\n  finder (`mitcad_model::sketch::regions`): the area the point lies in,\n  its holes left out. The point is kept in the view's coordinates and the\n  area found again on every draw, so it follows the design. Drawn by\n  `hatching::draw` on the hatch pen in its group (`sketch`, `A<id>`), so\n  it is in the sheet and in every export and print as section hatching is\n  (DXF and DWG on the `HATCH` layer). Where no area closes around the\n  point it is `broken: true` with `no closed area lies around its point:\n  …` and listed beside the view. `edit_drawing_annotation` takes `angle`,\n  `spacing`, `at` and `move`. Refused: on the sheet (`a hatch is drawn in\n  a view`), `points`, a pen, a text or a height, a spacing out of range,\n  `angle` or `spacing` on anything else. File: `{\"type\": \"hatch\", \"id\": 7,\n  \"at\": [x, y], \"angle\": 45, \"spacing\": 2.5}` in a view's `sketch`.\n\n### Annotations on drawing views > Colours, letters and hidden annotations\n\n**Colour.** Every annotation on a view takes a colour of its own\n(`AnnotationType::takes_color`): a dimension (`linear`, `angle`,\n`radius`, `diameter`, `ordinate`), `hole_callout`, `center_mark`,\n`centerline` and `center_pattern`, a leader `note`, the symbols (`datum`, `frame`, `finish`,\n`weld`, `edge_break`), a `balloon`, an `edge_extension` and the tables\n(`hole_table`, `parts_list`, `bend_table`); so does a text, a surface\nfinish symbol and a custom table on the sheet (stored as the note's\n`color`). An annotation of what is drawn on the sheet takes one too.\n`edit_drawing_annotation`'s `color`, one of `red`, `yellow`, `green`,\n`cyan`, `blue`, `magenta`, `gray`; `null` sets it back to Auto (the\nsheet's ink). It is stored as the annotation's `color` (left out for Auto)\nand listed in the `drawing` query's annotation entries, each of which says\nwhether it takes one (`takes_color`) and a text colour\n(`takes_text_color`), what the Drawing panel shows its rows by. A line,\nan arc, a hatch or a text drawn in a view or on the sheet keeps its pen in\nthe sheet's ink and is refused a colour (`only an annotation, a text on\nthe sheet, a symbol or a table has a color of its own: …`). A table's\ncolour is its grid's and its texts'; a balloon's its circle's, leader's\nand number's; a symbol's its lines', leader's and texts'.\n\n**New dimensions' colour.** `add_drawing_annotation` takes `color` too\n(`null` for Auto; what keeps the sheet's ink is refused one). Left out, a\ndimension (`linear`, `angle`, `radius`, `diameter`, `ordinate`, whatever\nits picks choose for `dimension`, each of a `series`, and one of what is\ndrawn on the sheet) is stored with the drawing's `dimension_color` (New\nDimension Color, [Drawing settings](drawing-views.md#drawing-settings)),\nand so is a dimension of the model that `keep_drawing_model_items` makes\nthe drawing's own; its `text_color` stays Same as Color, so its text,\nlines, extension lines and arrows are all in it. Every other annotation\nstays Auto, a hole callout too. It is read when the dimension is added\nonly: a later change of the setting changes no dimension there, a copy\nkeeps the colour of what it copies, and `edit_drawing_annotation` changes\nit as any other. Code: `DrawingDefaults::new_annotation_color`\n(`core/model/src/drawing/def.rs`), `AddAnnotationCommand::color_of`\n(`drawing_annotations.rs`). Tests:\n`core/model-tests/drawing/src/dimension_color_6704_tests.rs`.\n\n**Text colour.** What takes a colour and writes a text\n(`AnnotationType::takes_text_color`: all but a centre mark, a centreline,\na centre pattern and an edge extension, which are refused one in words:\n`a center mark, a centerline or an edge extension writes no text: …`; a\ntext, a finish symbol and a table on the sheet take one) has its texts'\ncolour apart from its lines: `edit_drawing_annotation`'s `text_color`,\n`auto` (the sheet's ink) or one of the colours above; `null` sets it back\nto Same as Color, its texts in its `color`. Stored as `text_color`, left\nout for Same as Color, so files saved before read and write the same.\n`color` then paints the lines, extension lines, leaders, arrows and a\ntable's grid, and the texts too while `text_color` is left out: `\"color\":\n\"red\", \"text_color\": \"auto\"` is a dimension or a note with red lines and\narrows and a black text; a table's `text_color` is its cells' texts'.\nA colour or a text colour alone (or with `hidden`)\nchanges nothing else and is one undo step, `Color <kind> <id> of\n<drawing>` (a text on the sheet `Color note <id> of <drawing>`, a custom\ntable `Color table <id> of <drawing>`), without working the view out, so\na broken annotation takes one too; several annotations are coloured or\nreset as one step by running one edit each and `merge_undo` (the Drawing\npanel's multiple selection, `Set the color of …` and `Set the text color\nof the selected annotations of <drawing>`).\nThe model's annotations a view brings in and the centre marks and\ncentrelines a view draws by itself are always in Auto. The annotation's\ngroup on the sheet carries it: the `drawing` query's group has `color`\n(`#rrggbb`) when it has one and `text_color` (`#rrggbb`, `#000000` for\nAuto) when its texts' ink differs from it, the drag preview's group too,\nand the query\n(with its geometry) lists the palette as `annotation_colors`: `[{\"color\":\n\"red\", \"rgb\": \"#ff0000\", \"index\": 1}, …]` in the panel's order, `rgb` the\ntrue colour of the standard colour `index` (1 to 6, gray 8). Every writer\nstarts from that group (`mitcad_model_drawing::sheet::Group::color` for\nits lines and arrows, `Group::text_color` for its texts, set by\n`Group::paint`): the\nSVG writes its lines' `stroke` and its arrows' `fill` in the colour and\nits texts' `fill` in the text colour (Auto writes black lines and texts\nwithout a `fill`); the\nPDF sets the stroke and fill colour (`RG`, `rg`) before the group and\nblack again after it, and a text of another ink in a state of its own\n(`q … rg … Q`); the DXF puts its lines and arrow outlines on\nlayers of their own, `<category>_<COLOR>_<pen's layer>`, and its texts on\n`<category>_<TEXT COLOR>_TEXT` (on `TEXT` when the text colour is Auto),\nwith the category from the group's class\n(`DIMENSION`, `HOLE_CALLOUT`, `CENTER_MARK` for centre marks, centrelines\nand centre patterns; `NOTE` for a leader note and a text, `DATUM`,\n`FEATURE_CONTROL_FRAME`, `SURFACE_FINISH`, `WELD_SYMBOL`,\n`EDGE_BREAK_SYMBOL`, `BALLOON`, `EDGE_EXTENSION`, `HOLE_TABLE`,\n`PARTS_LIST`, `BEND_TABLE`, `CUSTOM_TABLE`), e.g. `DIMENSION_RED_THIN`,\n`CENTER_MARK_BLUE_SECTION_LINE`, `HOLE_CALLOUT_GREEN_TEXT`, each layer of\nthe colour's index and the pen's line type and line weight, the entities\nby layer; the DWG writes that drawing, its entities' colours by layer. An\nannotation in Auto stays on the pens' layers and `TEXT`. Code:\n`AnnotationColor`, `TextColor`, `ViewAnnotation::color`,\n`ViewAnnotation::text_color`, `SheetNote::color` (`annotate_def.rs`),\n`paint`, `lay_out`, `lay_out_note` (`annotate.rs`), `svg.rs`, `pdf.rs`,\n`dxf.rs` (`annotation_layer`), `group_json`, `annotation_colors_json`\n(`drawings.rs`), `color_rows` (`drawing_annotations.rs`). Tests:\n`core/model-drawing/src/annotation_color_tests.rs` (the groups and the\nfour writers, the DWG read back, the new kinds and the text colour),\n`core/model-tests/drawing/src/annotation_color_tests.rs` (two dimensions\nin two colours, a multiple selection set and reset in one step, save and\nreopen, a model and a view change, the exported files read back; a\nleader note, a text, the symbols, a balloon and each table kind coloured\nand set back, red lines with a black text in every writer). The\npanel: [app/COMMANDS.md](../../../../app/COMMANDS-3.md#drawing-annotation-colors-mitcad3188).\n\n**Hidden annotations.** `edit_drawing_annotation` with `\"hidden\": true`\nhides an annotation on a view (dimensions, centre marks, notes, symbols,\ntables, balloons), `false` shows it again. Alone, the undo step is `Hide\ndimension 4 of Drawing1`, `Show note 5 of Drawing1`; with other fields it\nis the edit's. Hiding or showing recomputes nothing, and an annotation is\nhidden without its view being worked out (so one whose view cannot be\ndrawn hides too). A text note on the sheet and a line, an arc or a text\ndrawn on the sheet or in a view are not hidden (`a text note has a text,\na place and a height only`, `only an annotation on a view is hidden or\nshown again`). Nothing is removed: the annotation keeps its picks and\nplaces; the file writes `\"hidden\": true` (left out when shown). An\nannotation not drawn (its own `hidden`, or its view hidden) is listed\namong the sheet's `annotations` with `shown: false` (`hidden`: its own\nflag), `broken` false and no `box` or `label`, and is not laid out (no\nwarning about it); a drawn one has `shown: true`, `hidden: false`. The\nexport and File › Print draw the sheet as the query does, so they leave\nhidden items out ([Hidden views and annotations, and the sheets'\ncontents](drawing-views.md#hidden-views)).\n\n## Edge break symbols on drawing views\n\n- **Edited** (`edit_drawing_annotation`): `edge_break` (the whole\n  requirement: what is not given goes), `move`, `at`, `picks`, `height`;\n  `Edit edge break symbol 3 of Drawing1`, `Move edge break symbol 3 of\n  Drawing1`.\n\n## Weld symbols on drawing views\n\n- **Edited** (`edit_drawing_annotation`): `weld` (the whole symbol: what\n  is not given goes), `move`, `at`, `picks`, `height`, `slide` (its\n  arrow along its pick); `Edit weld symbol 3 of Drawing1`, `Move weld\n  symbol 3 of Drawing1`.\n\n## Tables on drawing views\n\n`edit_drawing_annotation` takes `table` with what changes, `picks` (a\nhole table's origin; `[]`: none), and `move` or `at` (a table's place on\nthe sheet: whatever its picks), and for a parts list\n`add_missing_balloons` ([Missing balloons](#missing-balloons)); undo steps\n`Add hole table 5 to Drawing1`, `Edit parts list 6 of Drawing1`, `Move\nballoon 7 of Drawing1`. A balloon is dragged as a note is: its circle's\nplace is kept from its pick (`text_offset`, 12, 10 mm when left out), so it\nmoves with its component; its arrow slides along its edge ([Leaders and\nsymbols](#leaders-and-symbols)).\n\n### Tables on drawing views > A table's columns and rows\n\nA hole table's, a parts list's and a bend table's `table` take each\ncolumn's own formatting and the rows' least height:\n\n```json\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 7,\n \"table\": {\"column_formats\": {\n             \"item\": {\"align\": \"center\"},\n             \"quantity\": {\"align\": \"right\", \"header\": \"QTD\"},\n             \"description\": {\"width\": 60, \"header\": \"DESCRIÇÃO\"}},\n           \"row_height\": 8}}\n```\n\n### Tables on drawing views > Missing balloons\n\nA parts list's rows follow the design, its balloons do not: a row added\nafter the list was placed with `\"balloons\": true` (or after its balloons\nwere placed by hand) has none. `edit_drawing_annotation` on a parts list\nwith `\"add_missing_balloons\": true` fills the gaps once, on the list's own\nview; the model never does it on its own when the design changes.\n\n```json\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 6, \"add_missing_balloons\": true}\n```\n\nThe app's Bill of Materials has **Add Missing Balloons** in its context\nmenu on the sheet (app/COMMANDS.md). Code:\n`core/model-api/src/drawing_annotations/balloon_fill.rs`\n(`BalloonFill::add_missing_balloons`; `balloon_edge`, shared with\n`balloons_for`). Test: `core/model-tests/drawing/src/missing_balloons_3646_tests.rs`\n(rows added after the list renumbering its balloons and filled once, a\nsecond call adding none, undo and redo; an empty column filled as\n`\"balloons\": true` fills it; a hidden balloon covering its row and the new\ncircle clear of it; a subassembly in a part's place at both row levels;\ngrouped rows and a Reference; rows without an edge and rows another parts\nlist numbers named; the refusals).\n\n### Drawing annotations' commands and queries > `edit_drawing_annotation`\n\n```json\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 3,\n \"type\": \"dimension\", \"picks\": [{\"body\": \"F2.b0\", \"edge\": \"E{F2:side0|F2:end}\"}]}\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 5, \"view\": 2,\n \"picks\": [{\"body\": \"F2.b0\", \"edge\": \"E{F2:side1|F2:end}\"}]}\n```\n\nCode: `edit_drawing_annotation`, `retyped`, `EditAnnotationCommand::kind`\nand `view` (`core/model-api/src/drawing_annotations.rs`). Tests:\n`core/model-tests/drawing-views/src/reattach_4574_tests.rs` (a dimension's\ntolerance, format, line and text offsets kept with a new second pick,\nundone in one step; a note's text kept where it stands with its arrow on\nanother edge; a weld symbol's welds kept; `drawing_pick` of a pick, of one\nthe view does not find, and its refusals),\n`core/model-tests/drawing-views/src/reattach_5246_tests.rs` (a linear\ndimension between two points re-attached with Auto to a hole, a diameter,\nundone to the linear one in one step, and to a single edge, its length;\nthe type kept where the picks fit it, a Radius given; a dimension and a\nnote moved to another view, the note's text where it stands, moving with\nits new view; the refusals), `tools/ui-drawing-reattach-test.sh`.\n\n### Drawing annotations' commands and queries > `drawing_snap`\n\n| Query | Fields | Result |\n|---|---|---|\n| `drawing_snap` | `command`: an `add_drawing_annotation` with its `at`, an `edit_drawing_annotation` with its `move`, an `add_drawing_view` with its `at` or an `edit_drawing_view` with its `move` or its `arrow_move` ([Snap to Grid for views and arrows](#snap-to-grid-for-views-and-arrows)); or `point`: `{\"drawing\", \"at\": [x, y], \"view\"?: id, \"along\"?: \"x\" \\| \"y\", \"slide\"?: [dx, dy]}` ([A point sliding along a line](drawing-views.md#a-point-sliding-along-a-line)); `free` (false): placed as given, only the result's description | `at` (a new one) or `move` (a drag): the snapped place, or the one given; `snapped`; what that place gives (below) |\n\n#### Drawing annotations' commands and queries > `drawing_snap` > Leader angles\n\nA drag of a note's text, a datum label's square, a feature control frame,\na hole callout's text or an edge break symbol's reference line\n(`edit_drawing_annotation` with `move`) snaps so that its leader runs at a\nmultiple of 45 degrees (0, 45, 90, … 315, counter-clockwise from the\nsheet's x) when it would run within 4 degrees of one, its length kept: a\nnote's leader from its arrow to its shoulder, a frame's from its arrow to\nthe side of the frame it leaves, a datum's from its triangle's apex to the\nside of its square it meets; a hole callout on a circle seen end on turns\nabout the centre. `free`: as dragged. The answer: `move`, `snapped`,\n`text_offset`, and when snapped `angle`. A weld symbol's drag does not\nsnap its leader. The logic is `core/model-drawing/src/annotate.rs`\n(`leader_line`, `snap_leader`, `datum_label`); tests there (a datum on a\nhorizontal edge with its square below left, above, left and right; a frame\nleft, right, above and below its arrow; drags near 45, 90 and 180 degrees\nand ten degrees off) and in `spacing_tests.rs`.\n\n#### Drawing annotations' commands and queries > `drawing_snap` > Snap to Grid\n\nWhile the drawing's `snap_grid` is on ([Snap to Grid on a drawing's\nsheets](drawing-views.md#snap-to-grid):\nthe step `grid`; the sheet's grid through the sheet's lower left corner,\na view's through its `place`) and the query is not `free`:\n\n- `edit_drawing_annotation` with its `move`: the annotation's placing\n  point (`mitcad_model_drawing::annotate::placing_point`: a dimension's\n  line under its text, an ordinate's end, a leader's text, a table's place)\n  to the grid point nearest where the drag takes it, a text note's or a\n  text's place likewise. A leader that snaps to 45 degrees ([Leader\n  angles](#leader-angles)) does so where it would, its text then moved\n  along the leader to the grid's line across it (`angle` and `grid` in the\n  answer; only `angle` where the leader would not keep its angle so). The\n  answer's `move` is the drag that puts it there, with `snapped` and\n  `grid`.\n\nWhile Snap to Grid is off or the query is `free`, the place as given with\n`\"snapped\": false` (the spacing snap of dimensions and the leader's 45\ndegree snap still apply while Snap to Grid is off). Several selected items\ndragged together are moved by one snap, the one of the item the drag\nstarts on: the application asks for that view's or annotation's `move`\nand gives the answer's `move` to every `edit_drawing_view` and\n`edit_drawing_annotation` of the selection (an annotation whose view moves\nwith the selection keeps its place on its view's grid and is not asked).\nTests: `core/model-tests/drawing-views/src/grid_snap_tests.rs` (a view\ndragged lands its place on a 5 mm point, free and off as dragged; a\nprojected view snaps along its parent only and stays in line; a\ndimension's line and text, and a note's text, land on the view's grid and\nstay on it when the view is dragged onto the sheet's grid; a text on the\nsheet snaps to the sheet's grid), the unit tests of `grid.rs`,\n`tools/ui-drawing-snap-grid-test.sh`.\n\n## Drawn rectangles edited as one\n\n**Its corners.** `edit_drawing_annotation` with `annotation` any of its\nsides and `\"rectangle\": [[x1, y1], [x2, y2]]`, its first and third\ncorner on the sheet (mm), draws all four sides anew along the sheet's\naxes, from the first corner on as `add_drawing_annotation` does, each\nkeeping its id and pen, the tie kept; one undo step `Edit rectangle\n<id> of <drawing>`, answered `{\"drawing\", \"annotation\", \"annotations\":\n[its four ids]}`. Drawn in a view: a corner left where it is drawn now\nkeeps its reference, a moved one drops it; or `refs`, four picks or\nnulls, one per corner (the corner each side starts at), checked as a\nnew rectangle's are. Refused in words: an item that is no side of a\nrectangle (\"only a rectangle drawn with the Rectangle tool takes its\ncorners\"), a rectangle one of whose sides is gone or was edited alone\n(\"the rectangle has lost a side: its lines are edited one by one\"), two\ncorners on one side (\"a rectangle has a width and a height: …\"), other\nfields than `refs` beside it, `refs` on the sheet or not four.\n\n```json\n{\"cmd\": \"add_drawing_annotation\", \"drawing\": \"D1\", \"sheet\": 0, \"type\": \"rectangle\",\n \"points\": [[20, 30], [60, 50]]}\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 3,\n \"rectangle\": [[20, 30], [80, 70]]}\n```\n\nA drawn circle (a whole arc) is edited by its `points`: the\napplication's centre grip sends [new centre, its point moved along, the\nsame], a quadrant grip [centre, the grip's place, the same]; it stays\nwhole.\n\n## A table's header place and style\n\nA hole table's, a parts list's and a bend table's settings (`table` of\n`add_drawing_annotation` and `edit_drawing_annotation`, beside\n`column_formats` and `row_height`, [A table's columns and\nrows](#a-tables-columns-and-rows)) take where the header row lies and how\nthe column headers are lettered, kept in the annotation's `table`, saved\nwith the drawing and given back in the `drawing` query's entry (`table`):\n\n```json\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 7,\n \"table\": {\"header_row\": \"bottom\",\n           \"header_style\": {\"bold\": true, \"underline\": true}}}\n```\n\n- **`header_row`**: `top` (the default, left out when saved) or\n  `bottom`. On top the table hangs from its `place`, its upper left\n  corner (its title's), as before. At the bottom the header is the\n  table's lowest row and the body rows stand above it in their order,\n  item 1 right over the header; `place` is the grid's lower left corner,\n  so rows added grow the table upward and its bottom edge stays put (a\n  bill of materials on a title block). The title stays above the top row.\n  An edit that puts the header row on the other side moves `place` so\n  that the grid's lower left corner stays where the sheet draws it\n  (`tables::place_keeping_corner`, with the grid of the sheet as it is\n  drawn before the edit; a table that cannot be drawn keeps its place);\n  `at` or `move` in the same edit place it after that. A table added\n  with `bottom` is placed by `at` as its lower left corner.\n\n- **`header_style`**: `bold`, `italic`, `underline` (each false by\n  default and left out; all false: left out as a whole), for every header\n  cell of the table. What is given changes (`{\"bold\": true}` keeps the\n  others); another key is refused.\n\n- **Drawn.** The headers' texts carry their face on the sheet\n  (`sheet::Item::Text`'s `face`, `TextFace`; the `drawing` query's text\n  items `bold` and `italic` when set, their `width` the bold letters'):\n  Helvetica-Bold's advances measure a bold header (`text_width_in`), so\n  an Auto column fits it and a column of its own wraps it at its bold\n  width; `check_fit`'s least width (a `W` and the padding) is the same in\n  both. An underlined header has a thin line under each of its lines, as\n  wide as its letters and aligned with them (a tenth of an em under the\n  baseline), so every writer keeps it.\n\n- **Exports.** SVG: `font-weight=\"bold\"`, `font-style=\"italic\"`. PDF:\n  the standard Helvetica-Bold (`/F5`), Helvetica-Oblique (`/F6`) and\n  Helvetica-BoldOblique (`/F7`) beside `/F1`, named only when used; a\n  bold text's East Asian letters are filled and outlined (their fonts have\n  no bold face every reader has), italic ones stay upright. DXF and DWG:\n  a text style per face, `Bold` (`arialbd.ttf`), `Italic` (`ariali.ttf`),\n  `BoldItalic` (`arialbi.ttf`), listed only when used\n  (`mitcad_dxf::TextStyle::of_text`, `Text::face`); a full-width text\n  keeps its script's style.\n\n- **Unchanged** without the keys: the header on top, `place` the upper\n  left corner, regular header texts; a design saved without them reads\n  and writes the same.\n\n## A drawing table without a title\n\nA hole table's, a bend table's and a bill of materials' `table.title`\n(`add_drawing_annotation`, `edit_drawing_annotation`):\n\n- left out, or set to `null`: the table's own title, `HOLES (mm)`,\n  `BENDS (mm)` (the drawing's unit) or `BILL OF MATERIALS`;\n\n- `\"\"` (an empty text, or only spaces): **no title**. The sheet draws\n  no title text over the table and keeps no room for one, and the SVG,\n  PDF and DXF exports write none. The file keeps it as `\"title\": \"\"`;\n\n- any other text: trimmed and drawn over the table.\n\n```json\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 6,\n \"table\": {\"title\": \"\"}}\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 6,\n \"table\": {\"title\": null}}\n```\n\nCode: `core/model-api/src/drawing_tables.rs` (`TableEdit::apply`,\n`own_title`), `core/model-drawing/src/tables.rs` (`title_room`,\n`lay_out_table`, `table_edges`), `core/model-leaves/src/drawing/tables_def.rs`\n(`TableSettings::has_title`), `core/model-api/src/drawing_annotations.rs`\n(the place kept on an edit, `title_entry`). Tests:\n`core/model-tests/drawing/src/table_title_5427_tests.rs` (mock kernel: a\nbill of materials' title cleared, spaces only, typed, `null`; the grid\nkept, undone and redone, saved and read; SVG, PDF and DXF without the\ntitle; a design without `title` unchanged; a table added without a\ntitle; a hole table), `tables::tests::a_table_without_a_title_starts_its_grid_at_its_place`,\n`cli.drawing_bend_table_title` (a bend table through OCCT) and the UI\ntest `tools/ui-drawing-table-columns-test.sh`. The application:\n[app/COMMANDS.md](../../../../app/COMMANDS.md#a-drawing-tables-title-field-mitcad5427).\n\n## Linear dimensions aligned to an edge\n\n```json\n{\"cmd\": \"add_drawing_annotation\", \"drawing\": \"D1\", \"view\": 1, \"type\": \"linear\",\n \"picks\": [[150, 165], [190, 140]], \"along\": \"parallel_to_edge\",\n \"reference\": {\"body\": \"F2.b0\", \"edge\": \"E{F2:side(c5[c4,c6])|F2:end}\"}, \"at\": [200, 180]}\n{\"cmd\": \"add_drawing_annotation\", \"drawing\": \"D1\", \"view\": 1, \"type\": \"linear\",\n \"picks\": [[150, 165], [190, 140]], \"along\": \"perpendicular_to_edge\",\n \"reference\": [160, 152], \"at\": [200, 180]}\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 4, \"along\": \"perpendicular_to_edge\"}\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 4, \"along\": \"parallel_to_edge\",\n \"reference\": [160, 152]}\n```\n\n- `edit_drawing_annotation`: `along` set to `horizontal`, `vertical` or\n  `aligned` drops the reference edge; switched between the two edge\n  directions it keeps it; `reference` gives a new one. Re-attached to\n  another type, the dimension drops it.\n\n## Text styles and custom tables on drawings\n\n`add_drawing_annotation` takes `style`; `edit_drawing_annotation` takes\n`style` as a whole (`null`: Normal), one undo step (`Edit note 4 of\nDrawing1`). Anything else given a style is refused (`only a note, a text,\na title block field or a table's cell has a style of its own`), a surface\nfinish symbol too.\n\n`edit_drawing_annotation`'s `custom_table_edit` changes it in one undo\nstep: first at most one of `insert_row`, `insert_column` (the new row's\nor column's index: before the one there, the count adds one after the\nlast; it takes its neighbour's height, or width and alignment, its cells\nempty), `remove_row` or `remove_column` (the last row and the last column\nstay); then `columns` (`[{\"index\", \"width\", \"align\"}]`), `rows`\n(`[{\"index\", \"height\"}]`) and `cells` (`[{\"row\", \"column\", \"text\",\n\"align\", \"style\"}]`, `align` `null`: the column's, `style` `null`:\nNormal), by the indices after the change. The undo labels say what\nchanged: `Add a row to table 7 of Drawing1`, `Remove a column of …`,\n`Edit table 7 of Drawing1`. Refused in words: two changes of rows or\ncolumns at once, a cell, row or column the table has not, a width or a\nheight that is no length.\n\n```json\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 7,\n \"custom_table_edit\": {\"insert_row\": 2, \"rows\": [{\"index\": 2, \"height\": 10}],\n                       \"cells\": [{\"row\": 2, \"column\": 0, \"text\": \"HEIGHT\"}]}}\n```\n\nLaid out (`custom-table` group, `A<id>`): its border and its cells' lines\nin the drawing's thin line; each cell's lines stacked as a note's (1.6\ntimes the text height apart), their block in the middle of the row,\n1.5 mm off the cell's left or right edge or in its middle; a text keeps\nthe table's text height and runs over a cell too narrow for it until its\ncolumn is widened. The `drawing` query's entry has `type`\n`custom_table`, the stored `table`, `label` (its first texts), `columns`\n(the column indices as texts) and `grid` (`x`: the columns' borders left\nto right, `y`: the rows' borders top to bottom, `top`, `bottom`), which a\ndrag of a column's or a row's border takes.\n\n## Pages of the Notebook on drawings\n\n- **Changed** with `edit_drawing_annotation`: `notebook_page` with what\n  changes (`\"section\": null` shows the whole page; another `page` is shown\n  whole unless its section is given too), and `move`, `at`, `height`,\n  `style` and the colors as for a text. Each is one undo step. The words are\n  changed on the page.\n\n```json\n{\"cmd\": \"add_drawing_annotation\", \"drawing\": \"D1\", \"sheet\": 0,\n \"type\": \"notebook_page\", \"at\": [20, 250],\n \"notebook_page\": {\"page\": \"N1\", \"section\": \"Load test\", \"size\": [120, 80]}}\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 5,\n \"notebook_page\": {\"section\": null, \"size\": [120, 160]}}\n```\n\nCode: `core/model/src/drawing/notebook_page_def.rs`,\n`core/model/src/notebook/sections.rs`,\n`core/model-drawing/src/notebook_page.rs` (the layout),\n`core/model-api/src/drawing_annotations/notebook_page.rs`,\n`app/drawings/DrawingNotebookPage.cpp`. Tests:\n`core/model-tests/drawing/src/notebook_page_tests.rs`.\n\n## A dimension's hidden end\n\n- Taken by a linear dimension (horizontal, vertical or aligned), a\n  diameter (seen end on or from the side) and a radius seen from the side;\n  anything else refuses it (`only a linear or a diameter dimension, or a\n  radius seen from the side, hides one of its ends`), a radius of a\n  circle seen end on too (it has one end only). `add_drawing_annotation`\n  takes it; `edit_drawing_annotation` sets it, `null` shows both ends\n  again, one undo step (`Edit dimension 3 of Drawing1`). A dimension\n  re-attached as another type that takes none drops it.\n\nA radius seen from the side (a circle seen edge on, a round face's\noutline) runs from the axis to the rim on the half its placing click\nlies on, above or below the axis as the view shows it (`at` of\n`add_drawing_annotation` and `edit_drawing_annotation`, and\n`drawing_snap`'s preview). A drag of its value across the axis (`move`)\ntakes it to the other half, its value where the drag left it. The file\nkeeps the half as `other_half: true` when it is the half against the\ncircle's `across` (left out: the half it was always drawn on). An arc\nseen from the side keeps its radius on the half it reaches farther,\nwhatever the click, unless it reaches about as far (within 1 % of its\nradius) into both: then the click's half. A side-on diameter, an end-on\nradius and the dimensions without these fields are placed and drawn as\nbefore.\n\n```json\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 3,\n \"hide_end\": \"first\"}\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 3,\n \"hide_end\": null}\n```\n\nCode: `core/model-drawing/src/annotate.rs` (`dimension_line`,\n`shown_end`, `half_line_end`, `diameter_half_end_on`, `end_names`,\n`side_on`, `radius_way`, `half_at`, `flip_half`, `placed_at`, `moved`),\n`core/model/src/drawing/annotate_def.rs` (`hide_end`, `DimensionEnd`,\n`other_half`, `takes_hide_end`), `core/model-api/src/drawing_annotations.rs`\n(the commands, `end_names` in the entry). Tests:\n`core/model-drawing/src/annotate_hide_end_5481_tests.rs` (each type with\neach end hidden, ISO and ASME, arrows inside and outside; the end-on\ndiameter; the refusals), `core/model-drawing/src/annotate_radius_half_5481_tests.rs`\n(a groove's wall in a detail at 2:1: the half by click and by drag, kept\nin the file; arcs seen from the side; a side-on diameter unchanged),\n`core/model-tests/drawing/src/hide_end_5481_tests.rs` (the commands, the\nundo step, saving and opening, the refusals, a side-on radius placed and\ndragged across the axis).\nThe application: [app/COMMANDS.md](../../../../app/COMMANDS.md#a-dimensions-ends-in-the-drawing-panel-and-its-menu-mitcad5481).\n\n## A long table split into blocks\n\nA hole table's, a parts list's and a bend table's settings (`table` of\n`add_drawing_annotation` and `edit_drawing_annotation`, beside\n`header_row` and `header_style`) take how a long table is split into\n**blocks** drawn side by side, kept in the annotation's\n`table`, saved with the drawing and given back in the `drawing` query's\nentry (`table`):\n\n```json\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 7,\n \"table\": {\"split_rows\": 50, \"repeat_header\": true, \"split_side\": \"left\",\n           \"split_gap\": 0}}\n```\n\n- **`split_rows`**: after this many body rows the table continues in a\n  new block; a whole number, 1 or more. Left out (or set to `null`): not\n  split, one block. A table whose body rows fit in one block is drawn as\n  one that is not split.\n\n- **`repeat_header`**: whether every block has the header row: `true` by\n  default (left out when saved); `false`: only the first block has it.\n\n- **`split_side`**: `left` (the default, left out when saved: a table\n  docked at the sheet's right side) or `right`: the side each next block\n  goes, from the block before it.\n\n- **`split_gap`**: the gap between the blocks, mm on the paper, from 0 to\n  1500; 0 by default (left out when saved; `null` sets it back): the\n  blocks share their border line.\n\n- **Drawn.** The grid is worked out once over all the rows, so every\n  block has the same column widths (a column's Auto width fits its\n  widest cell in any block) and each row keeps its height. The body rows\n  are cut into blocks of `split_rows`, the last one holding what is left;\n  each block is a grid of its own with its header row when\n  `repeat_header` is on (the first block always). The first block stays\n  at `place`; each next one goes beside the one before it to\n  `split_side`, `split_gap` apart. With `header_row` `top` every block\n  hangs from the first block's top; with `bottom` every block stands on\n  its bottom line, its rows growing upward. The title is drawn once, over\n  the first block. The item numbers, the sort, the balloons and the Build\n  tab's bill of materials do not change: blocks only lay out the same\n  rows. The sheet, File › Export Drawing's PDF, SVG and DXF draw the same\n  group.\n\n- **Entry.** The `drawing` query's `grid` stays the first block's (`x`,\n  `top`, `bottom`); a table drawn in more than one block also gives\n  `grid.blocks`, each block's `x`, `top` and `bottom`, the first block's\n  first, so that the sheet can drag a column's border in any block (the\n  width is the column's in every block). An edit of `header_row` keeps\n  the first block's lower left corner (`tables::place_keeping_corner`).\n\n- **Checked.** `split_rows` of 0 and a gap that is negative, over 1500\n  mm or not a number are refused in words. Without the keys the table is\n  drawn exactly as before, and a design saved without them reads and\n  writes the same.\n\n## Docked tables\n\n- **`drawing_snap`** of an `edit_drawing_annotation` with its `move` on a\n  table: where the drag puts the box within 3 mm (`table_dock::REACH`) of\n  a corner (both its sides within reach), the nearest such corner, else\n  of a side, the nearest such side: the answer `{\"move\", \"snapped\": true,\n  \"dock\": {\"outline\": \"frame\" | \"title_block\", \"at\": …}}` puts the box\n  flush there. A box that would then overlap the title block (the frame's\n  lower right corner while the block is drawn), or that lies beside a\n  side rather than along it, does not snap to it. This snap goes before\n  Snap to Grid; out of every outline's reach the grid's snap (or none)\n  as before. `free` (Shift or Alt) skips both; `together` (several\n  selected items dragged by one snap) keeps to the grid.\n\n- **The dock** is kept in the table's settings (`table.dock`, `{\"outline\",\n  \"at\"}`; `at` one of `upper_left`, `upper_right`, `lower_left`,\n  `lower_right`, `top`, `bottom`, `left`, `right`; the title block takes\n  only `top`, `left`, `upper_left`, `upper_right` and `lower_left`, the\n  others refused in words). `edit_drawing_annotation`'s `table.dock` sets\n  it (`null` sets the table free where it is drawn); a `move` or an `at`\n  without it leaves the table free (a drag dropped off every snap), each\n  starting from where the sheet draws the table. A drag dropped on a\n  snap is one step named as a move (`Move parts list 1 of Drawing1`):\n  the application gives the answer's `move` and `{\"table\": {\"dock\": …}}`.\n\n```json\n{\"query\": \"drawing_snap\", \"command\": {\"cmd\": \"edit_drawing_annotation\",\n  \"drawing\": \"D1\", \"annotation\": 1, \"move\": [58.5, 166]}}\n→ {\"move\": [60, 167], \"snapped\": true,\n   \"dock\": {\"outline\": \"frame\", \"at\": \"upper_right\"}}\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 1,\n \"move\": [60, 167], \"table\": {\"dock\": {\"outline\": \"frame\", \"at\": \"upper_right\"}}}\n```\n\nCode: `core/model-leaves/src/drawing/tables_def.rs` (`TableDock`, `DockOutline`,\n`DockSpot`, `TableSettings::dock`), `core/model-drawing/src/table_dock.rs`\n(`Outlines`, `table_box`, `shift`, `docked_place`, `snap`),\n`core/model-api/src/drawing_annotations/table_dock.rs` (`drawn_place`,\n`drawn_table_place`, `snap_table_drag`), `drawing_spacing.rs`\n(`snap_moved`), `drawing_tables.rs` (`TableEdit::dock`). Tests: the unit\ntests of `table_dock.rs` and\n`core/model-tests/drawing/src/table_dock_5473_tests.rs` (mock kernel: a\nBill of Materials on an ISO and an ANSI sheet docked on the frame's upper\nright corner and on the title block's top, flush after a column and a\ncomponent are added, free after a drag off every snap and as dropped\nwith Shift, undone, saved and read again; a hole table and a bend table\ndocked and flush as their columns change; a Blank sheet snapping\nnothing; a dock the title block has no side of refused). The\napplication:\n[app/COMMANDS.md](../../../../app/COMMANDS.md#drawing-tables-docked-to-the-frame-and-the-title-block-mitcad5473).\n\n## Annotations of what is drawn on the sheet\n\n**`edit_drawing_annotation`** of one takes `picks`, `color`, `along`,\nthe value's format and tolerance, `line_offset`, `text_offset`,\n`height`, `at`, `shift`, `supplementary` and the dimension's own fields\nof a view's dimension; others are refused in words (\"… has a value's\nformat, a tolerance, a height, a color and a place only\").\n\n## Notes on sheet geometry, snapping drags\n\n**`edit_drawing_annotation`** of one takes `text` (a balloon's number),\na note's `style`, `height`, `at`, `move`, `text_offset`, `picks`\n(re-attached, its arrow then on its new pick's point nearest its text)\nand `slide`: the arrow slides along the drawn line, arc or circle it\npoints at, its text or circle staying (`at` and `tip_along` set as a\nview's leader's). A slide on a point, or past a line's end, changes\nnothing and answers its `warning` (`the arrow is on a point and cannot\nslide`). Others are refused in words (\"… has its text, a height, a place\nand its arrow's place only\"). The undo label of a move or a slide:\n`Move note 10 of D1`.\n\n**`drawing_snap` of a drag** (`edit_drawing_annotation` with `move`) of\nan annotation of what is drawn on the sheet snaps as a view's\nannotation's does ([`drawing_snap`](#drawing_snap)), on the sheet at 1:1,\nthe box beyond which a dimension is placed that of the drawn items it\npicks (a rectangle's side with the whole rectangle):\n\n- a linear, angle, radius or diameter dimension to the spacing of the\n  dimension of its family placed by hand last in the drawing, a view's\n  or one of what is drawn (the higher id), and to multiples of it:\n  `{\"move\", \"snapped\": true, \"spacing\", \"multiple\", \"from\"}`; while Snap\n  to Grid is on, to the sheet's grid instead (`\"grid\": step`); with its\n  `preview` (`group` and `box`) where it goes;\n\n- a note's leader to multiples of 45 degrees (`\"angle\"`), its text on\n  the grid's line across it while Snap to Grid is on;\n\n- a balloon's circle to the sheet's grid while it is on, with its\n  `preview`;\n\n- `\"free\": true`: as dragged.\n\n## Inspection balloons and tables\n\n**`edit_drawing_annotation`** moves them (`at`, `move`), sets `height`,\n`color` and `text_color`, a table's `table`, and takes `inspection`:\n\n| Field of `inspection` | Of | Meaning |\n|---|---|---|\n| `cells` | a balloon | what is typed for its item in the tables, by the columns' keys: `{\"name\": \"Width\", \"own:Gauge\": \"Caliper\"}`; `null` or a blank text clears one |\n| `own_columns` | a table | the names of its own columns, all of them in their order |\n| `sign_off` | a table | the final sign-off row, on or off |\n\n## Centered dimension text on the grid\n\nWhat follows it, with the `on_grid` of\n[`add_drawing_annotation`](#add_drawing_annotation) and\n[`edit_drawing_annotation`](#edit_drawing_annotation):\n\n| With `on_grid` | Fields | Result |\n|---|---|---|\n| `add_drawing_annotation` | `at`, `on_grid` | placed so, in place of the text's slide along the line; every text of a `series` in the middle, the first line on the grid, the others from it as always |\n| `edit_drawing_annotation` | `move` (or `at`), `on_grid` | dragged (placed) so |\n| `edit_drawing_annotation` | `picks`, `on_grid` | re-attached: from where its line is with the new picks |\n\n**Center Text.** `edit_drawing_annotation` with `\"center_text\": true` puts\na linear dimension's text back in the middle, and its line's middle on the\ngrid while Snap to Grid and Center Dimension Text are both on; one undo\nstep. Refused on any other type: `only a linear dimension's text goes back\nto the middle between its extension lines`.\n\n```json\n{\"cmd\": \"edit_drawing\", \"drawing\": \"D1\", \"snap_grid\": true, \"center_dimension_text\": true}\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 3, \"center_text\": true}\n```\n\nFiles: the drawing's `center_dimension_text`, left out when false.\n\n",
+    "truncated": true
+  },
+  {
+    "brief": false,
+    "command": "edit_drawing_annotation",
+    "path": "Drawing annotations' commands and queries > `edit_drawing_annotation`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Changes an annotation; what is given changes, null sets a field back to its default. Its reference: model_reference {\"command\": \"edit_drawing_annotation\"}.",
+      "examples": [
+        {
+          "annotation": 3,
+          "cmd": "edit_drawing_annotation",
+          "drawing": "D1",
+          "move": [
+            5,
+            0
+          ]
+        },
+        {
+          "annotation": 4,
+          "cmd": "edit_drawing_annotation",
+          "drawing": "D1",
+          "height": null,
+          "text": "2x"
+        },
+        {
+          "add_missing_balloons": true,
+          "annotation": 6,
+          "cmd": "edit_drawing_annotation",
+          "drawing": "D1"
+        }
+      ],
+      "properties": {
+        "add_missing_balloons": {
+          "default": false,
+          "description": "Given alone on a parts list: a balloon on each of its rows that no balloon of its view shows (hidden ones count), placed as its balloons are and clear of every balloon's circle, in one undo step; the result lists their ids (balloons) and the rows left without one (unfilled: item and reason, no_edge, other_list or no_room)",
+          "type": "boolean"
+        },
+        "along": {
+          "description": "A linear dimension's direction; parallel_to_edge and perpendicular_to_edge measure the picks' distance projected along or square to the straight edge given as reference (an ordinate takes horizontal or vertical only)",
+          "enum": [
+            "horizontal",
+            "vertical",
+            "aligned",
+            "parallel_to_edge",
+            "perpendicular_to_edge"
+          ],
+          "type": "string"
+        },
+        "angle": {
+          "description": "A hatch's angle, degrees",
+          "enum": [
+            45,
+            135
+          ],
+          "type": "integer"
+        },
+        "angular_spacing": {
+          "description": "On that line, how the holes are spaced: EQSP all the way round, else the angle between neighbors",
+          "type": "boolean"
+        },
+        "annotation": {
+          "description": "The annotation by its id",
+          "type": "integer"
+        },
+        "arrows": {
+          "description": "A linear, a diameter's or an angle's arrows inside pointing out or outside pointing in; null: Auto, outside where the line or the circle is too small for two arrows",
+          "enum": [
+            "inside",
+            "outside",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "at": {
+          "description": "Its dimension line or text through this point; a text note's new place: [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "center_text": {
+          "default": false,
+          "description": "Center Text: a linear dimension's text back in the middle between its extension lines, and the middle of its line on the grid while Snap to Grid and Center Dimension Text are on",
+          "type": "boolean"
+        },
+        "cmd": {
+          "const": "edit_drawing_annotation"
+        },
+        "color": {
+          "description": "An annotation's, a text's, a surface finish symbol's or a table's own color on the sheet and in the exported files (its lines, arrows and grid; its texts too while text_color is left out); null: Auto, the sheet's ink. A line, an arc, a hatch or a text drawn in a view takes none",
+          "enum": [
+            "red",
+            "yellow",
+            "green",
+            "cyan",
+            "blue",
+            "magenta",
+            "gray",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "custom_table_edit": {
+          "description": "A custom table's change in one undo step: insert_row, insert_column, remove_row or remove_column (one, by index), then columns [{index, width, align}], rows [{index, height}] and cells [{row, column, text, align (null: the column's), style (null: Normal)}] (model_reference {\"section\": \"Text styles and custom tables on drawings\"})",
+          "type": "object"
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        },
+        "edge_break": {
+          "description": "An edge break symbol's type of edge and signed limits as a whole (model_reference {\"section\": \"Edge break symbols on drawing views\"})",
+          "type": "object"
+        },
+        "finish": {
+          "description": "A surface finish symbol; null removes it",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "format": {
+          "description": "What of its value's format changes (model_reference {\"section\": \"Annotations on drawing views\"})",
+          "type": "object"
+        },
+        "frame": {
+          "description": "A feature control frame (model_reference {\"section\": \"Annotations on drawing views\"})",
+          "type": "object"
+        },
+        "height": {
+          "description": "Its letters' height, mm (null: the drawing's); null sets it back to its default",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "hidden": {
+          "description": "An annotation on a view hidden on the sheet (kept, not drawn, exported or printed), or shown again",
+          "type": "boolean"
+        },
+        "hide_end": {
+          "description": "One end hidden, its arrow and extension line: a linear's, a diameter's or a radius's seen from the side, by the picks' order (the drawing query's end_names names them as the sheet shows them); null: both shown again",
+          "enum": [
+            "first",
+            "second",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inspection": {
+          "description": "An inspection balloon's cells typed in the tables by the columns' keys ({name: Shaft bore}; null clears one: name, dimension and tolerance where the annotation writes none, own:<column>); or an inspection table's own_columns (all their names) and sign_off (the final sign-off row) (model_reference {\"section\": \"Inspection balloons and tables\"})",
+          "type": "object"
+        },
+        "inspection_outline": {
+          "description": "A rounded outline around a dimension's value, its tolerance and its own texts, whatever the inspection balloons",
+          "type": "boolean"
+        },
+        "letter": {
+          "description": "A datum label's letter",
+          "type": "string"
+        },
+        "line_offset": {
+          "description": "Its dimension line's offset, mm; null sets it back to its default",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "move": {
+          "description": "Its line or text moved by this (a drag): [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "notebook_page": {
+          "description": "What changes of a page of the Notebook on a sheet: page, section (null: the whole page) and size (the frame's [width, height], mm); its words are changed with edit_page (model_reference {\"section\": \"Pages of the Notebook on drawings\"})",
+          "type": "object"
+        },
+        "on_grid": {
+          "default": false,
+          "description": "With move, at or picks: while the drawing's Snap to Grid and Center Dimension Text are on, a linear dimension keeps its text in the middle between its extension lines, the middle of its line on its view's grid; a move clearly beyond an extension line keeps the text there",
+          "type": "boolean"
+        },
+        "parameter_table": {
+          "description": "Which parameters a parameter table lists: rows (user, published, all or chosen) and parameters (the chosen ones' names, all of them) (model_reference {\"section\": \"Parameter tables on drawings\"})",
+          "type": "object"
+        },
+        "pattern": {
+          "description": "A line's or an arc's pattern; a center mark's or a centerline's own (null: Auto, the drawing's)",
+          "enum": [
+            "continuous",
+            "dashed",
+            "chain",
+            "phantom",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pen": {
+          "description": "A line's or an arc's pen by its older name",
+          "enum": [
+            "thin",
+            "thick",
+            "extra_thick",
+            "hidden",
+            "chain"
+          ],
+          "type": "string"
+        },
+        "picks": {
+          "description": "What it is attached to: picks of model topology seen in the view ({\"body\", \"occurrence\", \"edge\" or \"face\", \"point\": start|end|center, \"leg\": on an angled section the leg it is on, from 1 after the first bend, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found",
+          "items": {
+            "type": [
+              "object",
+              "array"
+            ]
+          },
+          "type": "array"
+        },
+        "pitch_circle": {
+          "description": "A hole callout's extra line with the diameter of the circle its holes lie on (@ Ø190 PCD; Ø190 B.C. under ASME)",
+          "type": "boolean"
+        },
+        "points": {
+          "description": "A line's or an arc's points, as when it was added",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "reach": {
+          "description": "A center mark's or a centerline's ends, paper mm, signed (positive runs on, negative stops short, 0 where it always ended): a line's or an arc's start and end, a cross's left, right, top and bottom arms; each given changes; with linked (Link Ends) an end given moves its opposite by as much; null: all 0, not linked",
+          "properties": {
+            "bottom": {
+              "type": "number"
+            },
+            "end": {
+              "type": "number"
+            },
+            "left": {
+              "type": "number"
+            },
+            "linked": {
+              "type": "boolean"
+            },
+            "right": {
+              "type": "number"
+            },
+            "start": {
+              "type": "number"
+            },
+            "top": {
+              "type": "number"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "rectangle": {
+          "description": "Given on any side of a rectangle drawn with type rectangle: its first and third corner on the sheet, mm; all four sides drawn anew along the sheet's axes in one step, each keeping its id and pen; with refs alone (four, one per corner, in a view)",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "reference": {
+          "description": "A new reference edge with along parallel_to_edge or perpendicular_to_edge: a straight edge of the same view, picked whole ({\"body\", \"edge\"}) or a sheet point [x, y] on it; along set to horizontal, vertical or aligned drops the one it has",
+          "type": [
+            "object",
+            "array"
+          ]
+        },
+        "refs": {
+          "description": "With points: what a line's or an arc's points refer to, one per point (a pick or null); without it a point left where it was keeps its reference and one moved drops it",
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "type": "array"
+        },
+        "reverse_a": {
+          "description": "An angle's sector: its first line's ray from the corner away from the pick's far end (along the line's extension)",
+          "type": "boolean"
+        },
+        "reverse_b": {
+          "description": "An angle's sector: its second line's ray from the corner away from the pick's far end",
+          "type": "boolean"
+        },
+        "slide": {
+          "description": "A datum label's triangle, a frame's arrow, a finish symbol's tip, a weld symbol's arrow, or a note's or a balloon's arrowhead dragged by this: its tip slides along its pick (on a straight edge past its ends too, but a note's and a balloon's): [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "spacing": {
+          "description": "A hatch's spacing, paper mm, 0.5 to 20",
+          "type": "number"
+        },
+        "style": {
+          "description": "A text's or a note's Bold, Italic and Underline as a whole (bold, italic, underline: true); null: Normal (model_reference {\"section\": \"Text styles and custom tables on drawings\"})",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "supplementary": {
+          "default": false,
+          "description": "An angle measures its supplementary angle (Flip to Supplementary Angle): one of its rays reversed, the one whose sector lies nearer its value; not with reverse_a or reverse_b",
+          "type": "boolean"
+        },
+        "table": {
+          "description": "A hole table's, a parts list's, a bend table's or a parameter table's settings; split_rows, repeat_header, split_side and split_gap split a long table into blocks side by side (model_reference {\"section\": \"Tables on drawing views\"})",
+          "type": "object"
+        },
+        "terminator": {
+          "description": "A datum label's terminator; null: by its pick",
+          "enum": [
+            "triangle",
+            "dot",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "description": "Its words",
+          "type": "string"
+        },
+        "text_align": {
+          "description": "A note's Alignment: where its lines stand in its text's box; null: Auto, at its leader's end",
+          "enum": [
+            "left",
+            "center",
+            "right",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text_color": {
+          "description": "Its texts' color apart from its lines (a table's cells' texts): auto for the sheet's ink or a color; null: Same as Color. Not on a center mark, a centerline or an edge extension, which write no text",
+          "enum": [
+            "auto",
+            "red",
+            "yellow",
+            "green",
+            "cyan",
+            "blue",
+            "magenta",
+            "gray",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text_offset": {
+          "description": "Its text's offset [x, y], mm; null sets it back",
+          "items": {
+            "type": "number"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "text_width": {
+          "description": "A note's Width, paper mm, 5 to 1500: its lines are broken between words to fit it; null: as wide as its text; null sets it back to its default",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "tolerance": {
+          "description": "Its tolerance; null removes it (model_reference {\"section\": \"Annotations on drawing views\"})",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "type": {
+          "description": "With picks, re-attached: a linear, angle, radius or diameter dimension's new type; dimension lets its picks choose it as a new one's (one circle its diameter, one arc its radius, one straight edge its length, two edges not parallel an angle, any other two a linear one); the settings the new type has stay",
+          "enum": [
+            "dimension",
+            "linear",
+            "angle",
+            "radius",
+            "diameter"
+          ],
+          "type": "string"
+        },
+        "view": {
+          "description": "With picks, re-attached: the view of its sheet the picks are on; another than its own moves the annotation to it in the same step (its id and settings kept)",
+          "type": "integer"
+        },
+        "weld": {
+          "description": "A weld symbol's welds, sizes and tail as a whole (model_reference {\"section\": \"Weld symbols on drawing views\"})",
+          "type": "object"
+        },
+        "width": {
+          "description": "A line's or an arc's width",
+          "enum": [
+            "thin",
+            "thick",
+            "extra_thick"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "annotation"
+      ],
+      "title": "edit_drawing_annotation",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`edit_drawing_annotation`",
+    "sections": [
+      "`edit_drawing_annotation`"
+    ],
+    "text": "## An outline around a dimension's value\n\n- Taken by a linear, an angle, a radius, a diameter and an ordinate\n  dimension, of a view or of what is drawn on the sheet; anything else\n  refuses it (`only a dimension has an inspection outline around its\n  value`). `add_drawing_annotation` takes it, `edit_drawing_annotation`\n  sets it with `true` and removes it with `false`, one undo step. A\n  dimension re-attached as another type keeps it.\n\n```json\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 3,\n \"inspection_outline\": true}\n```\n\nFiles: the annotation's `inspection_outline`, left out when false (designs\nsaved before have none and are drawn as before).\n\n## Parameter tables on drawings\n\n```json\n{\"cmd\": \"add_drawing_annotation\", \"drawing\": \"D1\", \"sheet\": 0, \"type\": \"parameter_table\",\n \"at\": [20, 250], \"parameter_table\": {\"rows\": \"chosen\", \"parameters\": [\"length\", \"material\"]},\n \"table\": {\"columns\": [\"name\", \"value\"], \"title\": \"DATA\"}}\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 1,\n \"parameter_table\": {\"rows\": \"all\"}}\n```\n",
+    "truncated": false
+  }
+]

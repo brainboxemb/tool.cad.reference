@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Welds a frame at once: a Weld feature where two of its members, base, end and splice plates, gussets and end caps meet, a fillet in a corner and a groove where both end flush, in one folded timeline group. A bolted joint gets none between its two sides and a pair welded already is left alone; a joint that cannot be welded is listed with the reason and the others are made. One undo step. Result: welds (uid, kind, components, size, length), count, group, welded, bolted, left_out (components, names, reason), warnings. The build_frame_welds query previews them. model_reference {\"section\": \"All welds of a frame\"}. Its reference: model_reference {\"command\": \"build_weld_frame\"}.",
+  "examples": [
+    {
+      "cmd": "build_weld_frame",
+      "frame": true,
+      "members": [
+        "C2"
+      ]
+    }
+  ],
+  "properties": {
+    "bead": {
+      "default": "solid",
+      "description": "The fillets' beads; grooves are cosmetic",
+      "enum": [
+        "solid",
+        "cosmetic"
+      ],
+      "type": "string"
+    },
+    "cmd": {
+      "const": "build_weld_frame"
+    },
+    "frame": {
+      "default": false,
+      "description": "The whole frame they are in, with all that touch it",
+      "type": "boolean"
+    },
+    "length": {
+      "description": "Intermittent welds: each weld's length, with pitch: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "members": {
+      "description": "Members of the frame (uids or names); a frame's own component stands for all of them",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "pitch": {
+      "description": "Intermittent welds: their middles this far apart: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "process": {
+      "description": "The welding process (an ISO 4063 number or a word)",
+      "type": "string"
+    },
+    "size": {
+      "description": "The welds' size; left out: 0.7 times the thinner wall of each joint, 2 mm at least, to the nearest half: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "members"
+  ],
+  "title": "build_weld_frame",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
