@@ -1,0 +1,143 @@
+name: Stage v0.3.21 SolidCraft and Mitcad capture candidates
+on:
+  pull_request:
+    branches: [dev]
+    paths:
+      - '.github/workflows/stage-v0321-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  capture:
+    if: github.event.pull_request.head.ref == 'issue/150-capture-run' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ./modules/solidcraft -e ./modules/mitcad -e ./modules/comparison -e ./modules/reference
+      - name: Capture and independently verify native evidence
+        run: |
+          python -m cad_reference.candidate --backend solidcraft --version 0.79.0 --runtime-release v0.3.21 --upstream-commit 5aa5a2321c2b3c37799ce69174d7ccbf438618ff --out build/candidate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-solidcraft
+          path: build/candidate
+          if-no-files-found: error
+  mitcad-capture:
+    if: github.event.pull_request.head.ref == 'issue/150-capture-run' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ./modules/solidcraft -e ./modules/mitcad -e ./modules/comparison -e ./modules/reference
+      - name: Capture and independently verify native evidence
+        run: |
+          python -m cad_reference.candidate --backend mitcad --version 0.100.0 --runtime-release v0.3.21 --upstream-commit f4765105f1fb1c483f759ca36923362b7f79c69f --out build/candidate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-mitcad
+          path: build/candidate
+          if-no-files-found: error
+  stage:
+    needs: [capture, mitcad-capture]
+    if: github.event.pull_request.head.ref == 'issue/150-capture-run' && github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: issue/150-release-snapshot
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate-solidcraft
+          path: build/staged-solidcraft
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate-mitcad
+          path: build/staged-mitcad
+      - uses: actions/download-artifact@v4
+        with:
+          name: solidcraft-079-unreleased-reference
+          path: build/preview-solidcraft
+          run-id: 53140039668
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: mitcad-0100-unreleased-reference
+          path: build/preview-mitcad
+          run-id: 53140039668
+          github-token: ${{ github.token }}
+      - name: Stage new snapshots on review branch only
+        env:
+          EXPECTED_DIGEST: 94764077166e5ec3f655a3c4cf79c4078172d99cf403334a606b8c6c9f5aefb1
+          EXPECTED_MITCAD_DIGEST: 89ae01821428fed61a144466783322c2398745388d3d86754f126ac5905ceee2
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "issue/150-release-snapshot"
+          test "$(git rev-parse HEAD)" = "e582c14322d77c4192334f9d4653a9a2103454b7"
+          python - <<'PY'
+          import json, os, pathlib, re, shutil
+          def compare_native(staged, preview, excluded):
+              def files(base):
+                  return {p.relative_to(base).as_posix(): p for p in base.rglob("*")
+                          if p.is_file() and p.relative_to(base).as_posix() not in excluded}
+              a, b = files(staged), files(preview)
+              assert a and a.keys() == b.keys(), (sorted(a.keys() - b.keys()), sorted(b.keys() - a.keys()))
+              for key in a:
+                  assert a[key].read_bytes() == b[key].read_bytes(), key
+              print(f"Preview and tagged native evidence match: {len(a)} files")
+          digest = os.environ["EXPECTED_DIGEST"]
+          assert re.fullmatch(r"[0-9a-f]{64}", digest), "Set verified tagged build digest before opening execution PR"
+          root = pathlib.Path("build/staged-solidcraft")
+          manifest = json.loads((root / "CANDIDATE.json").read_text())
+          relative = "solidcraft/versions/0.79.0"
+          assert manifest["backend"] == "solidcraft"
+          assert manifest["version"] == "0.79.0"
+          assert manifest["runtime_release"] == "v0.3.21"
+          assert manifest["upstream_commit"] == "5aa5a2321c2b3c37799ce69174d7ccbf438618ff"
+          assert manifest["snapshot"] == relative
+          assert manifest["runtime_image"] == f"ghcr.io/brainboxemb/cad-solidcraft@sha256:{digest}"
+          target = pathlib.Path("reference") / relative
+          if target.exists():
+              raise FileExistsError(target)
+          compare_native(root / relative, pathlib.Path("build/preview-solidcraft"),
+                         {"SOURCE.md", "DESCRIBE_SOURCE.json", "CANDIDATE.json"})
+          shutil.copytree(root / relative, target)
+          print(json.dumps(manifest, sort_keys=True))
+          digest = os.environ["EXPECTED_MITCAD_DIGEST"]
+          assert re.fullmatch(r"[0-9a-f]{64}", digest)
+          root = pathlib.Path("build/staged-mitcad")
+          manifest = json.loads((root / "CANDIDATE.json").read_text())
+          relative = "mitcad/versions/0.100.0"
+          assert manifest["backend"] == "mitcad"
+          assert manifest["version"] == "0.100.0"
+          assert manifest["runtime_release"] == "v0.3.21"
+          assert manifest["upstream_commit"] == "f4765105f1fb1c483f759ca36923362b7f79c69f"
+          assert manifest["snapshot"] == relative
+          assert manifest["runtime_image"] == f"ghcr.io/brainboxemb/cad-mitcad@sha256:{digest}"
+          target = pathlib.Path("reference") / relative
+          if target.exists():
+              raise FileExistsError(target)
+          compare_native(root / relative, pathlib.Path("build/preview-mitcad/0.100.0"),
+                         {"SOURCE.json", "PREVIEW_COMPARISON.json"})
+          shutil.copytree(root / relative, target)
+          print(json.dumps(manifest, sort_keys=True))
+          PY
+          git add -- reference/solidcraft/versions/0.79.0 reference/mitcad/versions/0.100.0
+          test -z "$(git diff --cached --name-only --diff-filter=CDMRTUXB)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stage verified native v0.3.21 CAD candidates for review (#150)"
+          git push origin HEAD:refs/heads/issue/150-release-snapshot
