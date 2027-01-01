@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"move_occurrence\", \"occurrences\": [\"O2\"],\n \"transform\": {\"type\": \"translate_xyz\", \"x\": 0, \"y\": 0, \"z\": 30}}",
+    "feature": "move_occurrence",
+    "path": "Feature definitions > move_occurrence",
+    "permitted": true,
+    "section": "move_occurrence",
+    "text": "### move_occurrence\n\nA `move_occurrence` moves occurrences of components in their parent:\nMove/Copy of components, and Pose Component's result.\n\n```json\n{\"type\": \"move_occurrence\", \"occurrences\": [\"O2\"],\n \"transform\": {\"type\": \"translate_xyz\", \"x\": 0, \"y\": 0, \"z\": 30}}\n```\n\n- `occurrences`: the occurrences to move, children of the feature's\n  component.\n- `transform`: any motion of a [move](#motions-of-a-move), all of them\n  rigid; points and axes may be picked on other components with their\n  occurrences ([Points and axes picked in other\n  components](#points-and-axes-picked-in-other-components)), a point on a\n  moved occurrence where it was before the move.\n- `parent_occurrence` (optional): the absolute path of the occurrence of\n  the feature's component (the moved occurrences' parent) the points\n  were picked through. Root-level points and axes (both points of Point\n  to Point picked at the root level) are taken into the feature's\n  component through it when none of the motion's paths passes through an\n  occurrence of that component. Move/Copy writes it when that component\n  is used more than once; a path that does not end in an occurrence of\n  the feature's component (moved or deleted since it was written) is not\n  used, and the first occurrence is.\n\n```json\n{\"type\": \"move_occurrence\", \"occurrences\": [\"O3\"], \"parent_occurrence\": \"O7\",\n \"transform\": {\"type\": \"point_to_point\",\n   \"from\": {\"body\": \"F1.b0\", \"vertex\": \"V{…}\"}, \"from_occurrence\": \"\",\n   \"to\": {\"body\": \"F2.b0\", \"vertex\": \"V{…}\"}, \"to_occurrence\": \"\"}}\n```\n\nIt is named `Move<n>`, like moves of bodies. A preview of it adds\n`placements` and `motion` ([What a move's preview\nreports](#what-a-moves-preview-reports)). How a move of occurrences\nworks with joints, grounded and rigid occurrences, poses and positions\nis in [Components and occurrences](assemblies.md#components-and-occurrences)\nand [Joints](assemblies.md#joints).\n",
+    "truncated": false
+  }
+]

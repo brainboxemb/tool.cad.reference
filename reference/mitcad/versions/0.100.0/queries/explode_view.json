@@ -1,0 +1,18 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "name": "Explode1",
+      "query": "explode_view",
+      "time": 1.5
+    },
+    "path": "Exploded views > Explode view commands and queries",
+    "permitted": true,
+    "purpose": "Gives an exploded view at a time of its animation: how far each step has gone and on request where the bodies are.",
+    "query": "explode_view",
+    "section": "Explode view commands and queries",
+    "sections": [],
+    "text": "Exploded views > Explode view commands and queries\n\n| Query | Fields | Result |\n|---|---|---|\n| `explode_view` | `name`, `time` (seconds into its animation; every step done when left out), `placements` (also where the bodies are in the design) | `name`, `component`, `seconds`, `time`; `steps`: each with `fraction` (how far it has gone at the time), `distance` (mm), `direction`, `angle` (radians) and `angle_degrees`, `axis` (`point`, `direction`), `translation`, and `offsets` (each part it moves with the step's motion as a 4 x 4 `transform`); `parts`: each part the steps move with its whole offset (`translation`, `transform`), in the component's coordinates; `trails` (`step`, the part, `from`, `to`); `warnings`; with `placements`: `placements` (`path` from the root, `transform` in the design) of the occurrences that move, `body_placements` (`path`, `body`, `transform`) of the bodies that move by themselves (the component's own, and single placed ones: theirs goes before their occurrence's entry in `placements`), and `design_trails` (`[from, to]` in the design), at each placement of the component |\n\n### Exploded views > Explode view commands and queries\n\n- **A step that cannot be worked out:** a step whose value or geometry\n  cannot be read, or whose parts are all gone, moves nothing, and the\n  `explode_view` query says why in its `warnings` (`Explode1, Step 2: its\n  direction cannot be found (…)`).\n\n### Exploded views > Explode views and edits of the design\n\n- **Deleted occurrences.** An occurrence (or a component) deleted leaves\n  the views' steps in the undo step that deletes it, and the command's\n  result says so in words among its `warnings`: `Lid:1 was removed: the\n  explode view Explode1 no longer moves it`; a view of a deleted\n  component goes with it (`the explode view Explode1 was removed with its\n  component`). Undo puts them back. A step whose direction or axis is\n  taken from geometry of the deleted occurrence (or of one that leaves the\n  view's component, below) stays: it no longer moves along it or turns\n  about it, and `explode_view` says that its geometry is gone, also after\n  the design is saved and opened again.\n",
+    "truncated": false
+  }
+]

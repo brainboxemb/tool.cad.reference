@@ -1,0 +1,20 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "averaging": "unaveraged",
+      "element": 12,
+      "quantity": "von_mises",
+      "query": "simulation_element",
+      "study": "Static1"
+    },
+    "path": "Simulation: averaged, unaveraged and one element's nodes",
+    "permitted": true,
+    "purpose": "Gives the nodes of one element of a solved study's picture, numbered by simulation_field's elements: their places and their Von Mises stress, equivalent strain, displacement and shown quantity, averaged at the nodes or that element's own.",
+    "query": "simulation_element",
+    "section": "Simulation: averaged, unaveraged and one element's nodes",
+    "sections": [],
+    "text": "## Simulation: averaged, unaveraged and one element's nodes\n\nA solve keeps each element's own stress and strain at its ten nodes. Several\nelements meet at a node, and there they disagree by as much as the mesh is too\ncoarse for the stress. `simulation_field` and `simulation_path_curve` take\n`averaging`:\n\n- `averaged` (the default): at each node the mean of the tensors of the body's\n  elements there, from which the shown quantity is worked out.\n- `unaveraged`: each element's own. In `points` an element has a vertex of its\n  own at each of its nodes, so that `values` may jump from one triangle to the\n  next. `min`, `max`, `min_at`, `max_at`, `hidden`, `probes`, `iso` and the\n  `section`'s cut face are of the same values. `hidden` also tells of a value that\n  only an element inside has at a node of the outside. A probe reads the element\n  it lies in.\n\nBoth are read from the same results: nothing is solved and the results' key\nstays. The answer's `averaging` says which it is; it is null for a quantity with\none value at each node. A displacement is one of those and is given as it is.\nOther such quantities (safety factors, contact results, infill, temperatures, a\nmember's diagram) and the studies without solid elements' stresses, a drop\nstudy among them, refuse `unaveraged`: `Static1 has nothing unaveraged of this\nquantity: …`. Beams and shells keep one value at each point of their surface and\nhave it either way.\n\nWith `\"elements\": true` the answer of a structural study also has `elements`,\nfor each triangle the number of the element it is of, and `results`, the key of\nthe results it was made from (`beside` has its own `results`). A triangle of a\nbeam's or a shell's surface has a number from -1 down. Both are left out for\ntemperatures, a member's diagram and a drop study's bodies after something broke.\n\n**`simulation_element`** `{study, element, results, load_case, quantity,\naveraging, scale, time, so_far}` reads the nodes of one of these elements:\n\n```json\n{\"query\": \"simulation_element\", \"study\": \"Static1\", \"element\": 12, \"quantity\": \"stress_xx\", \"load_case\": \"Service\", \"averaging\": \"unaveraged\"}\n```\n\n- `at` has each node's place and `drawn` where the picture at this `scale` has it,\n  three numbers each (mm).\n- `von_mises` (MPa), `equivalent_strain` and `displacement` (mm) have one number\n  for each node, and `values` the shown `quantity`'s in `unit`. They do not depend\n  on `scale`. With `unaveraged` the stresses and strains are this element's.\n- A beam's or a shell's triangle has its three corners, and `equivalent_strain` is\n  null: their strains are not kept.\n- `results` is the field's: when the study has other results by now, the query is\n  refused, since the numbers may name other elements.\n\nCode: `core/fea/src/surface.rs` (`Averaging`, `Values`, `values_of`, `node_field`,\n`SurfaceField::owners`), `core/fea/src/cut.rs`, `core/fea/src/iso.rs`,\n`core/fea/src/probe.rs` (`read_at`, `values_at_nodes`),\n`core/model-api/src/simulation_element.rs`. Tests:\n`a_probe_reads_the_averages_the_colors_show` (two elements of 100 and 200 MPa)\nand `simulation_averaging_8205_tests` (a solved bar).\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "brief": false,
+    "command": "set_thousands_separator",
+    "path": "Properties > Property value formats",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Turns the design's thousands separator of property values on or off (mitcad#4791): numbers and quantities of 1000 and more are shown with their digits grouped by three (1,234.500 kg; 1.234,500 kg on a drawing with a decimal comma) in Property Sets, title blocks, references and bills of materials. Values being edited and CSV exports stay ungrouped. Saved with the design; one undo step that recomputes nothing, none when nothing changes. Result: decimals, thousands_separator. Its reference: model_reference {\"command\": \"set_thousands_separator\"}.",
+      "examples": [
+        {
+          "cmd": "set_thousands_separator",
+          "on": true
+        },
+        {
+          "cmd": "set_thousands_separator",
+          "on": false
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_thousands_separator"
+        },
+        "on": {
+          "description": "true: grouped; false: as before",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cmd",
+        "on"
+      ],
+      "title": "set_thousands_separator",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Property value formats",
+    "sections": [],
+    "text": "Properties > Property value formats\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_thousands_separator` | `on`: `true` or `false` | `{\"decimals\", \"thousands_separator\"}` as the `physical_decimals` query; undo step `Thousands Separator` (nothing to recompute), none when nothing changes |\n\n### Properties > Property value formats\n\nCode: `core/model/src/document/physical_decimals.rs`\n(`set_thousands_separator`, `ValueStyle`, `value_text`),\n`core/model-api/src/physical_decimals.rs`; `Property::decimals`,\n`takes_own_decimals`, `shown_decimals`, `format_value_fixed`,\n`group_thousands`, `check_own_decimals` in\n`core/model-base/src/properties.rs`; `set_property`, `shown_text`,\n`component_property_text_plain` and `owner_property_text_plain` in\n`core/model/src/document/properties.rs`;\n`core/model-api/src/properties.rs`, `core/model-api/src/libraries.rs`.\nTests: `core/model-tests/drawing/src/physical_decimals_tests.rs` (the\ncommand, its query, undo, the file, the `properties` answer, the title\nblock's worked-out and stored mass, a weighed note, a computed volume\nfield, the exported sheet; area and volume parameters in a title field\nbeside lengths, a parts list's Mass column, both exported),\n`core/model-base/src/properties.rs` (`physical_decimals_tests`, and\n`own_decimals_4791_tests`),\n`core/model-tests/drawing/src/property_formats_4791_tests.rs`. The window:\n[app/COMMANDS.md](../../../../app/COMMANDS-3.md#decimals-of-physical-properties-mitcad3189).\n",
+    "truncated": false
+  }
+]

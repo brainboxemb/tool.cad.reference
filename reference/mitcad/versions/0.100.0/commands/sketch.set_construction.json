@@ -1,0 +1,97 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.set_construction",
+    "path": "Sketch commands > Texts in exported files",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Makes curves construction curves or ordinary ones. Its reference: model_reference {\"command\": \"sketch.set_construction\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.set_construction",
+          "curves": [
+            "c3"
+          ],
+          "sketch": "F1"
+        }
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "sketch"
+          ]
+        },
+        {
+          "required": [
+            "drawing_sketch"
+          ]
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.set_construction"
+        },
+        "construction": {
+          "default": true,
+          "description": "Construction",
+          "type": "boolean"
+        },
+        "curves": {
+          "description": "The curves (c<n>)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "drawing_sketch": {
+          "additionalProperties": false,
+          "description": "In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both",
+          "properties": {
+            "drawing": {
+              "description": "The drawing by uid or name",
+              "type": "string"
+            },
+            "sketch": {
+              "description": "The sketch's number in the view (the add_drawing_sketch result's sketch)",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "view": {
+              "description": "The view's number on the drawing",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "drawing",
+            "view",
+            "sketch"
+          ],
+          "type": "object"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "curves"
+      ],
+      "title": "sketch.set_construction",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Texts in exported files",
+    "sections": [],
+    "text": "Sketch commands > Texts in exported files\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.set_construction` | `curves`, `construction` (default true) | makes the curves construction curves (not in profiles) or ordinary ones |\n\n#### Sketch commands > Sketch offsets > Offset's Maintain Source Construction Mode\n\n- Made again (`sketch.edit_offset`, a source change that makes a result\n  vanish or come back): a result there before and after (the same id) and\n  a corner arc between the same results keep their flag, also one\n  `sketch.set_construction` changed; a result that comes back or is new\n  takes its sources' flag then. A source's flag changed later does not\n  change its results.\n\n#### Sketch commands > Sketch offsets > Offset's Constrain to Source and Geometry Type\n\n- The flag stays through a linked offset made again (`build_again` in\n  `core/sketch/src/offset.rs`: a source change of an exact chain,\n  `sketch.edit_offset`'s distance, `corners`, `flip` and `direction`): a\n  curve made again with its id keeps the flag it had, a new one (a corner\n  arc) gets it when every curve of the offset had it (and otherwise what\n  `keep_construction` gives it, when on). The other side that\n  `sketch.edit_offset` adds to an offset to one side is construction\n  geometry when every curve of the first is, and then leaves the\n  outline's profiles as they were. This also keeps the flag of results\n  set with `sketch.set_construction` after the offset was made. The\n  record has no field of its own for it: the entities' flags are saved.\n",
+    "truncated": false
+  }
+]

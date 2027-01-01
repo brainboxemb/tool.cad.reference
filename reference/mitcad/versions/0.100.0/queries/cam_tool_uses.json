@@ -1,0 +1,17 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "machine": "mill",
+      "query": "cam_tool_uses"
+    },
+    "path": "CAM: posts, machines and tool libraries",
+    "permitted": true,
+    "purpose": "Lists the CAM operations that cut with a machine's tools, with the tool number each uses, and the numbers they use that no tool of the machine has.",
+    "query": "cam_tool_uses",
+    "section": "CAM: posts, machines and tool libraries",
+    "sections": [],
+    "text": "CAM: posts, machines and tool libraries\n\n| Query | Fields | Result |\n|---|---|---|\n| `cam_tool_uses` | `machine` (the design's machine) | `{machine, uses: [{setup, setup_name, operation, name, tool, role (tool, rest_from), has_tool}], missing}`: the operations of the setups on it with the tool numbers they use; `missing` the numbers they use that no tool of the machine has (none for a machine the design does not keep) |\n\n### CAM: posts, machines and tool libraries > CAM: machine and tool libraries\n\nThe CNC Libraries window edits the user's machine library and the project's in\nplace (`cam_library_put`, `cam_library_delete`, `cam_library_tool_put`,\n`cam_library_tool_delete`), and its tool table copies, moves, renumbers and\nedits several tools at once, between machines of a design and of the\nlibraries (`cam_machines_put`, `cam_tools_place`, `cam_tool_uses`), and to\nand from files (`cam_tools_read`, `cam_tools_export`). The standard tool\nlibraries (`cam_tool_libraries`, `cam_tool_library_put` and the rest) hold\ntools by id; a machine's crib holds numbered entries, each naming its\nlibrary tool as its `source` and keeping some fields as its own\n(`cam_crib_add`, `cam_crib_changes`, `cam_crib_update`,\n`cam_crib_back_to_library`, `cam_default_tools`, `cam_crib_groups`,\n`cam_tool_library_from_cribs`); a design's machine follows the crib it came\nfrom (`cam_design_tool_changes`, `cam_design_tool_update`). The other\nfiles of the user's CAM library: posts of your own (`cam/posts/<id>.json`),\nholders (`cam/holders/<id>.json`), fixtures (`cam/fixtures/<name>.mitcad`)\nand the shop's cutting data (`cam/cutting-data.json`, `cam_cutting_data`,\n`cam_cutting_data_put`, read by `cam_cutting_calculate`). The project's\nlibrary has them too: [CNC library items](#cnc-library-items-and-their-places).\n",
+    "truncated": false
+  }
+]

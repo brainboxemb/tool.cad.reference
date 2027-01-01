@@ -1,0 +1,53 @@
+[
+  {
+    "brief": false,
+    "command": "rename_page_folder",
+    "path": "Notebook",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Renames or moves a folder with its pages. Result: changed. Its reference: model_reference {\"command\": \"rename_page_folder\"}.",
+      "examples": [
+        {
+          "cmd": "rename_page_folder",
+          "path": "Tests",
+          "to": "Load tests"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "rename_page_folder"
+        },
+        "component": {
+          "description": "The component whose Notebook it is (C2); left out: the root's",
+          "type": "string"
+        },
+        "path": {
+          "description": "The folder's path (Tests/Loads)",
+          "type": "string"
+        },
+        "to": {
+          "description": "Its new path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "path",
+        "to"
+      ],
+      "title": "rename_page_folder",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Notebook",
+    "sections": [],
+    "text": "Notebook\n\n| Command | Fields | Result |\n|---|---|---|\n| `add_page_folder`, `rename_page_folder`, `delete_page_folder` | `path`, `component`; `to` when renamed | `changed` |",
+    "truncated": false
+  }
+]

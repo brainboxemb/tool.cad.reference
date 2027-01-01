@@ -1,0 +1,49 @@
+[
+  {
+    "brief": false,
+    "command": "delete_simulation_result",
+    "path": "Simulation: parameters and kept results",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Deletes a kept result of a flow study. One undo step. Its reference: model_reference {\"command\": \"delete_simulation_result\"}.",
+      "examples": [
+        {
+          "cmd": "delete_simulation_result",
+          "name": "Propeller1",
+          "result": "Result 1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "delete_simulation_result"
+        },
+        "name": {
+          "description": "The study, such as a propeller, wind turbine, fan, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study, or a static study",
+          "type": "string"
+        },
+        "result": {
+          "description": "The kept result",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "name",
+        "result"
+      ],
+      "title": "delete_simulation_result",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Simulation: parameters and kept results",
+    "sections": [],
+    "text": "Simulation: parameters and kept results\n\n| Command | Fields | Result |\n|---|---|---|\n| `delete_simulation_result` | `name`, `result` | |",
+    "truncated": false
+  }
+]

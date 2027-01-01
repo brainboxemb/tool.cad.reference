@@ -1,0 +1,16 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "query": "notebook_pieces"
+    },
+    "path": "Notebook",
+    "permitted": true,
+    "purpose": "Lists the pieces of all pages and the files, each approved for assistants by itself.",
+    "query": "notebook_pieces",
+    "section": "Notebook",
+    "sections": [],
+    "text": "Notebook\n\n| Query | Fields | Result |\n|---|---|---|\n| `notebook_pieces` | `drawing` (optional: only what this drawing's sheets show) | the `pieces` of every page, and the `files` |\n\n### Project and Design Instructions > AI assistant content: what an assistant may read\n\nInstructions, comments, replies, resolutions, comment images and the\nNotebook's pages and files are text and pictures from whoever wrote the design or the project, and may hold\nindirect prompt injections. MitCad discloses none of it to an assistant\n(external MCP clients, the integrated chat, the headless server) until\nthe user approved that exact content on this computer\n(`core/mcp/src/agent_content.rs`):\n\n- **Checked at delivery**: `mitcad://comments`, the `comments`,\n  `design_instructions` and `agent_instructions` queries,\n  `comment_attachment` (by id), `notebook`, `notebook_page`,\n  `notebook_pieces`, `notebook_search`, `notebook_file`, the pages on a\n  `drawing`, `mitcad://project/instructions`, the\n  chat's attached comments and every subscriber notification follow the\n  approvals as they are when the answer is sent, so an answer asked\n  before a revocation is withheld when it arrives.\n",
+    "truncated": false
+  }
+]

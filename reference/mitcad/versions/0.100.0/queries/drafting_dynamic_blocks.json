@@ -1,0 +1,15 @@
+[
+  {
+    "brief": false,
+    "path": "2D drafting > Dynamic blocks and external references > `drafting_dynamic_blocks`",
+    "permitted": true,
+    "purpose": "Lists a drawing's 2D drafting dynamic blocks: their nodes, the parameters (kind, name, label, value list) and actions MitCad decodes, the visibility states with the entities each shows, and for the block references given the visibility state and each parameter's value.",
+    "query": "drafting_dynamic_blocks",
+    "section": "`drafting_dynamic_blocks`",
+    "sections": [
+      "`drafting_dynamic_blocks`"
+    ],
+    "text": "#### `drafting_dynamic_blocks`\n\n```json\n{\"query\": \"drafting_dynamic_blocks\", \"drawing\": \"D1\", \"references\": [\"2A0\"]}\n```\n\n- `blocks`: each dynamic block (its block record's extension dictionary\n  has `ACAD_ENHANCEDBLOCK`, an `ACAD_EVALUATION_GRAPH`): `block`, `name`\n  (its `AcDbDynamicBlockTrueName`, else the block's), `guid`, `graph`,\n  `read` (false: the nodes known by class only, for a DXF file or a\n  drawing before R2010, whose layout no sample shows), `nodes` (the\n  graph's, in its order: `handle`, `class`, `kind` `parameter`, `action`,\n  `grip` or `other` by the class's ending, `name` (the first string),\n  `strings`, the block's `entities` and the graph's other `nodes` it\n  names), `visibility` (its visibility parameter: `node`, `name`,\n  `label`, `description`, the `entities` it governs and its `states`,\n  each with its `name`, `entities` and `nodes`), `parameters` and\n  `actions` (those decoded: \"Dynamic block\n  values\"), `kept` (the classes whose own data stays as stored, with\n  counts).\n- `references` (in the model space, or `sheet`'s paper space): for each\n  handle given that is a dynamic block's reference, `reference`, `block`\n  (the dynamic block), `name`, `representation` (the anonymous `*U`\n  block it shows it as, tagged `AcDbBlockRepBTag`),\n  `visibility_state` (from its `AcDbBlockRepresentation` records) and\n  `values`.\n\nWhat is read is listed in `core/drafting/README.md` (\"Dynamic blocks\").\nThe query looks at the drawing's objects, never at every entity.\n\n\n### 2D drafting: a long multiline text panned > 2D drafting: a dynamic block's unread parameters\n\nAdds to \"Dynamic block values\":\n`drafting_set_dynamic_value` (and **Dynamic Value**, Grip Edit) naming a\nparameter node the block holds but MitCad does not decode (by its name,\nany case) refuses it by that name instead of as a parameter the block\nhas not, nothing changed: an aligned, linear, angular, radial or\ndiametric constraint parameter as\n`The block's constraints drive “D1” in a form MitCad does not read: it is not set.`,\nany other (a rotation, point, polar or array parameter, a node whose\ndata did not read in its layout) as\n`MitCad does not read the block's parameter “Turn”: it is not set.`\nA name no node has is refused as before\n(`The block has no parameter “Depth”.`). `drafting_dynamic_blocks`\nstill lists such nodes in `nodes` and counts their classes in `kept`.\n",
+    "truncated": false
+  }
+]

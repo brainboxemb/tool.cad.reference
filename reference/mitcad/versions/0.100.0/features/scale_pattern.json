@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"scale_pattern\", \"objects\": {\"type\": \"features\", \"features\": [\"F4\"]},\n \"quantity\": 3, \"scale\": 1.5, \"compute\": \"identical\"}\n{\"type\": \"scale_pattern\", \"objects\": {\"type\": \"bodies\", \"bodies\": [\"F2.b0\"]},\n \"quantity\": 2, \"scale\": 0.5, \"combine\": false}",
+    "feature": "scale_pattern",
+    "path": "Feature definitions > Patterns > scale_pattern",
+    "permitted": true,
+    "section": "scale_pattern",
+    "text": "#### scale_pattern\n\n```json\n{\"type\": \"scale_pattern\", \"objects\": {\"type\": \"features\", \"features\": [\"F4\"]},\n \"quantity\": 3, \"scale\": 1.5, \"compute\": \"identical\"}\n{\"type\": \"scale_pattern\", \"objects\": {\"type\": \"bodies\", \"bodies\": [\"F2.b0\"]},\n \"quantity\": 2, \"scale\": 0.5, \"combine\": false}\n```\n\nCopies scaled where they are: element e of `quantity` is the objects\nscaled by 1 + (scale − 1) · e / (quantity − 1) about the centre of mass\nof the first object (a feature's tool, the first body); element 0 is the\noriginal. Otherwise a [pattern](#patterns) whose elements do not move:\n\n- `objects`: bodies or features; not faces, fillets, chamfers or sheet\n  features.\n- `quantity`, `scale` (a factor; it must be positive).\n- `compute`, `original_bodies`, `combine` and `combine_any` (bodies) and\n  `suppressed_elements` as for patterns; copies of bodies are new bodies\n  `<pattern>.b<k>`, faces `<pattern>:inst<e>(<face>)`.\n- `scale_center`, `scale_about`, `scales` (one run per element by default) and\n  `skipped_copies` as for patterns.\n\nA pattern or mirror of a scale pattern places its scaled copies, so a\nscale pattern and then a rectangular pattern of it give every scaled copy\nat every place. The `scale` of the other patterns and of a mirror scales\nthe copies they make instead of adding scaled ones: each copy (of an\ninner pattern's copies too) about its own centre by its element's (or its\nrun's) factor; `scales` multiply. A scale pattern keeps every copy.\n",
+    "truncated": false
+  }
+]

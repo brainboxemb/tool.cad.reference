@@ -1,0 +1,84 @@
+[
+  {
+    "brief": false,
+    "command": "remove_unused_resources",
+    "path": "Optimize Design: unused resources",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Removes items the design keeps that nothing in it uses, as the unused_resources query lists them, in one undo step (Optimize Design) that recomputes nothing. Each item is checked again: one in use (other than by the items removed with it), an unknown kind or id, or no item at all is refused and nothing is removed. A material takes its hand-set purge volumes with it. Result: removed (kind, id) and bytes, what they added to the design file. Its reference: model_reference {\"command\": \"remove_unused_resources\"}.",
+      "examples": [
+        {
+          "cmd": "remove_unused_resources",
+          "items": [
+            {
+              "id": "oak_copy",
+              "kind": "material"
+            },
+            {
+              "id": "wood_walnut",
+              "kind": "library_texture"
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "remove_unused_resources"
+        },
+        "items": {
+          "description": "The items to remove",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "description": "The item's id as unused_resources lists it (a parameter's or a table's name, a sketch block's number)",
+                "type": "string"
+              },
+              "kind": {
+                "description": "The item's kind",
+                "enum": [
+                  "library_texture",
+                  "appearance",
+                  "material",
+                  "print_profile",
+                  "sketch_block",
+                  "property_type",
+                  "cam_machine",
+                  "cam_post",
+                  "cam_holder",
+                  "table",
+                  "parameter"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "id"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "cmd",
+        "items"
+      ],
+      "title": "remove_unused_resources",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Optimize Design: unused resources",
+    "sections": [],
+    "text": "Optimize Design: unused resources\n\n| Command | Fields | Result |\n|---|---|---|\n| `remove_unused_resources` | `items`: `{\"kind\", \"id\"}` as the query lists them | `removed` (`{\"kind\", \"id\"}` in the kinds' order) and `bytes`, what they added to the file as the query counts it for these items; one undo step `Optimize Design` that recomputes nothing |\n\n### Sketch commands > Sketch blocks\n\n- **Unused blocks:** a block without instances is among what\n  `remove_unused_resources` removes ([its\n  section](app-and-agents.md#optimize-design-unused-resources)).\n\n## Library textures\n\n- Embedding is no undo step: the set arrives in the background after the\n  step that set the look. It goes into every state undo, redo and an open\n  command can bring back, so undo never takes it away, and the design is\n  modified until it is saved (also after an undo back to the state that\n  was saved). Remove Unused Resources takes a set away as its own undo\n  step ([`remove_unused_resources`](app-and-agents.md#optimize-design-unused-resources)).\n\n## Optimize Design: unused resources\n\n```json\n{\"cmd\": \"remove_unused_resources\", \"items\": [{\"kind\": \"material\", \"id\": \"oak_copy\"},\n                                              {\"kind\": \"library_texture\", \"id\": \"wood_walnut\"}]}\n```\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "brief": false,
+    "command": "set_feature_appearance",
+    "path": "Appearances that follow a feature's faces",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Gives features an appearance that follows their faces: the faces each feature makes or changes at the timeline marker (as the feature_faces query lists them) show it, found again after every edit; a face's own appearance still comes first. One undo step. Its reference: model_reference {\"command\": \"set_feature_appearance\"}.",
+      "examples": [
+        {
+          "appearance": "paint_red",
+          "cmd": "set_feature_appearance",
+          "features": [
+            "F4"
+          ]
+        }
+      ],
+      "properties": {
+        "appearance": {
+          "description": "An appearance's id; null or left out: the features' faces no longer follow one (Default)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cmd": {
+          "const": "set_feature_appearance"
+        },
+        "features": {
+          "description": "The features (F7)",
+          "items": {
+            "pattern": "^F(0|[1-9][0-9]*)$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "cmd",
+        "features"
+      ],
+      "title": "set_feature_appearance",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Appearances that follow a feature's faces",
+    "sections": [],
+    "text": "Appearances that follow a feature's faces\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_feature_appearance` | `features` (feature uids), `appearance` (an id, or null: the link goes, Default) | undo step `Set Appearance of Emboss1` / `Set Appearance of 2 Features` / `Clear Appearance of Emboss1` unless nothing changes; a feature that is not there, or with an appearance one without faces at the marker, is refused |\n\n## Discard History\n\n- **Bodies.** Every body the component has at the timeline marker (solid,\n  surface, mesh; hidden ones stay hidden) becomes a body of the new base\n  feature, its id new (`<base>.b<n>`, not `replaces`), with its name,\n  colour, appearance, material, visibility, print orientation (a piece of\n  a split for the print bed: the one it took from the body that was split,\n  as a direction), per-face appearances\n  (renamed to the base feature's faces) and stored properties\n  (`set_property` on the body: written as the new body's,\n  the old body's entry removed; with Flatten every placement's new body\n  gets the placed body's properties, and a compound body of several the\n  first body's value where they hold the same set and key). The faces an\n  appearance that follows a removed feature's faces paints\n  (`set_feature_appearance`) get that appearance as per-face appearances\n  of the new body, so they look the same; the link goes with its feature,\n  and undo brings it back. A body of a\n  base feature that no\n  later feature changed (`body_last_features` is that base feature) keeps\n  its base feature as it is (`kept_bodies`): an imported mesh is not\n  copied. The base feature goes where the component's first removed\n  feature was, or the feature that made the component (Flatten: or one that\n  goes with it), before the marker.\n\n## Convert to Features\n\nA saved [Display State](app-and-agents.md#display-states) keeps the light bulbs and the\nisolation of the part's bodies for the bodies that took their place, and a\nbody's place in a construction set is that of the body it became. An\nappearance given to the part's feature\n([`set_feature_appearance`](app-and-agents.md#appearances-that-follow-a-features-faces))\ngoes to each new feature that makes or changes faces, before any the source\ngave them, so the faces it painted show it still. The part's feature in a\nselection set becomes the feature of its first body, as a comment on it does\n(`convert_keeps_6311_tests.rs` in `core.model.links`).\n\n### Component libraries > Materials of inserted components\n\nA component inserted with `insert_component`, from a library (`library`)\nor a file (`path`), linked or as a copy, has the materials and\nappearances its source design gives its bodies, so that its masses,\nparts list and looks are those of the source:\n\n- **Painted faces:** a face that shows another appearance than its body in\n  the source design shows it in the linked body too, when the\n  link is made and when it is read again, also in a design linked with its\n  components: one of its own (`set_face_appearance`), that of a feature\n  whose face it is (`set_feature_appearance`), or the look it keeps of the\n  body it came from (`keep_appearances` of a Combine and other features).\n  Each such face is found on the body's shape\n  there; it is the linked face `<feature>:import(<n>)` at the\n  same place among the body's faces (`n`: the body's first face plus that\n  place). The appearance comes as a body's does, and the base body's entry\n  records it (`face_appearances`: appearance ids by `n`, written as text,\n  `{\"2\": \"blue\"}`). When the link is read again, a face whose appearance\n  is still the one its source gave (or that has none where the source\n  gave none) takes the new one, or loses it when the source's face shows\n  its body's look again; a face painted on the linked body by hand\n  (`set_face_appearance`) or bound to an expression keeps its own. The\n  other faces show the body's appearance. A component linked with options\n  (a derived part) brings them by the same rules: its part names each face\n  of the source's bodies `<part>:part(<name>)` after the name the face has\n  there, so each painted face found is the part's face\n  `<part>:part(<name>)`; a square end's face of a part cut to length (its\n  library's `build` names the length's parameter) is the part's end face\n  `<part>:end_a` or `<part>:end_b`, as the part names it. The link's\n  `given` records them per body (`faces`: appearance ids by the part's\n  face name).\n\n### Appearances > Appearances of faces\n\n- The wall of a hole that an ordinary feature cut into a sheet has two names\n  ([Names after a sketch\n  change](core.md#names-after-a-sketch-change)). Its\n  appearance is kept by the cut's own, `F5:side(c1)`, whichever name\n  `set_face_appearance` is given, so `face` can differ from the name given;\n  `faces` has the name the wall has at the marker. The appearance stays when\n  a Sheet Cut comes, is suppressed or is deleted, and either name changes or\n  clears it. The filament material, the print appearance, the print bed\n  face, support regions and an appearance that follows the cut's faces\n  (`set_feature_appearance`) find the wall the same way.\n\n## Appearances that follow a feature's faces\n\n```json\n{\"cmd\": \"set_feature_appearance\", \"features\": [\"F4\"], \"appearance\": \"paint_red\"}\n{\"query\": \"feature_faces\", \"uid\": \"F4\"}\n{\"cmd\": \"set_feature_appearance\", \"features\": [\"F4\"], \"appearance\": null}\n```\n",
+    "truncated": false
+  }
+]

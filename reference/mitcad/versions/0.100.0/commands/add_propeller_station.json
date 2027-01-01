@@ -1,0 +1,66 @@
+[
+  {
+    "brief": false,
+    "command": "add_propeller_station",
+    "path": "Propeller: a hub and equal blades > Station commands",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Puts a station into a Propeller's blade, in its place from the hub outward, as one undo step; the other stations keep their ids and parameters. What the station leaves out of section and blade_angle is what the blade has at its radius (the chord there, with the kind and the profile of the nearest station, and with the section its sweep and lean), or with like what that station has, as values of its own. Result: station (its id), index, parameters. Its reference: model_reference {\"command\": \"add_propeller_station\"}.",
+      "examples": [
+        {
+          "cmd": "add_propeller_station",
+          "station": {
+            "name": "Outer",
+            "radius_ratio": "75 %"
+          },
+          "uid": "F1"
+        },
+        {
+          "cmd": "add_propeller_station",
+          "like": "s3",
+          "station": {
+            "radius": "100 mm"
+          },
+          "uid": "F1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "add_propeller_station"
+        },
+        "like": {
+          "description": "The id of a station to copy: a duplicate at the new radius",
+          "type": "string"
+        },
+        "station": {
+          "additionalProperties": true,
+          "description": "The station as the definition lists it: radius (mm from the axis) or radius_ratio (of the outer radius), and optionally id, name, section, blade_angle, sweep and lean",
+          "type": "object"
+        },
+        "uid": {
+          "description": "The Propeller feature (F1)",
+          "pattern": "^F[0-9]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "uid",
+        "station"
+      ],
+      "title": "add_propeller_station",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Station commands",
+    "sections": [],
+    "text": "Propeller: a hub and equal blades > Station commands\n\n| Command | Fields | Result |\n|---|---|---|\n| `add_propeller_station` | `station` as in the definition; what it leaves out of `section` (with its `sweep` and `lean`) and `blade_angle` is what the blade has at its radius, or what the station `like` has, as values of its own | `station` (its id), `index`, `parameters` |\n\n### Propeller: a hub and equal blades > Station commands\n\n```json\n{\"cmd\": \"add_propeller_station\", \"uid\": \"F1\", \"station\": {\"radius_ratio\": \"70 %\", \"name\": \"Outer\"}}\n{\"cmd\": \"add_propeller_station\", \"uid\": \"F1\", \"station\": {\"radius\": \"90 mm\"}, \"like\": \"s4\"}\n{\"cmd\": \"edit_propeller_station\", \"uid\": \"F1\", \"station\": \"s4\", \"changes\": {\"section\": {\"chord\": \"36 mm\"}}}\n{\"cmd\": \"remove_propeller_stations\", \"uid\": \"F1\", \"stations\": [\"s7\"]}\n```\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "brief": false,
+    "path": "Section Analysis > section_plane",
+    "permitted": true,
+    "purpose": "Gives what `section` gives for a section plane that may be tilted about an axis, and also that axis.",
+    "query": "section_plane",
+    "section": "section_plane",
+    "sections": [
+      "section_plane"
+    ],
+    "text": "Section Analysis > section_plane\n\n| Query | Fields | Result |\n|---|---|---|\n| `section_plane` | `plane`, `occurrence`, `offset`, `flip`, `angle`, `axis`, `axis_occurrence` (as a section analysis; the optional ones with its defaults) | the plane of that definition without adding an analysis: design-space `origin`, `normal`, and the resolved `occurrence`; with an axis also `axis` (`{\"origin\", \"direction\"}` in design coordinates) and the resolved `axis_occurrence`; for a pick the picked axis as `axis` (without `axis_occurrence`) |\n\n### Section Analysis > section_plane\n\n```json\n{\"query\": \"section_plane\", \"plane\": \"F5\", \"occurrence\": \"O1/O3\", \"offset\": -5, \"flip\": false}\n```\n\n### Section Analysis > A section through a pick\n\nFor the first two the axis points along its largest component (as an\n[axis reference](core.md#references-to-geometry)) and the plane's turn about it\nstarts at the first of the origin planes XY, XZ and YZ (of the\nreference's component) whose normal is at least 45 degrees from the\naxis: that normal, made square to the axis, is the plane's. For an axis\nalong a model axis this is the first origin plane that contains it (XZ\nfor a hole along Z, XY for one along X or Y); it never depends on the\nview. `angle` then turns the plane about that axis without an `axis`\nfield (an `axis`, when given, is used instead); `offset` and `flip` work\nas for any plane. A straight edge's plane needs an `axis` for an angle,\nas a plane does. The `section_plane` query returns the picked axis as\n`axis` (without `axis_occurrence`), so that a panel can draw the Angle's\nring about it. A face that is neither planar nor round about an axis, or\nan edge that is neither straight nor circular, is refused; an analysis\nwhose face or edge is gone at the marker gets the `analyses` query's\n`error`, as a plane that cannot be found.\n\n### Section Analysis > The section query and the shapes\n\nBy default the `section` query and the `section`/`clip` shapes work in\ncomponent-local coordinates. With `world:true`, the `section` query\nresolves its plane in design coordinates and measures each visible\noccurrence separately; entries also include `occurrence` (UID path) and\n`component`. Repeated bodies contribute once per visible occurrence.\nResolve an ambiguous plane reference with `section_plane` first and pass\nits fixed `origin`/`normal` to this query. A section `plane` is a plane\nreference; a section's `area` is integrated as [How volumes and areas are\ncomputed](#how-volumes-and-areas-are-computed) says. `Document::analysis`\nanswers it as text (`mitcad-cli`) or pretty JSON.\n",
+    "truncated": false
+  }
+]

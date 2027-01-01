@@ -1,0 +1,247 @@
+[
+  {
+    "id": "sketch.arc.tangent",
+    "input": {
+      "$defs": {
+        "ArcDirection": {
+          "description": "How `sketch.arc.tangent`'s arc leaves the curve it starts on.",
+          "oneOf": [
+            {
+              "const": "tangent",
+              "description": "Straight on, held by a tangent constraint.",
+              "type": "string"
+            },
+            {
+              "const": "left",
+              "description": "Square to the line, a quarter turn to its left, held by a perpendicular constraint.",
+              "type": "string"
+            },
+            {
+              "const": "right",
+              "description": "Square to the line, a quarter turn to its right, held by a perpendicular constraint.",
+              "type": "string"
+            }
+          ]
+        },
+        "ArcEnd": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point2"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "Where the arc ends: [x, y] in mm (a new point), or an existing point's id such as \"l2.start\" (the arc ends on that point)."
+        },
+        "LengthExpr": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+              "type": "string"
+            }
+          ],
+          "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+        },
+        "Point2": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+        },
+        "SketchPoint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point2"
+            },
+            {
+              "description": "[x, y] where a coordinate may be an expression over the design's parameters and the sketch's other points (\"p1.x\"), such as [\"w / 2\", 5]: a point that follows the parameters and is fixed; text naming no parameter, such as \"5\", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point.",
+              "items": {
+                "$ref": "#/$defs/LengthExpr"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "description": "An existing point's id such as \"l1.end\" or \"p3\", or a snap such as \"mid:l1\".",
+              "type": "string"
+            },
+            {
+              "description": "An existing point by id.",
+              "properties": {
+                "ref": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ref"
+              ],
+              "type": "object"
+            },
+            {
+              "description": "A point by place.",
+              "properties": {
+                "at": {
+                  "$ref": "#/$defs/Point2"
+                }
+              },
+              "required": [
+                "at"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A sketch point: [x, y] in mm (a coordinate may be an expression over the design's parameters or over another point's coordinate, \"p1.x\"), an existing point's id such as \"l1.end\", or {ref} or {at}."
+        },
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Draw an arc that leaves the end of a line, arc or spline tangent to it, and ends at `end`,\nheld by a tangent constraint; or, from a line, square to it, held by a perpendicular one.",
+      "properties": {
+        "curve": {
+          "default": null,
+          "description": "The curve to be tangent (or square) to. Default: the first drawn curve that ends at `start`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArcDirection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How the arc leaves that curve, as the curve runs into `start`: `tangent`, straight on, or\n`left` or `right`, square to it (from a line only). Default: tangent."
+        },
+        "end": {
+          "$ref": "#/$defs/ArcEnd",
+          "description": "Where it ends."
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch (default: the one being edited)."
+        },
+        "start": {
+          "$ref": "#/$defs/SketchPoint",
+          "description": "Where the arc starts: the end point of a drawn line, arc or spline, by id (`l1.end`)."
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "ArcTangentParams",
+      "type": "object"
+    },
+    "label": "Tangent Arc",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What the creation commands return: what they made and the sketch's solve.",
+      "properties": {
+        "constraints": {
+          "description": "The ids of the constraints made.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "created": {
+          "description": "What it added: `{points, curves, constraints, dimensions}`."
+        },
+        "curves": {
+          "description": "The ids of the curves made.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "description": "The sketch's solve: `{solved, dof}`."
+        }
+      },
+      "required": [
+        "curves",
+        "constraints",
+        "sketch"
+      ],
+      "title": "DrawResult",
+      "type": "object"
+    },
+    "params": "start: end point of a line or arc (\"l1.end\"), end: [x,y] or an existing point's id (\"l2.start\": the arc ends on that point); curve?: the curve to be tangent to (default: the one ending at start), direction?: tangent (default) | left | right: how the arc leaves that curve; left and right start square to a line, a quarter turn to its left or right as it runs into start, held by a perpendicular constraint; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap (\"mid:<line>\", \"on:<curve>:x,y\", \"x:<a>+<b>:x,y\", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete\u2026)",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

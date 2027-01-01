@@ -1,0 +1,71 @@
+[
+  {
+    "brief": false,
+    "command": "build_mount_setup",
+    "path": "Mount Component",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Gives a component of the design its mount setup for Mount Component: the flat face it lies on and its mount holes, picked on its bodies, stored as mount:<name> joint origins of the component (a face frame, and hole frames with their diameters). One undo step. Result: component, face (feature, name), holes (feature, name, diameter). Refusals in words: no bodies or only meshes, a face that is not flat, a hole not square to the face, a hole picked twice, a face name in use. The build_mount_holes query lists the face's holes. model_reference {\"section\": \"Mount Component\"}. Its reference: model_reference {\"command\": \"build_mount_setup\"}.",
+      "examples": [
+        {
+          "cmd": "build_mount_setup",
+          "component": "Bracket",
+          "face": {
+            "body": "F2.b0",
+            "face": "F2:bottom"
+          },
+          "holes": [
+            {
+              "body": "F2.b0",
+              "face": "F3:side1"
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "build_mount_setup"
+        },
+        "component": {
+          "description": "The component (uid or name)",
+          "type": "string"
+        },
+        "face": {
+          "description": "The flat face it lies on: {\"body\", \"face\"} of one of its bodies",
+          "type": "object"
+        },
+        "holes": {
+          "description": "Its mount holes on that face: each a round edge (its rim, {\"body\", \"edge\"}) or a hole's face ({\"body\", \"face\"})",
+          "items": {
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "name": {
+          "description": "The face frame's name; left out: base (the holes are hole_1, hole_2, ...)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "component",
+        "face",
+        "holes"
+      ],
+      "title": "build_mount_setup",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Mount Component",
+    "sections": [],
+    "text": "Mount Component\n\n| Command | Fields | Result |\n|---|---|---|\n| `build_mount_setup` | `component` (uid or name; the root by its name or `C0`), `face` (a flat face of its bodies), `holes` (round edges, hole faces or slots), `name` (the face frame's; `base` when left out) | `{component, face: {feature, name}, holes: [{feature, name, diameter}]}`; one undo step `Mount Setup of <name>` ([Mount setup](#mount-setup)) |\n\n## Mount Component\n\n| Query | Fields | Result |\n|---|---|---|\n| `build_mount_holes` | `component`, `face` (optional), `like` (optional, a hole pick) | `holes`: the round hole faces of the face whose axes cross it square and open on it, each once, with `centre` (the component's coordinates), `world` (where the component is first placed), `diameter`, `edge` (the rim on the face) and `face`; a slot once with `slot: true`, `face` one of its walls and no `edge`; with `like`, those of its diameter (within 0.01 mm): picking one hole offers all holes of its size. `count`; `setup` (whether the component has its mount setup: a face frame and a hole frame with a diameter); without `face` only `setup`, with no holes |\n| `build_mount_preview` | `build_mount`'s fields; `setup` (`{face, holes}`: the picks `build_mount_setup` would take, for a component without its setup) | what `build_mount` would do, nothing changed: `component`, `name`, `target` and `target_name` (the component it goes on), `profile`, `side`, `from` and `offset` (null on a flat face), `on_face`, `holes_in`, `holes_in_assembly`, `holes_note`, `blocked` ([Mount Component on a flat face](#mount-component-on-a-flat-face)), `face`, `from_ends` (`{a, b}`: where the profile's end A and end B are), `lift`, `placement` (`origin`, `x`, `y`, `z` in the design), `holes` (each `frame`, `diameter`, `kind`, `size`, `drill`, `thread`, `depth`, `over_slot`, `at`, `screw_length`, `crossings`, `hardware`, `rivet_nut`, `existing`, `fit`), `warnings`; `moved` and `occurrence` for a component in the design; `copies` with `repeat` ([The preview](#the-preview)) |\n| `build_mounts` | none | `mounts`: each mounted component with `component`, `name`, `occurrence`, `joint`, `adds`, `features`, `mount`, `out_of_date`, `message`, `hardware`, `set`, `operation`, `operation_kind`, `breaks_spacing`, `setup`, `component_features`, `copied`; `count` ([The mounts listed](#the-mounts-listed)) |\n\n### Mount Component > Mount setup\n\n`build_mount_setup` gives a component its mount face and holes, in the\nformat of [Mount frames](#mount-frames): a `face` mount frame and `hole`\nmount frames with their `diameter` (`mount:<name>` joint origins):\n\n```json\n{\"cmd\": \"build_mount_setup\", \"component\": \"Bracket\",\n \"face\": {\"body\": \"F3.b0\", \"face\": \"F3:bottom\"},\n \"holes\": [{\"body\": \"F3.b0\", \"edge\": \"E{...|...}\"}, {\"body\": \"F3.b0\", \"face\": \"F7:side(...)\"}],\n \"name\": \"base\"}\n```\n\n- `face` is a flat face of the component's bodies (of a STEP assembly's\n  too: each frame goes into the component whose body it is on); `holes`\n  round edges (a rim) or hole faces (STEP B-spline cylinders count), each\n  square to the face. A hole frame lies where the hole's axis meets the\n  face, on the rim there when one is (else on a fixed frame), its z out of\n  the component through the face as the face frame's; `name` (`base`\n  when left out) names the face frame, the holes are `hole_1`, `hole_2`,\n  ...\n\n- **A slot is one hole.** `build_mount_setup` and `build_mount_holes` take\n  a slot (an oblong hole: two half round walls of the same radius joined\n  by two straight edges on the face) by any of its edges, its arcs or its\n  straight edges, or by either half round wall. It is one hole at the\n  slot's centre (halfway between its arcs' centres), its width as its\n  `diameter`; the edges of one slot picked together count once (a slot\n  is not \"a mount hole picked twice\"). A straight edge that is no slot's\n  is refused as a hole that is not round.\n\n- **Hidden frames.** The joint origins `build_mount_setup` makes and the\n  construction points `build_mount` adds for the profile's holes are\n  hidden as they are made (their light bulbs off, as `set_visibility`);\n  points a mount reuses keep their setting.\n\n- Refused in words, with nothing changed: a component without bodies or\n  with meshes only (`... needs a model with a solid to be mounted: a STEP,\n  IGES or BRep file or a MitCad design; a mesh (STL, OBJ, glTF, 3MF) has\n  no faces and holes to mount by`), a face that is not flat (`the mount\n  face is flat; …`), and a round face with its own message (`the face\n  picked is round: a component picked by a round face is mounted as a\n  shaft into a hole, without a mount setup; click the hole to put it in`),\n  a pick off the component, a hole not square to the face, no\n  hole, a hole twice, a face name its frames use already.\n\n### Mount Component > The preview\n\n- **A component without its setup.** It takes `setup: {face, holes}`, the\n  picks `build_mount_setup` would take, for a component that has no mount\n  setup yet: the preview reads them as that setup, together with the\n  mount frames the component has, as the mount will once the setup is made.\n  A component that has its setup ignores it.\n\n### Mount Component > The mounts listed\n\n`build_mounts` lists each mounted component with:\n\n- `setup`: the mounted component's mount setup frames (its\n  `mount:<frame>` joint origins, `build_mount_setup`'s or carried by a\n  copy, in the component or a component placed in it, `F12`); a setup is\n  listed in one mount only, the component's earliest in the timeline (a\n  setup several mounts share is in the first's), and a setup with no\n  mount is in no list;\n\n### Mount Component > Replacing Build and mounted parts\n\n- **A replacement without a mount setup** is refused in words (`<name>\n  has no mount setup: pick the face it lies on and its mount holes, then\n  replace again`), with nothing changed: the old component stays, unless\n  `replace_component` takes `mount_setup`:\n  - `\"later\"`: the replacement takes the Build record (and keeps the\n    joint, points and holes as Replace left them), with the warning\n    `<name> has no mount setup yet: ...`; the answer has\n    `mount_setup_needed: true`. `build_mount_edit` on it once it has a\n    setup mounts it again (the same points and holes, new diameters).\n  - `{\"face\": ..., \"holes\": [...], \"name\": ...}`: picks on the\n    replacement's bodies, as `build_mount_setup`'s; the setup is made on\n    it in the same undo step and it is mounted again at once.\n  - A replacement that has a setup ignores `mount_setup`. A replacement\n    of the design (`with`) gets the picks' setup before Replace moves the\n    mount after it; with `\"later\"` the mount moves after it without a\n    setup.\n\n## Mount Component: a shaft into a hole\n\nThe record: the component's Build record (role `mounted`) keeps the joint\nand no `adds`, its `mount` the fields with `kind` `shaft`\n(`build_mounts`' `mount.kind`). `build_mounts` lists it, the timeline's\nmount cell holds its joint, `build_mount_dissolve` and `build_mount_remove`\ntake it as any mount, also in an operation of several, where a shaft\nmounted again stays. `build_mount_edit` (and Build's edit of a mounted\ncomponent) mounts it again with the fields given over its record's\n(`hole`, `flip`; a profile mount's field is refused in words: `a shaft\nmount is changed by its shaft, hole, depth, joint, angle, flip and\nclearance`). A repeat or a pattern of a shaft mount is refused in words.\nReplace Component of a shaft-mounted component needs no mount setup\n([Replacing Build and mounted\nparts](#replacing-build-and-mounted-parts)).\n`build_mount_setup` refuses a round face, pointing here ([Mount\nsetup](#mount-setup)).\n",
+    "truncated": false
+  }
+]

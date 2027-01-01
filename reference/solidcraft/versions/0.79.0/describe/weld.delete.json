@@ -1,0 +1,75 @@
+[
+  {
+    "id": "weld.delete",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Remove one saved weld graphic.",
+      "properties": {
+        "id": {
+          "description": "Weld identity returned by weld.create.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "ids": {
+          "default": [],
+          "description": "Several welds removed in one undo step (the Welds folder's picked rows), with `id` if given.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "title": "WeldDeleteParams",
+      "type": "object"
+    },
+    "label": "Delete Weld",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "Identity of the removed graphic.",
+      "properties": {
+        "all": {
+          "description": "Every weld removed, when there were several.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "deleted": {
+          "description": "The first weld removed.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "deleted"
+      ],
+      "title": "WeldDeleted",
+      "type": "object"
+    },
+    "params": "id?: weld graphic identity; ids?: several, removed in one undo step \u2192 deleted (the first), all? (when several)",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

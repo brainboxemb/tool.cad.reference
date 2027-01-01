@@ -1,0 +1,95 @@
+[
+  {
+    "brief": false,
+    "command": "sketch3d.trim",
+    "path": "3D sketch commands > Editing 3D sketches",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Removes a piece of a curve up to where the sketch's other curves cross it in space or points lie on it on either side; a curve nothing cuts is deleted. The first piece left keeps the curve's id, so features that use it keep working. Give curve and at, or pieces. Result: trimmed [{pieces, ends}] per pick. Its reference: model_reference {\"command\": \"sketch3d.trim\"}.",
+      "examples": [
+        {
+          "at": [
+            10,
+            0,
+            5
+          ],
+          "cmd": "sketch3d.trim",
+          "curve": "c3",
+          "sketch": "F1"
+        }
+      ],
+      "properties": {
+        "at": {
+          "description": "A place on or near the piece to remove: [x, y, z] in the sketch's frame (numbers only)",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "cmd": {
+          "const": "sketch3d.trim"
+        },
+        "curve": {
+          "description": "c<n>: a line, arc, circle, ellipse or spline of the sketch",
+          "type": "string"
+        },
+        "pieces": {
+          "description": "Several pieces in one undo step, one after another",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "at": {
+                "description": "A place on or near the piece to remove: [x, y, z] in the sketch's frame (numbers only)",
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "curve": {
+                "description": "c<n>",
+                "type": "string"
+              }
+            },
+            "required": [
+              "curve",
+              "at"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "preview": {
+          "default": false,
+          "description": "Only the pieces that would go, as paths of points; nothing changes",
+          "type": "boolean"
+        },
+        "sketch": {
+          "description": "The 3D sketch (its uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch"
+      ],
+      "title": "sketch3d.trim",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Editing 3D sketches",
+    "sections": [],
+    "text": "3D sketch commands > Editing 3D sketches\n\n| Command | Fields | Result |\n|---|---|---|\n| `sketch3d.trim` | `sketch`; `curve` and `at` ([x, y, z], a place on or near the piece), or `pieces` [{`curve`, `at`}]; `preview` | removes each piece up to the nearest cuts on either side, one undo step `Trim in 3DSketch1`: [Editing curves in a 3D sketch](#editing-curves-in-a-3d-sketch) |\n\n## Editing curves in a 3D sketch\n\n`sketch3d.trim`, `sketch3d.extend`, `sketch3d.break` and `sketch3d.offset`\nedit the lines, arcs, circles, ellipses, elliptical arcs and splines of a 3D\nsketch as `sketch.trim`, `sketch.extend`, `sketch.break` and `sketch.offset`\nedit a planar one's. Each is one undo step. A refusal says why in words and\nchanges nothing. Coordinates are the sketch's own, in millimetres.\n\n```\n{\"cmd\": \"sketch3d.trim\", \"sketch\": \"F2\", \"curve\": \"c8\", \"at\": [50, 0, 40]}\n→ {\"trimmed\": [{\"pieces\": [\"c8\"], \"ends\": [\"p26\"]}], \"entities\": [...], \"status\": {...}, ...}\n{\"cmd\": \"sketch3d.trim\", \"sketch\": \"F2\", \"pieces\": [\n   {\"curve\": \"c8\", \"at\": [50, 0, 40]}, {\"curve\": \"c3\", \"at\": [5, 0, 0]}]}\n{\"cmd\": \"sketch3d.extend\", \"sketch\": \"F2\", \"curve\": \"c14\", \"at\": [0, 50, 20], \"to\": {\"construction\": \"F1\"}}\n→ {\"extended\": \"c14\", \"end\": \"p13\", ...}\n{\"cmd\": \"sketch3d.break\", \"sketch\": \"F2\", \"curve\": \"c14\", \"at\": [0, 50, 10], \"mode\": \"point\"}\n→ {\"pieces\": [\"c14\", \"c31\"], \"ends\": [\"p30\"], ...}\n{\"cmd\": \"sketch3d.offset\", \"sketch\": \"F2\", \"curves\": [\"c20\", \"c22\"], \"distance\": 5, \"toward\": [115, -8, 0]}\n→ {\"made\": [\"c35\", \"c37\"], \"normal\": [0, 0, 1], ...}\n{\"cmd\": \"sketch3d.trim\", \"sketch\": \"F2\", \"curve\": \"c8\", \"at\": [50, 0, 40], \"preview\": true}\n→ {\"paths\": [[[30, 0, 40], [60, 0, 40]]]}\n```\n",
+    "truncated": false
+  }
+]
