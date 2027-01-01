@@ -1,0 +1,94 @@
+[
+  {
+    "id": "sketch.snap.hold",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "`sketch.snap.next`, `sketch.snap.previous` and `sketch.snap.hold` take no parameters.",
+      "title": "SnapStepParams",
+      "type": "object"
+    },
+    "label": "Hold Snap",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.snap.next`, `sketch.snap.previous` and `sketch.snap.hold` return. The window moves the snap of the\npoint being placed `step` places along what lies near the cursor; the design is not changed\nand nothing is added to undo.",
+      "properties": {
+        "created": {
+          "description": "What the command added to its sketch: the ids the sketch has now and did not before.",
+          "properties": {
+            "constraints": {
+              "description": "Constraint ids, dimensions not among them.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "curves": {
+              "description": "Curve ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "dimensions": {
+              "description": "Dimension ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "points": {
+              "description": "Point ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "wires": {
+              "description": "The ids of 3D curves, when the command made any.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "points",
+            "curves",
+            "constraints",
+            "dimensions"
+          ],
+          "type": "object"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "step": {
+          "description": "1: the next element, further from the cursor; -1: the one before; 0: the one it is on.",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "step"
+      ],
+      "title": "SnapStep",
+      "type": "object"
+    },
+    "params": "no parameters \u2192 step: 0; while a sketch tool places a point, the window holds the snap it has taken, as sketch.snap.next holds the next one. Its key holds it only while it is down. Never edits the design",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

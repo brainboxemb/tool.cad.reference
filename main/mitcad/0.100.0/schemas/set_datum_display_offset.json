@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Moves a construction plane's drawing within its plane; only the drawing changes. It keeps the shift when what the plane is made from moves. Its reference: model_reference {\"command\": \"set_datum_display_offset\"}.",
+  "examples": [
+    {
+      "cmd": "set_datum_display_offset",
+      "offset": [
+        40,
+        -10
+      ],
+      "uid": "F3"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "set_datum_display_offset"
+    },
+    "offset": {
+      "description": "mm along the plane's x and y axes from where it is fitted; null or left out: back there",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "uid": {
+      "description": "The construction plane",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "uid"
+  ],
+  "title": "set_datum_display_offset",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

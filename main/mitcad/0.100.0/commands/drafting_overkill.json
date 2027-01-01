@@ -1,0 +1,99 @@
+[
+  {
+    "brief": false,
+    "command": "drafting_overkill",
+    "path": "2D drafting > Purge, audit and overkill > `drafting_overkill`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Removes duplicates among entities of a drawing's model space, or with sheet a sheet's paper space, as one undo step: entities agreeing within tolerance and in their properties (those ignored aside), the first in draw order staying; collinear lines and arcs of one circle within another erased, overlapping ones combined (overlaps), meeting ones too (end_to_end). Bound entities stay. Result: drawing, duplicates, combined, changed, message. Its reference: model_reference {\"command\": \"drafting_overkill\"}.",
+      "examples": [
+        {
+          "cmd": "drafting_overkill",
+          "drawing": "D1"
+        },
+        {
+          "cmd": "drafting_overkill",
+          "drawing": "D1",
+          "end_to_end": true,
+          "handles": [
+            "2A",
+            "2B"
+          ],
+          "ignore": [
+            "layer"
+          ],
+          "sheet": 0,
+          "tolerance": 0.01
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "drafting_overkill"
+        },
+        "drawing": {
+          "description": "The drawing, by id (D1) or name",
+          "type": "string"
+        },
+        "end_to_end": {
+          "description": "Whether lines and arcs meeting end to end are combined; left out, false",
+          "type": "boolean"
+        },
+        "handles": {
+          "description": "The entities to compare; left out, every entity of the space",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "ignore": {
+          "description": "Properties left out of the comparison",
+          "items": {
+            "enum": [
+              "color",
+              "layer",
+              "linetype",
+              "linetype_scale",
+              "lineweight",
+              "transparency",
+              "plot_style"
+            ]
+          },
+          "type": "array"
+        },
+        "overlaps": {
+          "description": "Whether partly overlapping lines and arcs are combined; left out, true",
+          "type": "boolean"
+        },
+        "sheet": {
+          "description": "A sheet (from 0): its paper space; left out, the model space",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tolerance": {
+          "description": "How far numbers may be apart and agree, in the space's unit; left out, 0.000001",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing"
+      ],
+      "title": "drafting_overkill",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`drafting_overkill`",
+    "sections": [
+      "`drafting_overkill`"
+    ],
+    "text": "#### `drafting_overkill`\n\n```json\n{\"cmd\": \"drafting_overkill\", \"drawing\": \"D1\", \"sheet\": 0, \"handles\": [\"2A\", \"2B\"],\n \"tolerance\": 0.01, \"ignore\": [\"layer\"], \"end_to_end\": true}\n```\n\n- Compares the entities given (`handles`; every entity of the space when\n  left out; `sheet` from 0 for a sheet's paper space, else the model\n  space):\n  - duplicates, of one kind and agreeing within `tolerance` (0.000001\n    when left out; a negative one is refused) and in their properties\n    (`ignore`: `color`, `layer`, `linetype`, `linetype_scale`,\n    `lineweight`, `transparency`, `plot_style`), a line drawn the other\n    way round too: the first in draw order stays;\n  - collinear lines and arcs of one circle: one within another is erased;\n    partly overlapping ones are combined (`overlaps`, true when left\n    out), and ones meeting end to end too (`end_to_end`, false when left\n    out); the longest is made to reach over the others; arcs closing the\n    circle become a circle.\n- An entity bound to others (a hatch's boundary, a dimension's measured\n  entity, an entity under a constraint) is never erased or changed: of\n  two duplicates it stays.\n- Answer: `drawing`, `duplicates`, `combined` (erased), `changed`\n  (grown), `message`. Undo label `Overkill in the model space of\n  Drawing1`.\n\nOn the command line: **Purge** asks `Unused entries to purge` (All,\nLayers, Line Types, Text Styles, Dimension Styles, Blocks, Multiline\nStyles, Multileader Styles, Table Styles, Groups, Zero-Length Geometry,\nEmpty Texts; All by Enter, the named kinds), then for table entries\n`Names to purge (* for all)`, several separated by commas; the report:\n`Purged` and a row per kind. **Audit** asks `Fix the defects found?`\n(No by Enter: the check alone); the report: `Defects found` and a row\nper defect found, `1 found`, `1 fixed`. **Overkill** asks `Select\nentities to remove duplicates from`, then `Press Enter to remove the\nduplicates, or change a setting` (Tolerance, Ignore, Overlaps, End to\nEnd; Ignore lists the properties ignored and switches the one picked);\nthe report: `Entities erased`, `Duplicates`, `Overlaps combined`. Purge\nkeeps the layers the sheets' model space views freeze\n(`CommandLine::set_used_outside`).\n\nCode: `core/drafting/src/purge.rs`, `core/drafting/src/audit.rs`,\n`core/drafting/src/overkill.rs`, `core/drafting/src/command/cleanup_cmds.rs`,\n`core/model-api/src/drafting_purge.rs`,\n`core/mcp/src/schemas/drafting_purge.rs`. Tests:\n`core/drafting/src/purge/tests.rs`, `core/drafting/src/audit/tests.rs`,\n`core/drafting/src/overkill/tests.rs`,\n`core/drafting/src/command/cleanup_cmds/tests.rs`,\n`core/model-tests/api/src/drafting_purge_4757_tests.rs`.\n\n",
+    "truncated": false
+  }
+]

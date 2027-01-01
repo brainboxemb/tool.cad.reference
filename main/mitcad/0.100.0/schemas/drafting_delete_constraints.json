@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Deletes constraints of a drawing's 2D drafting (mitcad#4753), one undo step: those named, and every constraint on the entities given; the entities stay. Result: drawing, removed (how many). Its reference: model_reference {\"command\": \"drafting_delete_constraints\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_delete_constraints",
+      "drawing": "D1",
+      "entities": [
+        "2A"
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drafting_delete_constraints"
+    },
+    "constraints": {
+      "description": "Constraints, by handle or name",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "entities": {
+      "description": "Entities whose every constraint goes, by handle",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sheet": {
+      "description": "A sheet (from 0): its paper space; left out, the model space",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing"
+  ],
+  "title": "drafting_delete_constraints",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

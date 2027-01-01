@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Loads line types from the drawing's line type library (mitcad#4743; the ISO set for a metric drawing, the imperial one for inches and feet) by name, in one undo step; one the drawing has already stays. Result: drawing, linetypes (their handles). Its reference: model_reference {\"command\": \"drafting_load_linetype\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_load_linetype",
+      "drawing": "D1",
+      "names": [
+        "HIDDEN"
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drafting_load_linetype"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "names": {
+      "description": "Line type names of the library (drafting_layers lists them)",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "names"
+  ],
+  "title": "drafting_load_linetype",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

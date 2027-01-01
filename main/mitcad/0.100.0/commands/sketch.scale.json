@@ -1,0 +1,152 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.scale",
+    "path": "Sketch commands > Scaling a sketch",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Scales the whole sketch, or selected points, curves and texts (Sketch Scale), once by a factor about a point. With entities: the constraints among them stay, what ties them to the rest stays while it holds and is removed otherwise (counted in notes); nothing else moves. Result: made (the copies, with copy). Its reference: model_reference {\"command\": \"sketch.scale\"}.",
+      "examples": [
+        {
+          "center": "p1",
+          "cmd": "sketch.scale",
+          "factor": 2,
+          "sketch": "F1"
+        },
+        {
+          "center": "p2",
+          "cmd": "sketch.scale",
+          "dimensions": "keep",
+          "entities": [
+            "c3",
+            "c4",
+            "t5"
+          ],
+          "factor": 1.5,
+          "sketch": "F1"
+        },
+        {
+          "angle": 0.5235987755982988,
+          "cmd": "sketch.scale",
+          "entities": [
+            "c3",
+            "c4"
+          ],
+          "factor": 0.75,
+          "sketch": "F1"
+        }
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "sketch"
+          ]
+        },
+        {
+          "required": [
+            "drawing_sketch"
+          ]
+        }
+      ],
+      "properties": {
+        "angle": {
+          "description": "Radians, counter-clockwise: also turns the scaled geometry about the center in the same edit, its horizontal and vertical constraints turned as a rotation turns them (0 when left out)",
+          "type": "number"
+        },
+        "center": {
+          "description": "The center; the sketch origin when left out: an existing point \"p<n>\", or [x, y] in mm (numbers: it is read once and cannot follow parameters)",
+          "oneOf": [
+            {
+              "pattern": "^p[0-9]+$",
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          ]
+        },
+        "cmd": {
+          "const": "sketch.scale"
+        },
+        "copy": {
+          "default": false,
+          "description": "Scales copies; the selection stays",
+          "type": "boolean"
+        },
+        "dimensions": {
+          "default": "scale",
+          "description": "The driving lengths among them (dimensions, offset distances, pattern spacings): multiplied by the factor, or kept and the scaled geometry solved with them",
+          "enum": [
+            "scale",
+            "keep"
+          ],
+          "type": "string"
+        },
+        "drawing_sketch": {
+          "additionalProperties": false,
+          "description": "In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both",
+          "properties": {
+            "drawing": {
+              "description": "The drawing by uid or name",
+              "type": "string"
+            },
+            "sketch": {
+              "description": "The sketch's number in the view (the add_drawing_sketch result's sketch)",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "view": {
+              "description": "The view's number on the drawing",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "drawing",
+            "view",
+            "sketch"
+          ],
+          "type": "object"
+        },
+        "entities": {
+          "description": "The points, curves and texts to scale (p<n>, c<n>, t<n>); the whole sketch when left out",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "factor": {
+          "description": "The factor",
+          "type": "number"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "factor"
+      ],
+      "title": "sketch.scale",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Scaling a sketch",
+    "sections": [],
+    "text": "### Scaling a sketch\n\n`sketch.scale` (`sketch/scale.rs`): `sketch`, `factor` (a\nnumber greater than zero), `center` (a point id or [x, y] of numbers: a\nscale is made once, and a coordinate written as an expression is refused\nin words; the sketch origin when left out). It scales the whole sketch\nabout `center`, one undo step `Scale <sketch>`:\n\n```json\n{\"cmd\": \"sketch.scale\", \"sketch\": \"F1\", \"factor\": 2.5}\n```\n\n- Every point of the sketch's own geometry moves away from or towards\n  `center` by the factor; circles' radii and ellipses' minor radii, the\n  texts' places, heights and line spacings (a QR code's module size) and\n  the places of the dimensions' values scale with it. The sketch's origin\n  point and axes stay where they are.\n- The values of its driving length dimensions (every kind but `angle`),\n  of its offsets' distances and of its rectangular patterns' spacings are\n  multiplied by the factor, so that the sketch keeps its shape and its\n  constraints. Angles stay.\n- Refused for a sketch with projected, intersected or linked geometry\n  (it follows its source), and when one of those length values is\n  another parameter or an expression of one (change that instead).\n- Result: as other edits; `made` (the copies, with `copy`).\n\n**Scaling a selection (Sketch Scale).** `entities` (points, curves and\ntexts of the sketch: `p3`, `c4`, `t5`) scales only them, with the points their curves use, about `center`;\n`dimensions` says what their driving lengths do: `scale` (default) or\n`keep`; `copy` (default false) scales their copies instead and leaves\nthem where they are. The application's **Sketch Scale** sends it; one\nundo step `Scale <sketch>`:\n\n```json\n{\"cmd\": \"sketch.scale\", \"sketch\": \"F1\", \"entities\": [\"c3\", \"c4\", \"t5\"], \"factor\": 1.5, \"center\": \"p2\"}\n{\"cmd\": \"sketch.scale\", \"sketch\": \"F1\", \"entities\": [\"c3\"], \"factor\": 2, \"center\": [10, 0], \"dimensions\": \"keep\", \"copy\": true}\n```\n\n- The points move by the factor about `center`; the selected circles'\n  radii and ellipses' minor radii, the selected texts' heights and line\n  spacings scale. A text in a frame takes its frame's rectangle with it;\n  a text on a path is refused unless its curve is selected too. The\n  sketch's origin point and axes in the selection stay where they are.\n- **Inside the selection** (every curve and point a constraint or a\n  dimension refers to scaled): the constraints are kept. With `scale`,\n  the values of the driving length dimensions (every kind but `angle`),\n  of the offsets' distances and of the rectangular patterns' spacings\n  among them are multiplied by the factor; one that is a parameter or an\n  expression is refused in words (\"a dimension of the selection takes its\n  value from a parameter\"), its id on the refusal's `[conflicts: …]` line\n  so that the application paints it. With `keep`, they keep their values\n  and the scaled geometry is solved with them, pulled toward where the\n  scale put it while the geometry its ties to the rest refer to is held\n  where it is; refused in words when they can't hold, or when they fix\n  every size of the selection (a rectangle with its width and height\n  kept), their ids on the `[conflicts: …]` line.\n- **Ties to the rest** (a constraint or a dimension between scaled and\n  other geometry, or on a curve with a scaled point): kept when it still\n  holds after the scale (a coincident at `center`, a parallel), removed\n  otherwise; the result's `notes` count them (\"Constraints that tied the\n  scaled geometry to the rest were removed: 1\", \"Dimensions that …\",\n  \"Constraints and dimensions that … were removed: 1 and 2\") and\n  `removed` lists them. Nothing outside the selection moves.\n- An offset or a pattern the selection takes only in part is refused in\n  words, its id on the `[conflicts: …]` line (what is left out would no\n  longer follow it); a circular pattern's center counts as taken when it\n  is `center`. Projected, intersected or linked geometry in the\n  selection is refused (it follows its source); outside it, it does not\n  block the scale.\n- `copy`: the copies are scaled, with the constraints among them (no\n  dimensions, as Move/Copy's Create Copy); `made` lists the copies of\n  `entities` in their order, then of the texts.\n- Without `entities` but with `keep`, `copy` or an `angle`, the selection\n  is every point, curve and text of the sketch's own.\n- Code: `core/sketch/src/scale.rs`.\n\n**Turning while scaling.** `angle` (radians, counter-clockwise, default 0) turns what Sketch Scale\nscales about the same `center`, in the same undo step: every point goes\nto `center + factor · turn(point − center)`. An angle of 0 is the scale\nalone.\n\n```json\n{\"cmd\": \"sketch.scale\", \"sketch\": \"F1\", \"entities\": [\"c3\", \"c4\", \"c5\", \"c6\", \"c7\"], \"factor\": 0.75, \"angle\": 0.5235987755982988}\n```\n\n- The directional constraints and dimensions inside the selection turn\n  by Move/Copy's rotation rules ([Rotating sketch\n  geometry](#rotating-sketch-geometry)), each said in the result's\n  `notes`. Ties to the rest that do not hold after the turn are\n  removed and counted as for a scale alone.\n- `dimensions` works as without a turn: `scale` multiplies the driving\n  lengths, `keep` solves the scaled and turned geometry with them.\n- A text without a frame turns its angle with the turn; one in a frame\n  takes its frame's turned direction. A rectangular pattern taken whole\n  turns its directions; a fit point spline taken whole turns its own\n  tangents.\n- `copy`: the copies are scaled and turned; a turned copy leaves out the\n  horizontal and vertical constraints of what it copies, as Move/Copy's\n  Create Copy does.\n\n**The first dimension scales the sketch.** `sketch.add_dimension` with `\"scale_sketch\": true` (default false; the\napplication sends it while the preference *Scale the sketch to its first\ndimension* is on, its default) applies the first-dimension rule to a\ndriving dimension: when the sketch was drawn out of proportion, its\ngeometry is first scaled uniformly about the sketch origin by the\ndimension's value over what it measures, as `sketch.scale` does, so that\nthe dimension holds; then the dimension is added as usual. Both are one\nundo step, `Add Dimension to <sketch>`.\n\n- Only a length, distance, radius or diameter (every kind but `angle`),\n  and only when the sketch has no other dimension, offset or rectangular\n  pattern, no projected, intersected or linked geometry, and no fixed\n  entity other than its origin point and axes (`sketch.axis`). Otherwise,\n  and for a driven dimension, nothing is scaled, as without the flag.\n- The constraints are kept; text heights scale too. The dimension's\n  `text` place, given on the sketch as drawn, scales with it.\n- Result: as other edits, and `scaled` (the factor) when the sketch was\n  scaled. A value equal to what the geometry measures scales nothing; so\n  a drawing tool's typed value, which draws its shape at that size,\n  scales the sketch only where the shape was drawn at another size.\n\nTests: `core/model-tests/sketch-edit/src/sketch_scale_860_tests.rs` (the\nwhole sketch and the first dimension),\n`core/model-tests/sketch-edit/src/sketch_scale_selection_2109_tests.rs`\n(a selection), `core/model-tests/sketch-edit/src/sketch_scale_rotate_2811_tests.rs`\n(turning while scaling).\n\n\n## 3D sketch coordinates as expressions\n\n**Planar position fields.** A field that is only read once cannot follow\nparameters, and a text in it is refused in words: `sketch.move`'s `by`\n(`\"by\" of a move is read once, so it cannot follow parameters: give\nnumbers`), `from`, `to` and `rotate`'s `center` (`… give numbers or an\nexisting point`), and `sketch.scale`'s `center`. A circular pattern's\n`center` (`sketch.circular_pattern`, `sketch.edit_pattern`) is a point of\nthe sketch: written with an expression, the new centre point is held by\nsigned `horizontal_distance` and `vertical_distance` dimensions from the\norigin in both coordinates (a number coordinate as a length of its own,\n`\"0 mm\"`) instead of being fixed, so that the pattern follows the\nparameters:\n\n```json\n{\"cmd\": \"sketch.circular_pattern\", \"sketch\": \"F1\", \"entities\": [\"c1\"], \"center\": [\"w/2\", 0], \"count\": 6}\n```\n",
+    "truncated": false
+  }
+]

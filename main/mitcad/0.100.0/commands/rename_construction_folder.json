@@ -1,0 +1,55 @@
+[
+  {
+    "brief": false,
+    "command": "rename_construction_folder",
+    "path": "Folders of sketches and construction",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Renames a folder of a component's Construction folder in the browser: everything in it takes the new name. Refused when another of its folders has the name. Result: folder. Its reference: model_reference {\"command\": \"rename_construction_folder\"}.",
+      "examples": [
+        {
+          "cmd": "rename_construction_folder",
+          "component": "C0",
+          "folder": "Ribs",
+          "name": "Rib Planes"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "rename_construction_folder"
+        },
+        "component": {
+          "description": "The component: its uid (C2; C0 the root) or name",
+          "type": "string"
+        },
+        "folder": {
+          "description": "The folder's name",
+          "type": "string"
+        },
+        "name": {
+          "description": "Its new name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "component",
+        "folder",
+        "name"
+      ],
+      "title": "rename_construction_folder",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Folders of sketches and construction",
+    "sections": [],
+    "text": "Folders of sketches and construction\n\n| Command | Fields | Result |\n|---|---|---|\n| `rename_construction_folder` | `component` (uid or name), `folder`, `name` | as `rename_sketch_folder`, for the component's construction geometry |",
+    "truncated": false
+  }
+]

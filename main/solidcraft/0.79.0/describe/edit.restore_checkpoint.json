@@ -1,0 +1,123 @@
+[
+  {
+    "id": "edit.restore_checkpoint",
+    "input": {
+      "$defs": {
+        "CheckpointId": {
+          "description": "A checkpoint's id, from edit.checkpoint.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Go back to a checkpoint, undo history included; or, with `forget`, drop it without going\nback. Going back uses it up and every later checkpoint with it: take a new one to go back\nagain, or give `keep`. Forgetting drops only this one.",
+      "properties": {
+        "checkpoint": {
+          "$ref": "#/$defs/CheckpointId",
+          "description": "The checkpoint, by the id `edit.checkpoint` returned."
+        },
+        "expected_revision": {
+          "default": null,
+          "description": "If given, refuse the restore (without modifying the design) unless the active design's\ncurrent `document.revision` equals this value. Not with `forget`.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "forget": {
+          "default": null,
+          "description": "True to drop the checkpoint without going back; later checkpoints stay. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "keep": {
+          "default": null,
+          "description": "True to keep the checkpoint and the later ones when going back, so each can be restored\nagain (build one alternative, go back, build another, restore the better one). Not with\n`forget`. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "checkpoint"
+      ],
+      "title": "RestoreCheckpointParams",
+      "type": "object"
+    },
+    "label": "Restore Checkpoint",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `edit.checkpoint` and `edit.restore_checkpoint` return.",
+      "properties": {
+        "checkpoint": {
+          "description": "The checkpoint's id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "document_id": {
+          "description": "The id of the design gone back to, when another one had taken its place since the checkpoint\n(a new design, a revert).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "form_restored": {
+          "description": "True when restoring reattaches or removes a transient Form editor.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "held": {
+          "description": "`edit.checkpoint` with `held` only: true, as the checkpoint is held.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "recovery_kept": {
+          "description": "With `forget`: the recovery copies the steps since discarded that are still there, each with why.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "restored": {
+          "description": "`edit.restore_checkpoint` only: true when the design went back to it, false when it was\ndropped (`forget`).",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "checkpoint"
+      ],
+      "title": "CheckpointResult",
+      "type": "object"
+    },
+    "params": "checkpoint: id; forget?: bool (true = drop it without going back); keep?: bool (true = it and the later checkpoints stay, to go back to again); expected_revision?: integer (refuse the restore if document.revision moved). Goes back to it, undo history included. Without keep, restoring uses it and every later checkpoint up: take a new one to go back again. Forgetting drops only it",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

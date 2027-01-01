@@ -1,0 +1,58 @@
+[
+  {
+    "brief": false,
+    "command": "drafting_set_variables",
+    "path": "2D drafting: defaults of new entities > `drafting_set_variables`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Sets variables of a drawing's 2D drafting by name (mitcad#5543), each value typed and checked as the command line's Variable (setvar) takes it, in one undo step; one refused sets none. What new entities take: CLAYER, CECOLOR, CELTYPE, CELTSCALE, CELWEIGHT, CETRANSPARENCY, TEXTSTYLE, TEXTSIZE, DIMSTYLE, CPLOTSTYLE; drafting_layers' variables gives them. Result: drawing, variables (each set, its value as shown). Its reference: model_reference {\"command\": \"drafting_set_variables\"}.",
+      "examples": [
+        {
+          "cmd": "drafting_set_variables",
+          "drawing": "D1",
+          "variables": {
+            "CECOLOR": "Red",
+            "CELWEIGHT": "0.35 mm"
+          }
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "drafting_set_variables"
+        },
+        "drawing": {
+          "description": "The drawing, by id (D1) or name",
+          "type": "string"
+        },
+        "variables": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Each variable by its name without $ (any case), with its value as typed: CECOLOR ByLayer, ByBlock, a color's name, Color 30 or #rrggbb; CELWEIGHT ByLayer, ByBlock, Default or 0.35 mm; CETRANSPARENCY ByLayer, ByBlock or a percent 0 to 90; CPLOTSTYLE a named plot style in a drawing of named plot styles",
+          "minProperties": 1,
+          "type": "object"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "variables"
+      ],
+      "title": "drafting_set_variables",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`drafting_set_variables`",
+    "sections": [
+      "`drafting_set_variables`"
+    ],
+    "text": "### `drafting_set_variables`\n\n```json\n{\"cmd\": \"drafting_set_variables\", \"drawing\": \"D1\",\n \"variables\": {\"CECOLOR\": \"Red\", \"CELWEIGHT\": \"0.35 mm\", \"CETRANSPARENCY\": \"40\"}}\n```\n\n- `variables`: each variable by its name without `$`, in any case, with\n  its value typed as the Variable command takes it (any variable it sets,\n  not only those above); at least one. Each is checked as Variable\n  checks it, in the order of their names; one refused (in Variable's\n  words) sets none.\n- One undo step, `Set CECOLOR of Drawing1` for one variable, `Set the\n  variables of Drawing1` for more. Answer: `drawing`, `variables` (each\n  set, its value now as shown).\n\nCode: `core/drafting/src/variables.rs` (`current_color`,\n`current_lineweight`), `core/drafting/src/space.rs` (`new_common`),\n`core/drafting/src/command/select_cmds.rs` (`SelectCommand`),\n`core/drafting/src/header.rs` (`cetransparency`),\n`core/model-api/src/drafting_layers.rs` (`SetVariables`,\n`new_entity_variables`), `core/mcp/src/schemas/drafting_layers.rs`; the\npanel: `app/drawings/DrawingWorkspaceDefaults.cpp`. Tests:\n`core/drafting/src/variables_tests.rs`\n(`the_current_color_weight_and_transparency_are_taken_by_new_entities`),\n`core/drafting/src/command/select_cmds_tests.rs`\n(`select_makes_what_is_picked_the_selection`),\n`core/model-tests/api/src/drafting_panel_defaults_5543_tests.rs`, the UI\ntest `tools/ui-scripts/drafting-panel-5543.mitcad-ui`.\n\n",
+    "truncated": false
+  }
+]

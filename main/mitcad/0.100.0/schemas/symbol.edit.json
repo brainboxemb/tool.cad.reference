@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Changes the name, group or search words of symbols in This Design or My Library; those left out stay. Result: symbols. Its reference: model_reference {\"command\": \"symbol.edit\"}.",
+  "examples": [
+    {
+      "cmd": "symbol.edit",
+      "group": "Hydraulic/Pumps",
+      "ids": [
+        "a1b2"
+      ],
+      "library": "design"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "symbol.edit"
+    },
+    "group": {
+      "description": "Their group; / makes a subgroup; empty for none",
+      "type": "string"
+    },
+    "ids": {
+      "description": "The symbols' ids, as the symbols query lists them",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "library": {
+      "description": "This Design's library (design) or My Library (my)",
+      "enum": [
+        "design",
+        "my"
+      ],
+      "type": "string"
+    },
+    "name": {
+      "description": "A new name, of one symbol",
+      "type": "string"
+    },
+    "words": {
+      "description": "Search words",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "library",
+    "ids"
+  ],
+  "title": "symbol.edit",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

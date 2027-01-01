@@ -1,0 +1,190 @@
+[
+  {
+    "brief": false,
+    "command": "build_piping_edit",
+    "path": "Piping",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Changes a placed piping component: its choices (another size, shape or component), angle, depth and length; it stays joined to what it is on and to what is joined to it. One undo step. Fields left out go back to their defaults, so give what the build_piping_part query answers with the changes. Result: component, occurrence, misfits (the joined components whose ends no longer fit, with the reason; they stay joined), warnings. model_reference {\"section\": \"Piping\"}. Its reference: model_reference {\"command\": \"build_piping_edit\"}.",
+      "examples": [
+        {
+          "choice": {
+            "joint": "press",
+            "material": "Stainless steel",
+            "shape": "elbow_45",
+            "size": "22"
+          },
+          "cmd": "build_piping_edit",
+          "occurrence": "O2"
+        }
+      ],
+      "properties": {
+        "allowed_angle": {
+          "description": "As build_piping's; left out: as the pipe has it: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "choice": {
+          "additionalProperties": false,
+          "description": "The choices, each narrowing those after it; one that is not possible goes to the nearest possible one, and one left out to the component's, the picked end's or the first",
+          "properties": {
+            "by_hand": {
+              "description": "The choices that stay when the picked end asks for others: its material, joint, size or wall; a component by hand also goes before the choices that are not",
+              "items": {
+                "enum": [
+                  "material",
+                  "joint",
+                  "shape",
+                  "other_end",
+                  "size",
+                  "component",
+                  "connected_end",
+                  "options"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "component": {
+              "additionalProperties": false,
+              "description": "One of several components that fit; one that does not fit the picked end is refused in words",
+              "properties": {
+                "component": {
+                  "type": "string"
+                },
+                "library": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "library",
+                "component"
+              ],
+              "type": "object"
+            },
+            "connected_end": {
+              "description": "The end that is joined, by its name",
+              "type": "string"
+            },
+            "joint": {
+              "description": "The way of joining at the connected end",
+              "enum": [
+                "threaded",
+                "press",
+                "welded",
+                "flanged",
+                "soldered",
+                "compression",
+                "push_fit",
+                "glued",
+                "grooved"
+              ],
+              "type": "string"
+            },
+            "material": {
+              "description": "The material as the libraries name it (Stainless steel)",
+              "type": "string"
+            },
+            "options": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "The component's other options by name (a wall, a reducer's second size)",
+              "type": "object"
+            },
+            "other_end": {
+              "description": "Whether the other end takes a pipe or goes into a fitting",
+              "enum": [
+                "inside",
+                "outside"
+              ],
+              "type": "string"
+            },
+            "shape": {
+              "enum": [
+                "pipe",
+                "elbow_90",
+                "elbow_45",
+                "tee",
+                "cross",
+                "reducer",
+                "coupling",
+                "nipple",
+                "union",
+                "cap",
+                "flange"
+              ],
+              "type": "string"
+            },
+            "size": {
+              "description": "The size at the connected end as the library writes it (DN 25, 22, 1/2)",
+              "type": "string"
+            },
+            "standard": {
+              "type": "string"
+            },
+            "supplier": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "cmd": {
+          "const": "build_piping_edit"
+        },
+        "depth": {
+          "description": "As build_piping's: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "length": {
+          "description": "A pipe's length; left out: as it is: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "modeled_threads": {
+          "description": "The threads cut into the body; left out: as they are",
+          "type": "boolean"
+        },
+        "occurrence": {
+          "description": "The placed component's occurrence (its path from the active component)",
+          "type": "string"
+        },
+        "rotate": {
+          "description": "As build_piping's: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "to": {
+          "description": "As build_piping's",
+          "type": "object"
+        }
+      },
+      "required": [
+        "cmd",
+        "occurrence"
+      ],
+      "title": "build_piping_edit",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Piping",
+    "sections": [],
+    "text": "## Piping\n\nPipe lines from library components joined end by end: pipes,\nelbows, tees, reducers, flanges and so on. What makes a component a piping\ncomponent, the `piping` block of its library and the `port` of its mount\nframes, is in [Pipe ends](linked-designs.md#pipe-ends) and\n[docs/libraries.md](../../../../docs/libraries.md#piping-components). A\nplaced one is an ordinary library component with options, joined by one of\nits ends; every other command works on it.\n\n```json\n{\"cmd\": \"build_piping\", \"choice\": {\"material\": \"Stainless steel\", \"joint\": \"press\", \"shape\": \"pipe\", \"size\": \"22\"}, \"length\": 500}\n{\"cmd\": \"build_piping\", \"choice\": {\"material\": \"Stainless steel\", \"joint\": \"press\", \"shape\": \"elbow_90\"},\n \"at\": {\"occurrence\": \"O1\", \"frame\": \"end_b\"}, \"rotate\": \"90 deg\"}\n{\"cmd\": \"build_piping\", \"choice\": {\"shape\": \"pipe\"}, \"at\": {\"occurrence\": \"O2\", \"frame\": \"end_b\"},\n \"to\": {\"occurrence\": \"O5\", \"frame\": \"end_a\"}}\n{\"cmd\": \"build_piping\", \"choice\": {\"joint\": \"flanged\", \"shape\": \"flange\"}, \"at\": {\"occurrence\": \"O6\", \"frame\": \"end_b\"},\n \"flange_set\": true, \"weld_seam\": true}\n```\n\n**Fields of `build_piping`** (each may be left out):\n\n- `choice`: `material`, `joint` (`threaded`, `press`, `welded`, `flanged`,\n  `soldered`, `compression`, `push_fit`, `glued`, `grooved`), `shape`\n  (`pipe`, `elbow_90`, `elbow_45`, `tee`, `cross`, `reducer`, `coupling`,\n  `nipple`, `union`, `cap`, `flange`; a threaded reducer with only outside\n  threads is among the nipples too, one with only inside threads among the\n  couplings), `other_end` (`inside`, `outside`),\n  `size` (at the connected end, as the library writes it), `component`\n  (`{\"library\", \"component\"}`), `supplier`, `standard`, `options` (the\n  component's other options by name, as texts) and `connected_end` (the\n  name of the end that is joined). They narrow the components in that\n  order; one that is not possible goes to the nearest possible one (a\n  `component` does not, see below), and one left out to the given\n  component's, the picked end's or the first. At a picked end only what\n  goes there is possible, and `joint` is the way the end is joined or one\n  that the component goes on with (`press` at a threaded end: a component\n  with a thread and a press end). `build_piping` is refused, with the reason,\n  when the `shape`, or a `joint` in `by_hand`, does not go to the end.\n  `by_hand` lists the\n  choices that stay when the picked end asks for others: `material`,\n  `joint`, `shape`, `other_end`, `size`, `component`, `connected_end`,\n  `options`.\n  A component welded to a picked butt-weld end takes that end's wall where\n  the libraries have it: a `component` or an option given\n  without being in `by_hand` gives way to it, and so does the default.\n  At a picked end the options likewise give way to those with which ends\n  joined in different ways have one nominal bore (DN), as the ends' `size`\n  names it: on a 1 in thread, DN 25, the adapter for the pipe `28 (DN 25)`;\n  the nearest one where there is none.\n  A `component` that does not fit the picked end is not replaced: nothing\n  is placed, and the refusal says why (the thread, the diameter, the size\n  or the standard of the flange). In `by_hand` it also goes before the\n  choices that are not: they become the component's own, a material, joint,\n  shape or size that it does not have included. When the choices given with\n  it (those in `by_hand`, or all of them when the component is not) exclude\n  it, or no library here has it, another one is placed and `warnings` tells\n  it; one in `by_hand` that no library has is refused.\n  An option that the rows of a closed table leave open (`open`, such as a\n  material) can have each of its listed values.\n  A `connected_end` goes with its `component`: when the other choices lead\n  to another component than the one given, its first end that fits is\n  joined. A reducer's options are offered both ways round, and one of them in\n  `by_hand` (`options`) that the `connected_end` given does not have joins it\n  by the other end.\n- `at`: what it is joined to, as `mount.at` of `insert_component`: a pipe\n  end by its `frame`, a point (`point`) anywhere on a placed piping\n  component (its free end nearest to the point), a round end or a hole of\n  any body, a flat face or a plane. Without it the component goes to the\n  origin of the active component.\n- `rotate`: the turn about the line. 0 is where the end's x axis lies up\n  (along X on an upright line), when the line runs along an axis of the\n  component; between two flanges it goes to the nearest whole bolt hole,\n  so that the holes meet.\n- `depth`: the distance of the two ends, 0 or more, by the way of joining:\n  a thread's gap (`gap` of the joint), the insertion depth (press, solder,\n  compression, push-fit, glue, socket weld), the root gap (butt weld) or\n  the gasket's thickness (flange). Without it the components' own.\n- `length`: a pipe's length from end to end, within its `min` and `max`.\n- `to` instead of `length`: another free end on the pipe's axis that faces\n  it, or a flat face its axis meets. The pipe goes into that end by the\n  end's own depth, its length comes from a [bound\n  length](#bound_length) and follows when the end or the face moves.\n- `allowed_angle`: how much a pipe that runs `to` an end may stand aslant in\n  each of its two joints, from 0 to `10 deg`; without it `1 deg`, and 0 where\n  an end is welded or flanged. The far end may then lie a little aside: the\n  pipe is laid straight between the two ends, neither of which moves, and the\n  angle stays in its joints. The pipe's [joint](assemblies.md#joints) has it as\n  `aim` (`{\"to\": <origin>, \"limit\"}`): its z axis is turned towards that\n  origin, about its own, and the pipe's length is the way between the two\n  ends (`mode` `to_origin`). When an end moves later, both are worked out\n  again, and past the allowed angle the joint keeps the pipe there with a\n  warning. An end further aside is refused with how far it is off the axis and\n  which way. With 0 the end must be on the axis.\n- `flange_set`: a flange with the matching flange of its size and type,\n  the gasket between and the bolts with their nuts in all holes, a washer\n  under each nut where a library has one. On a picked flange only what is\n  missing is added. A flange of several components (a loose flange: a collar\n  and the ring that turns on it) gets the same; one with no free flange face\n  gets nothing, and `warnings` tells it.\n- `weld_seam`: butt welds and socket welds with a [weld](solid-features.md#weld) as\n  thick as the wall: a square groove weld through the root gap, a fillet\n  weld round a socket's rim, also where the bore has play round the pipe (a\n  slip-on flange; the fillet's `root_gap` is the wall). It names the two\n  bodies, so it follows them. The two components may be two copies of one.\n  The groove has no root gap of its own: it is as wide as the ends are apart\n  and follows them, up to 10 mm or three times the wall, whichever is more; a\n  wider one gets that `root_gap`, which `build_piping_edit` keeps up. Ends\n  without a root gap get no seam, and `warnings` tells it.\n- `modeled_threads`: the component's threads cut into its body, as\n  `insert_component` has it; without it they are thread data. Nothing for a\n  component without threads to model, and for what `flange_set` adds.\n\nWhat fits: threads as [Gap: joints of threaded\nends](assemblies.md#gap-joints-of-threaded-ends) tells; press, solder, compression, push-fit and glued\nends by the outside diameter, a pipe or a fitting's plain end into a\nfitting; butt welds by the outside diameter, with a warning when the walls\ndiffer; flanges by size, pressure class, standard and bolt circle.\nAnything else is refused in words and nothing is placed.\n\nThe answer: `component`, `occurrence`, `name`, `joint`, `bound_length` (a\npipe with `to`), `set` (a list of `{\"role\", \"component\", \"occurrence\",\n\"name\"}`, the roles `flange`, `gasket`, `washer`, `bolt`, `nut`), `welds`, `next`\n(`{\"occurrence\", \"frame\"}`, the free end a line goes on from: the one\nacross from the joined end, a tee's run) and `warnings` (what of a flange\nset no library has, a seam that cannot be made, walls that differ, another\ncomponent than the one given). One undo step.\n\n**`build_piping_edit`** changes a placed one: `occurrence` with `choice`,\n`rotate`, `depth`, `length`, `to`, `allowed_angle` and `modeled_threads` (the\nlast two left out: as the component has them) as above. What it is joined to stays,\nand so do the joints on its other ends, which go to the ends of the same\nnames, else to those left. A pipe that runs to an end keeps running there\nuntil a `length` is given. Fields left out are the defaults, so give what\n`build_piping_part` answers with the change made: a changed shape or\nmaterial leads to another component than the one given, but a given one that\ndoes not fit the end it is joined to is refused. The answer: `component`,\n`occurrence`, `name`, `misfits` (`{\"name\", \"problem\"}` of the joined\ncomponents whose ends no longer fit; they stay joined) and `warnings`. One\nundo step. Only the one occurrence changes.\n\nThe weld seams at its ends stay with the joint: after another size or shape\neach joins the new component's body, as thick as the thinner wall is then\n(a size typed into the weld by hand stays). A seam that cannot be made, as\nwith a root gap of 0, stays in the design with its error, `warnings` names\nit, and it is there again when a later edit makes room for it.\n\n**`build_piping_remove`** with `occurrence` removes a placed one with what\nits timeline cell holds of it (`build_piping_cells`): its joint, its bound\nlength, its welds and the fasteners in its holes. What is joined to it stays\nwhere it is. The answer: `occurrence` and `name`. One undo step.\n\n**Queries.**\n\n- `build_piping_choices` with the fields of `build_piping`, or with\n  `occurrence` and those of `build_piping_edit`: what can be chosen and\n  what the choices come to; nothing changes and no library's design is\n  read for it but the one placed on an ordinary body. `materials`;\n  `joints` and `shapes` (`{\"name\", \"possible\"}`); `other_ends` (both, or\n  empty when there is nothing to choose); `sizes`; `components`,\n  `suppliers`, `standards` (a choice when there are several); `options`\n  (`{\"name\", \"values\", \"value\"}`, in the order of the component's table,\n  without those whose value follows from the others, such as the insertion\n  depth of a reducer's small end); `connected_ends`; `choice` (the choices\n  now, its `options` those given that hold) and `moved` (those that were not\n  possible, `options` among them); a `component` in `by_hand` that does not\n  fit the picked end stays in `choice` and is the first of `components`,\n  before those that fit, with `picked` null and the reason in `problem` (one\n  that is not in `by_hand` gives way to one that fits, as the panel goes on\n  from end to end; one that other choices exclude is in `moved` and no\n  longer in `by_hand`); `rotate` (`value`, its\n  `step` and `fine` step, and `base`, where 0 is from the target's x axis\n  about its z, radians); `depth` (`kind`: `gap`,\n  `insertion_depth`, `root_gap`, `gasket`; `default`, `value`); `length`\n  (`min`, `max`, `value`, `run`: it has a `to`, `from`: where along the\n  target's z it counts from, and laid to an end that may be aside `aside`, mm\n  off the axis, and `angles`, in its two joints); `allowed_angle` (`value` and\n  `default`, for a pipe on a target); `modeled_threads` (on or off; null for a\n  component without threads to model); `picked` (the component: `library`, `url`,\n  `rev`, `component`, `name`, `access`, `config`, `shape`, `material`,\n  `connected_end`, `options`: the values of all its options, `offered`: the\n  version of its library that MitCad Cloud\n  offers while the library is not on this computer, which\n  `community_library_fetch` gets before it can be placed); `target` (`kind`: `end`, `round`, `flat`; an end as\n  `build_piping_ends` gives it); `at` (the target's frame in the design);\n  `insert` (the component as `mount_preview` and `insert_component` take\n  it: `library`, `parameters`, `mount`; null when its library is not here);\n  `problem` (why it cannot be placed, in words) and `notes`\n  (`{\"level\", \"message\"}`: walls that differ as `warning`, a taper `R`\n  thread in a parallel `G` one, which needs sealant, as `info`; only\n  the warnings come in the `warnings` of the placing).\n- `build_piping_ends`: the pipe ends in the active component and in what\n  is placed in it, a mount frame with a pipe thread and no `port` among\n  them: `ends`, a list of `occurrence`, `path_name`,\n  `component`, `frame`, `feature`, `free`, `size`, `joint`, `side`,\n  `wall`, `class`, `standard`, `diameter`, `shape`, `material` and `at`.\n  An end is not free when a joint is on it or on another joint origin of the\n  same end (on its axis, pointing the same way, from the rim to its insertion\n  depth: a socket joined at its stop), when a pipe runs to it, or when it is\n  such a pipe's far end. The ends of a component made of several have the\n  path to the one they are in.\n- `build_piping_part` with `occurrence`: `choice`, `rotate`, `depth` (null:\n  the components' own), `length`, `to`, `allowed_angle` (null without a `to`\n  end) and `modeled_threads` as\n  `build_piping_edit` takes them, `component`, `name`, `shape`, `joint`.\n\n- `build_piping_cells`: `cells`, the placed piping components in the order of\n  the timeline, each with the features that the timeline shows as its one\n  cell: `occurrence`, `path` (from the root), `component`, `name`, `head` (the\n  feature the cell stands at: the joint, or the component's first feature),\n  `joint`, `bound_length` (null without), `welds` (with a component placed\n  before it), `component_features` (what the library component came with; of\n  a component placed several times in its earliest cell only) and `fasteners`\n  (`{\"component\", \"name\", \"occurrences\", \"features\"}` of the bolts, washers\n  and nuts in its holes). The matching flange and the gasket have cells of\n  their own. Nothing is stored for it.\n\n```json\n{\"query\": \"build_piping_choices\", \"choice\": {\"shape\": \"elbow_90\"}, \"at\": {\"occurrence\": \"O1\", \"frame\": \"end_b\"}}\n{\"query\": \"build_piping_ends\"}\n{\"query\": \"build_piping_part\", \"occurrence\": \"O2\"}\n{\"query\": \"build_piping_cells\"}\n```\n\n**Lists.** A pipe's `designation` in `parts_list` gives its size, material\nand cut length (`Press pipe 22, Stainless steel, 500 mm`): the library's\ndesignation first, then what it does not say already. `build_cut_list` has a row for every pipe of its own size,\nmaterial and length, without stock.\n\n**Limits.** The bolts, nuts and washers come from the component libraries on\nthis computer, by the standard, the thread and the length that a library\ngives them, whatever their ids ([which\nstandards](../../../../docs/libraries.md#bolts-nuts-and-washers)): the\nshortest screw that is as long as the grip, the washer and the nut (heights\nof ISO 4032, and of ASME B18.2.2 to 3 inches). An inch size without its\nthreads per inch is the coarse thread, over 1 inch also the one of 8 threads\nper inch: the one that the libraries have both a screw and a nut of. What\nnone has is left out and told, a washer without a word. They are components\nof their own: an edit of a flange's size does not change them.\nA weld between two copies of one component is left out and told, because\na weld names its two bodies. A pipe already placed can run to an end that\nwas there before it; for a later one it is placed again.\n\nCode: `core/model/src/pipe_fit.rs` (what fits, depths, angle steps),\n`core/model/src/document/pipe_ends.rs` (the design's ends and what a pick\nis), `core/model-build/src/piping_choice.rs` (the choices),\n`core/model-build/src/piping.rs` (placing and editing),\n`core/model-build/src/piping_set.rs` (flange sets, welds),\n`core/model/src/fasteners.rs` (what a bolt, a nut and a washer is),\n`core/model-api/src/piping.rs`. Tests:\n`core/model-tests/build-frames/src/piping_7161_tests.rs` and\n`piping_7429_tests.rs`, `piping_7645_tests.rs`,\n`core/model-tests/build-timber/src/planning_tests/` (the choices, the angles,\nthe bolt's length), `cli.piping`, `app.ui-build-piping`.\n\n",
+    "truncated": false
+  }
+]

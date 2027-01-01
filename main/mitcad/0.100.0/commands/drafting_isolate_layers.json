@@ -1,0 +1,67 @@
+[
+  {
+    "brief": false,
+    "command": "drafting_isolate_layers",
+    "path": "2D drafting > Layers, line types and the Properties palette > `drafting_isolate_layers`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Isolates layers of a drawing's 2D drafting (mitcad#4743) in one undo step: the layers given and those of the entities given on and thawed, every other layer off; the current layer becomes the first of them unless it is one. The states before the first isolation are kept for drafting_unisolate_layers. Result: drawing, layers (their handles). Its reference: model_reference {\"command\": \"drafting_isolate_layers\"}.",
+      "examples": [
+        {
+          "cmd": "drafting_isolate_layers",
+          "drawing": "D1",
+          "layers": [
+            "Walls"
+          ]
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "drafting_isolate_layers"
+        },
+        "drawing": {
+          "description": "The drawing, by id (D1) or name",
+          "type": "string"
+        },
+        "handles": {
+          "description": "And the layers of these entities",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "layers": {
+          "description": "Layers to keep on, by name or handle",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sheet": {
+          "description": "A sheet (from 0): the entities of its paper space; left out, of the drawing's model space",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing"
+      ],
+      "title": "drafting_isolate_layers",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`drafting_isolate_layers`",
+    "sections": [
+      "`drafting_isolate_layers`"
+    ],
+    "text": "#### `drafting_isolate_layers`\n\n```json\n{\"cmd\": \"drafting_isolate_layers\", \"drawing\": \"D1\", \"layers\": [\"Walls\"], \"handles\": [\"2A\"]}\n```\n\n- The layers given and those of the entities given are turned on and\n  thawed, every other layer off; the current layer becomes the first of\n  them unless it is one. A second isolation keeps the first one's states.\n  Answer: `drawing`, `layers` (handles).\n\n",
+    "truncated": false
+  }
+]

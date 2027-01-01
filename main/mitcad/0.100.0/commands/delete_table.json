@@ -1,0 +1,43 @@
+[
+  {
+    "brief": false,
+    "command": "delete_table",
+    "path": "Tables",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Deletes a table; refused while something uses it (a parameter, a configuration row, a drawing's dimensional constraint). Its reference: model_reference {\"command\": \"delete_table\"}.",
+      "examples": [
+        {
+          "cmd": "delete_table",
+          "name": "Screws"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "delete_table"
+        },
+        "name": {
+          "description": "The table",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "name"
+      ],
+      "title": "delete_table",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Tables",
+    "sections": [],
+    "text": "Tables\n\n| Command | Fields | Result |\n|---|---|---|\n| `delete_table` | `name` | `{}`; refused while something uses it, naming each (`table Made is used by the rule Made sizes`): a parameter (its expression, a limit, or a column as its allowed values), a table pattern, a configuration row, a rule (`in_table`, or a list of its column), an explode view with a step that reads it (`the explode view Explode1`), a CAM setup or operation with a value that does (`the CAM operation Pocket 1 of Setup 1`), or a dimension of a drawing sketch (`table Sizes is used by a sketch dimension of the drawing Drawing1`); undo step `Delete Table <name>` |\n\n## Tables\n\nA design keeps named tables of data (screw sizes, standard dimensions)\nthat parameter expressions look values up in with `Table.Column` and the\nlookup functions `XLOOKUP`, `MATCH` and `INDEX` (the design is\n[docs/table-lookups.md](../../../../docs/table-lookups.md); `tables.rs`,\n`document/tables.rs`, `api/tables.rs`):\n\n- **Formulas beside the parameters** count as uses too\n  (`document/table_readers.rs`): the expressions of bindings (appearance,\n  material, visibility, suppression), of purchased items and of the form,\n  the formulas of names, the formulas and ranges of Equation Curves in\n  sketches and of 3D Equation Curves, and the options of linked designs\n  bound to this design's values. A rename rewrites them in its undo step.\n  `delete_table`, and `set_table` without a column they read, are refused\n  naming each in words (`table Looks is used by the appearance of Body1`,\n  `… by the formula of Wall`, `… by the name of the component Panel Oak`,\n  `… by an Equation Curve of Sketch1`, `… by EquationCurve1`, `… by the\n  option Length of slide`).\n\n- **Drawings.** The expression of a 2D drafting's dimensional constraint\n  can look a value up itself. A rename of the table or the column is\n  written into it in the same undo step, a changed cell gives the\n  constraint its new size in that step, and `delete_table`, and\n  `set_table` without the column, are refused with the drawing (`table\n  Sizes is used by a dimensional constraint of the drawing Drawing1`; one\n  of another component than the root: `… Drawing1 in Bracket`).\n\n### Configurations: options, rows and rules > Configurations and tables\n\n- A column as allowed values makes its parameter a user of the table\n  (`used_by` of the `tables` query): a table or column rename rewrites\n  the reference, and `delete_table` is refused while an option's values\n  or a rule (`in_table`, a list of its column) uses it (`table Made is\n  used by the rule Made sizes`).\n\n## Drawing sketches\n\nA parameter, a table or a column that a driving value reads is not\ndeleted: `delete_parameter`, `delete_table` and `set_table` without the\ncolumn are refused, naming the drawing (`parameter Reach is used by a\nsketch dimension of the drawing Drawing1`; one of another component than\nthe root: `… Drawing1 in Bracket`). A feature's parameter that one reads\nstays as a user parameter when the feature goes, and a sketch's radius\nmade a diameter leaves the value as it was. Tests:\n`core/model-tests/drawing/src/drawing_sketch_users_6734_tests.rs` and\n`drawing_parameter_users_6738_tests.rs`.\n\n## Optimize Design: unused resources\n\n- The single-item deletes (`delete_appearance`, `delete_material`,\n  `delete_print_profile`, `remove_sketch_block`, `remove_property_type`,\n  `cam_machine_delete`, `cam_my_post_delete`, `delete_parameter`,\n  `delete_table`) keep their own refusals.\n",
+    "truncated": false
+  }
+]

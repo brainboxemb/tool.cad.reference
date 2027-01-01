@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Gives features an appearance that follows their faces: the faces each feature makes or changes at the timeline marker (as the feature_faces query lists them) show it, found again after every edit; a face's own appearance still comes first. One undo step. Its reference: model_reference {\"command\": \"set_feature_appearance\"}.",
+  "examples": [
+    {
+      "appearance": "paint_red",
+      "cmd": "set_feature_appearance",
+      "features": [
+        "F4"
+      ]
+    }
+  ],
+  "properties": {
+    "appearance": {
+      "description": "An appearance's id; null or left out: the features' faces no longer follow one (Default)",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cmd": {
+      "const": "set_feature_appearance"
+    },
+    "features": {
+      "description": "The features (F7)",
+      "items": {
+        "pattern": "^F(0|[1-9][0-9]*)$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "features"
+  ],
+  "title": "set_feature_appearance",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

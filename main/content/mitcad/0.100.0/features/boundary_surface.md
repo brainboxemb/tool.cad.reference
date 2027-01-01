@@ -1,0 +1,647 @@
+{
+  "referenceBackend": "mitcad",
+  "referenceCategory": "features",
+  "referenceKind": "command",
+  "referenceVersion": "0.100.0",
+  "title": "boundary_surface",
+  "type": "reference",
+  "url": "/mitcad/0.100.0/features/boundary_surface.html"
+}
+
+Features · headless MCP
+
+[Native JSON](../../../../mitcad/0.100.0/features/boundary_surface.json)
+
+Feature definitions \> boundary\_surface
+
+## Native reference text
+
+### boundary_surface
+
+```json
+{"type": "boundary_surface", "boundary": [
+   {"sketch": "F1", "curves": ["c1", "c2"], "continuity": "g1"},
+   {"body": "F3.b0", "openings": [{"opening": {"faces": ["F3:side(c1)"]}}], "continuity": "g1"}]}
+{"type": "boundary_surface", "u": [{"sketch": "F1", "curves": ["c1"]}, {"point": [5, 5, 10]}]}
+{"type": "boundary_surface", "u": [{"sketch": "F1", "curves": ["c1"]}, {"sketch": "F1", "curves": ["c3"]}],
+ "v": [{"sketch": "F1", "curves": ["c2"]}, {"sketch": "F1", "curves": ["c4"]}]}
+```
+
+A new surface body of one face `<feature>:boundary`, either a filled loop
+(`boundary`, Boundary Surface's Type Fill a Loop) or a network (`u` and
+`v`, Type Network). Each curve entry is one of:
+
+- a chain of sketch curves (`sketch`, `curves`, `chain`; a planar or a 3D
+  sketch, projected curves too);
+- a chain of edges ([Chains of edges](#chains-of-edges): `body`, `edges`,
+  `openings`, `face`);
+- the curve of a feature that makes one (`feature`;
+  `FeatureDef::makes_curve`: a Blend Curve, an Intersection Curve, a Helix
+  Curve, an Isoparametric Curve, a Curve on Face, an Offset Curve, a
+  Composite Curve, ...), named as a path names it, one entry per feature
+  ([Network curves of curve features](#network-curves-of-curve-features),
+  [Fill a Loop through curve features](#fill-a-loop-through-curve-features));
+- a `point` (`[x, y, z]`, mm).
+
+Forms:
+
+- `boundary`: a closed loop of curves (one closed chain, or chains end to
+  end), filled (`BRepOffsetAPI_MakeFilling`). Each meets the face beside
+  its edges, or along sketch curves the sketch's plane, with its
+  `continuity` (`g0`, the default, `g1`, `g2`); sketch curves that lie in a
+  plane `normal_to` leave it at right angles instead ([Leaving a plane at
+  right angles](#leaving-a-plane-at-right-angles)). No points. See [A loop
+  through several sketches](#a-loop-through-several-sketches) and [A loop
+  over the edges of several bodies](#a-loop-over-the-edges-of-several-bodies).
+- `guides` (with `boundary` only): curves inside the loop that the face
+  runs through without being bounded or split by them: [Guide curves of a
+  loop](#guide-curves-of-a-loop).
+- `u` (two or more) and `v` (none, or two or more): a network. Without `v`
+  the surface is lofted through `u` in order, the first or the last of
+  which may be a point (a cone-like patch); with `v` it runs through every
+  curve each way (`GeomFill_Gordon`: a Coons patch of two each way), every
+  `u` crossing every `v` ([Network curves](#network-curves), [A network
+  whose curves run on past their crossings](#a-network-whose-curves-run-on-past-their-crossings),
+  [A network of arcs and straight lines](#a-network-of-arcs-and-straight-lines)).
+  No points with `v`. The outer curves (the first and the last of `u`, and
+  of `v` when given) may meet a face with their `continuity` (`g1`, `g2`):
+  edges the face beside them (`face` where an edge lies between two),
+  sketch curves and a feature's curve the face `to_face` names (`{"body",
+  "face"}`): [A network meeting faces along its outer
+  curves](#a-network-meeting-faces-along-its-outer-curves); or, sketch
+  curves and a feature's curve, leave the plane `normal_to` at right angles
+  ([Leaving a plane at right angles](#leaving-a-plane-at-right-angles)). An
+  inner curve has no continuity.
+
+Refused when added, in words:
+
+- both forms (`a boundary surface fills a loop or runs through a network,
+  not both`); neither a loop nor two curves one way (`a boundary surface
+  needs a loop of curves, or two curves or more one way`); one crossing
+  curve (`the crossing curves must be two or more`);
+- an entry of none or several kinds (`a boundary curve is sketch curves, a
+  body's edges, a feature's curve or a point, one of them`); `curves`,
+  `chain` or `portions` without `sketch` (`sketch curves of a boundary need
+  their sketch`); `edges`, `openings` or `face` without `body` (`edges of a
+  boundary need their body`); a feature that makes no curve;
+- a point in a loop (`a boundary loop is made of curves, not points`), a
+  point among the crossing curves (`the crossing curves cannot be points`)
+  or one way other than first or last, or with crossing curves (`a point
+  can only be the first or the last of the curves one way, without crossing
+  curves`); a point that is not finite or has a continuity (`a boundary
+  point has no continuity`);
+- `to_face` on edges (`a face to meet is picked for sketch curves or a
+  feature's curve; edges meet the face beside them`) or in a loop or on a
+  guide (`a face to meet is for an outer curve of a network; a boundary
+  loop meets the faces beside its edges or its sketches' planes`);
+- `normal_to` beside `to_face`, on edges or a point, with `g0`, on a guide,
+  or naming anything but a plane ([Leaving a plane at right
+  angles](#leaving-a-plane-at-right-angles));
+- in a network: a continuity or a face on an inner curve, a sketch curve or
+  feature's curve with `g1` or `g2` but neither `to_face` nor `normal_to`,
+  a `to_face` with `g0` ([A network meeting faces along its outer
+  curves](#a-network-meeting-faces-along-its-outer-curves)); `portions`
+  (`portions to keep are for the curves of a boundary loop; a network runs
+  through whole curves`);
+- in a loop: a feature's curve with a continuity, listed twice, or both a
+  boundary curve and a guide ([Fill a Loop through curve
+  features](#fill-a-loop-through-curve-features)); the guides' refusals
+  ([Guide curves of a loop](#guide-curves-of-a-loop)).
+
+The feature refers to every sketch, feature, body and face it reads: it
+comes after them and is made again when they change. Patterns and mirrors
+copy it: [Patterns and mirrors of a Patch or a Boundary
+Surface](#patterns-and-mirrors-of-a-patch-or-a-boundary-surface).
+
+Code: `core/model/src/features/boundary_surface.rs`,
+`core/model-base/src/surface_modelling.rs` (`BoundaryCurves`),
+`geometry/src/surface_fills.cpp`, `app/commands/SurfaceCommands.cpp`
+(`boundarySurfaceCommand`). Tests: the subsections below and [Surface
+modelling](#surface-modelling).
+
+#### A loop through several sketches
+
+A loop may take sketch curves of several sketches, planar and 3D, listed in
+any order, one entry per sketch or more:
+
+```json
+{"type": "boundary_surface", "boundary": [
+   {"sketch": "F1", "curves": ["c1"], "chain": true, "continuity": "g1"},
+   {"sketch": "F3", "curves": ["c3"], "chain": true},
+   {"sketch": "F2", "curves": ["c1"], "chain": true, "continuity": "g1"}]}
+```
+
+Each entry's curves are read as the runs they make: curves joined at their
+ends (within the paths' join tolerance, by the curves' size) are one chain,
+and the curves of a sketch the loop passes twice (two runs in one entry)
+are two chains. The chains are then joined end to end in the loop's order
+before the kernel fills them, whatever order they are listed in:
+
+- Without a chain of edges, the chains must close into one loop. Refused at
+  evaluation, in words: `the boundary curves do not close into a loop: a
+  curve ends with no curve going on` (agents read the sketch and the point:
+  `… the curves of Sketch1 end at (x, y, z) with no curve going on`), `the
+  boundary curves do not make one loop: more than two of them meet at (x,
+  y, z)` (where no curve cuts another), `… they close into several`.
+- With one chain of edges, chains of curves that make one open path run
+  along it from a free end, and the edges close the loop after them.
+- Anything else (a closed chain beside others, several chains of edges,
+  chains that make no one path) is passed as listed, for the kernel to join.
+
+Each chain keeps its entry's `continuity`: `g1` against the sketch's plane
+for a planar sketch's curves.
+
+**Curves cut at their joins.** A loop of sketch curves only (no edges, no
+point) cuts its curves where an end of one lies on another, not at its end,
+before joining them into the loop, and its entries may have `portions` to
+keep ([Curve portions and profiles across
+sketches](sketch-projections.md#curve-portions-and-profiles-across-sketches),
+`read_cut_loop`). A loop with a chain of edges is read without cutting.
+Guides and a network's curves take no `portions` (`a guide curve is taken
+whole: it keeps no portions`, `portions to keep are for the curves of a
+boundary loop; a network runs through whole curves`). An arc `c4` of F2
+from the end of the line `c3` of F1 to a point inside it fills to that
+point; the line's tail lies outside the surface:
+
+```json
+{"type": "boundary_surface", "boundary": [
+   {"sketch": "F1", "curves": ["c3"]},
+   {"sketch": "F2", "curves": ["c4"]}]}
+```
+
+**The face's edges on the curves.** The kernel's fill joins the chains
+where their ends lie within the same join tolerance as the model
+(`join_within_model_tolerance` in `geometry/src/surface_fills.cpp`), so the
+face's edges share their corners. The loop fills to one face whose edges
+are the boundary curves themselves: each edge lies on its curve, along all
+of it, within 0.000001 mm, with or without `g1` on the planar sketches'
+entries and whichever way each curve runs. The face's surface follows the
+edges as closely as the fill approximates it. The plate's G0 error is
+measured before the B-spline approximation, so it may understate the
+mismatch on the final surface; for each edge the kernel checks the final
+pcurve against its 3D curve over their shared parameter range with OCCT's
+maximum-distance checker, and the edge's tolerance covers that result. The
+filled face passes OCCT's geometric validity check before it is returned.
+
+**The fill's continuity.** `g2` along edges reaches the filling as its
+order 2 (`order_of`): the filling hands its continuity on as the plate's
+order 0, 1 or 2. Where the B-spline approximation of the filled plate turns
+its normal by more than 0.002 rad along a `g1` or `g2` curve (next to a
+joint where two tangent chains meet in line and bend opposite ways), the
+plate is approximated again with smaller patches there (OCCT port patch
+4214); other fills are approximated once.
+
+In the application (app/COMMANDS.md, "Surface modelling"): Boundary Surface
+is enabled by any sketch, 3D sketches too; Fill a Loop's Boundary Curves
+take curves of several sketches, one entry for each sketch in the order its
+first curve was picked, Tangent to Sketch Plane making the planar sketches'
+entries `g1` (shown only while a planar sketch's curves are picked), Edge
+Continuity shown only while Boundary Edges or Open Edges Of hold something;
+editing such a feature lists all its sketches' curves. Boundary Surface's
+Portions to Keep sets `portions` (app/COMMANDS.md, "Portions of curves and
+profiles across sketches").
+
+Code: `core/model/src/features/boundary_surface.rs` (`read_loop`, `runs`,
+`loop_order`, `read_cut_loop`), `geometry/src/surface_fills.cpp`
+(`join_within_model_tolerance`, `fill`), `app/commands/SurfaceCommands.cpp`
+(`boundarySurfaceCommand`). Tests:
+`core/model-tests/features-surface/src/surface_modelling_tests.rs`
+(`a_boundary_loop_joins_curves_of_several_sketches_end_to_end`,
+`a_boundary_loop_runs_its_curves_as_one_path_before_a_chain_of_edges`),
+`core/model-tests/features-surface/src/curve_portions_3212_tests.rs`,
+`geometry.surface_modelling`
+(`test_a_loop_through_three_sketches_fills_to_edges_on_its_curves`: an arc
+and a line of two sketches on parallel planes and a curve of a 3D sketch
+over a hump, filled without continuity, with `g1`, with the line run
+against the loop and with two sketches' curves ending 0.0000005 mm apart;
+the checks cover the validity of the face and of a shell sewn to its
+straight side, the sampled gap for each edge against its own tolerance, and
+the tilt from the sketches' plane).
+
+#### A loop over the edges of several bodies
+
+A loop may take chains of edges of several bodies, surfaces and solids,
+each an entry of its own with its own `continuity` (surfaces round a hole,
+trimmed and swept on their own, filled without stitching them first,
+tangent to some and only touching others):
+
+```json
+{"type": "boundary_surface", "boundary": [
+   {"body": "F5.b0", "openings": [{"opening": {"faces": ["F5:side(c3)"]}, "at": [[10, 0, 15]]}]},
+   {"sketch": "F6", "curves": ["c5", "c6"]},
+   {"body": "F2.b0", "openings": [{"opening": {"faces": ["F2:side(c3)"]}, "at": [[10, 0, 5]]}],
+    "continuity": "g1"}]}
+```
+
+- The model reads each entry as a chain of edges ([Chains of
+  edges](#chains-of-edges)); a loop with two chains of edges or more is
+  joined by the kernel. Each chain's edges are a working copy of its body,
+  so two bodies' chains share no vertex: `join_chains_of_bodies` joins each
+  end of a chain (or of a chain of sketch curves in the same loop) to the
+  nearest end of another chain when they lie within 0.01 mm (Stitch's
+  default tolerance, the import's geometric tolerance), the two copies'
+  vertices' tolerances raised to their distance, so that the filling closes
+  the loop and the face's edges share their corners.
+- An end with no other chain's end that near is refused: `boundary surface:
+  the loop does not close: there is a gap between two of its boundary
+  edges`, both ends painted as the failure's places, and for agents
+  `boundary N ends 0.05 mm from boundary M, more than 0.01 mm` (1-based, in
+  the loop's order).
+- Separate surfaces round a hole often lie edge on edge: a side of the hole
+  is then a part of a longer free edge that runs on along a neighbouring
+  surface, and another chain ends on that edge, not at its end. As Stitch
+  splits such edges where the others meet them, the fill first cuts them
+  (`cut_at_joins`, as a loop of sketch curves is cut): an end of a chain
+  that lies on another chain within 0.01 mm, not at its end, cuts that
+  chain there, and each chain keeps its part between its two joins (its
+  ends that meet other ends or lie on others, and the places others end on
+  it); the parts beyond are left out. The parts keep their edges' curves on
+  their faces, so G1 and G2 still follow those faces. A chain with fewer
+  than two joins is the gap above; one with more could close the loop more
+  than one way and is refused: `boundary surface: the loop could close more
+  than one way: more than two boundary edges meet one of them`, the places
+  painted, and for agents `boundary N is met at M places; a loop meets each
+  boundary at two`.
+- Loops with one chain of edges (with or without sketch curves) and loops
+  of sketch curves alone are joined by the model ([A loop through several
+  sketches](#a-loop-through-several-sketches)); a closed chain among others
+  is left to the filling. The bodies are not changed.
+
+The panel (app/COMMANDS.md, "Boundary Surface over the edges of several
+bodies") makes one entry of each body's picks and opens every loop whose
+chains of edges are one entry per body.
+
+Tests: `geometry/tests/test_surface_modelling.cpp`
+(`test_a_loop_of_the_edges_of_several_bodies_is_filled`: four walls of a
+rectangle, each a body of its own, filled through their top edges into the
+flat lid; one wall 0.005 mm taller still closes, 0.05 mm taller is refused
+with both ends painted; a wall's top edge at G1 and another wall's bottom
+edge at G1 joined by two sketch lines at G0 fill the plane between them),
+`core.boundary_bodies_reported` (`core/tests/test_boundary_bodies_reported.cpp`,
+a reported design under `MITCAD_MITCAD_REPORTED`,
+skipped without it: rolled back before the stitches, a boundary surface
+over the separate surfaces' edges along the hole, G1 to the two swept
+surfaces and G0 to the rest, is one valid face along the hole, tangent to
+the swept surfaces, and the same after the design is written and read
+again) and the Linux UI test ui-surface-boundary-chains (in tools/).
+
+#### Guide curves of a loop
+
+A loop may have `guides`: curves inside the loop that the filled face runs
+through, as a bowl's depth curves inside its rim:
+
+```json
+{"type": "boundary_surface",
+ "boundary": [{"sketch": "F1", "curves": ["c1", "c5", "c9", "c13", "c17", "c21", "c25"]}],
+ "guides": [{"sketch": "F2", "curves": ["c3"]}, {"sketch": "F4", "curves": ["c2", "c6"]}]}
+```
+
+- The loop alone bounds the face: its edges are the loop's curves, and no
+  guide bounds or splits it (the guides are the filling's free constraints,
+  `BRepOffsetAPI_MakeFilling::Add(edge, GeomAbs_C0, false)`).
+- A guide entry is one sketch's curves (planar or 3D), one entry per
+  sketch, each curve a guide of its own, so the curves need not join each
+  other or the loop (they usually end on it; `chain` adds the curves
+  joined to them); or a curve feature's curve,
+  `{"feature": "F8"}`, one continuous guide of all its pieces ([Fill a Loop
+  through curve features](#fill-a-loop-through-curve-features)). A guide
+  has no continuity, no `to_face` and no `portions`; edges and points are
+  no guides.
+- The face must lie within 0.01 mm (`kGuideTolerance`) of every guide and
+  of the loop's curves. Refused at evaluation, in words: `the surface does
+  not run through a guide curve (a guide must lie inside the loop)`, its
+  detail naming the guide and its gap (`the face runs 0.0345 mm off guide
+  curve 2 (c6) at its farthest, more than 0.01 mm`), its places the guide
+  painted and the farthest point last; `the surface through the guide
+  curves does not follow the loop closely enough`; `the loop could not be
+  filled through its guide curves`.
+- Refused when added: guides of a network (`guide curves are for a boundary
+  loop; a network runs through its curves`), a guide of edges or a point
+  (`a guide curve of a boundary loop is sketch curves or a curve feature's
+  curve`), a guide sketch without curves (`a guide curve of a boundary loop
+  needs its curves`), a guide with a continuity or a face (`a guide curve
+  has no continuity: the surface runs through it`), `portions` on a guide,
+  and a curve that is both one of the loop's and a guide (`c5 is both a
+  boundary curve and a guide curve of the loop`).
+- The guides are references of the feature: an edited guide sketch makes
+  the face again.
+
+In the application (app/COMMANDS.md, "Surface modelling"): Fill a Loop has
+Guide Curves (`guides`, one entry per sketch in the order its first curve
+was picked); editing the feature restores them. A loop of sketch curves
+whose sketch has other curves joined to it (a handle beside a bowl's rim)
+is picked with Chain Selection off.
+
+Code: `core/model/src/features/boundary_surface.rs` (`read_guide`,
+`BoundarySurfaceDef::guides`), `core/model-base/src/surface_modelling.rs`
+(`BoundaryCurves::Loop`), `geometry/src/surface_fills.cpp` (`fill`,
+`guide_edges`, `check_guided`), `app/commands/SurfaceCommands.cpp`
+(`boundarySurfaceCommand`, `patchCommand`). Tests:
+`core/model-tests/features-surface/src/boundary_guides_tests.rs`,
+`geometry/tests/test_boundary_guides.cpp` (`geometry.boundary_guides`: a rim
+of seven arcs and two crossing guide arcs filled to one valid face of seven
+edges within 0.01 mm of both; the same rim without guides the flat disc; a
+guide outside the loop and a point refused),
+`tools/ui-surface-boundary-guides-test.sh`, and on a reported bowl design
+(under `MITCAD_MITCAD_REPORTED`, never committed) `cli.boundary_guides_reported`
+(`tools/cli/tests/boundary_guides_reported.json`): the bowl's rim of seven
+projected arcs filled flat without guides (its region's area), and through
+its four depth curves of three sketches to one face of the rim's seven
+edges that hangs down to the guides' lowest point; an edit of a guide
+sketch's radius makes it again deeper, and back the same; the handle's arc
+outside the rim as a guide refused.
+
+#### Fill a Loop through curve features
+
+A loop's `boundary` and its `guides` take, beside sketch curves and chains
+of edges, the curve of a feature that makes one (a Blend Curve, an
+Intersection Curve, a Composite Curve, a Curve on Face, an Offset Curve,
+...), named as a path names it, one entry per feature, as a network's
+curves do. A bridge between two separate surfaces, their free edges tangent
+(G1) and two Blend Curves between their corners:
+
+```json
+{"type": "boundary_surface", "boundary": [
+   {"feature": "F5"}, {"feature": "F6"},
+   {"body": "F3.b0", "openings": [{"opening": {"faces": ["F3:side(c5)"]}, "at": [[0, 5, 5]]}], "continuity": "g1"},
+   {"body": "F4.b0", "openings": [{"opening": {"faces": ["F4:side(c5)"]}, "at": [[40, 5, 20]]}], "continuity": "g1"}]}
+{"type": "boundary_surface", "boundary": [{"sketch": "F12", "curves": ["c9", "c10", "c11", "c12"]}],
+ "guides": [{"feature": "F13"}]}
+```
+
+- Each such curve is read as its pieces in order along it
+  (`EvalContext::feature_curve`, `one_feature_curve`), in space as the
+  feature made them, and given to the kernel as one chain of curves: a
+  boundary curve joined end to end with the loop's other chains (the loop's
+  order and closing as for sketch curves and edges), a guide one continuous
+  guide the face runs through, bounding and splitting nothing. The surface
+  runs through such a curve (G0): it has no face beside it and no plane, so
+  the kernel's fill takes it as a sketch curve at G0, and the faces beside
+  the loop's edges keep their own continuity (`continuity` of each chain of
+  edges).
+- The feature refers to each such feature (`references`): it comes after
+  it and is made again when it changes.
+- Refused when added, each in words that name the input (a person reads
+  which role, agents which feature): a feature that makes no curve (`a
+  boundary curve of the loop is a feature that makes no curve`, `a guide
+  curve of the loop is …`); a continuity on a feature's boundary curve (`a
+  curve feature's curve in a boundary loop has no continuity: the surface
+  runs through it`) or guide; `chain` or `portions` with it (`sketch curves
+  of a boundary need their sketch`); one feature twice among the boundary
+  curves or among the guides (`a curve feature is a boundary curve of the
+  loop more than once`, `… a guide curve of the loop more than once`) or in
+  both (`a curve feature is both a boundary curve and a guide curve of the
+  loop`).
+- Refused when the fill is made: a feature's curve with no pieces (`a
+  boundary curve of the loop has no curve`, `a guide curve of the loop has
+  no curve`) or pieces that do not join end to end, within the join
+  tolerance of their size (`a boundary curve of the loop is not one
+  continuous curve: its pieces do not join end to end`, the same for a
+  guide; the agents' detail names the feature and the two pieces), and a
+  loop that does not close. A feature's guide is held to the face as a
+  sketch guide is (within 0.01 mm, `check_guided`): a guide with a sharp
+  kink inside it (two lines meeting at a peak) is not one a smooth face
+  follows that closely, and the fill is refused in those words; a smooth
+  curve of several pieces (arcs meeting tangent) is followed.
+- Sketch curves cut at their joins and their portions apply to loops of
+  sketch curves alone.
+- Code: `core/model/src/features/boundary_surface.rs` (`Role`,
+  `BoundaryCurveRef::check`, `read`, `read_guide`, `one_feature_curve`).
+  Tests: `core/model-tests/features-surface/src/boundary_loop_feature_curves_4714_tests.rs`
+  (the bridge of two bodies' edges at G1 and two Blend Curves given to the
+  kernel as listed, its references, save and reopen, made again when a
+  blend changes to Curvature or a body moves; a Composite Curve of two
+  pieces bounding a loop and another guiding it; the refusals; a Move's
+  curve of two stretches apart as a guide and as a boundary curve),
+  `cli.boundary_loop_feature_curves` (the geometry kernel: the
+  bridge of two flat surfaces filled as one face, sewn to them and tangent
+  along both edges within 0.5°, with the blends Tangent and Curvature; a
+  Composite Curve of two tangent arcs, an arch, bounding a loop of five
+  edges up to its top, the loop of a patch of a cylinder with an arch at
+  its back too; another arch guiding a flat square up to it with four
+  edges; the refusals; saved and reopened).
+
+#### Network curves
+
+A network's `u` and `v` take sketch curves, edges, a feature's curve and
+(in `u` without `v`) a point. Edges come as Boundary Surface's Network
+writes them, one entry per click in click order (app/COMMANDS.md, "Surface
+Extrude's arrows and Network curves of edges"): a named edge of a solid or
+a surface body `{"body": "F3.b0", "edges": ["E{…}"]}`, an open edge of a
+surface body `{"body": "F2.b0", "openings": [{"opening": {"faces": [...]},
+"at": [[x, y, z]]}]}` (the opening's free edge nearest the point, as in
+[Chains of edges](#chains-of-edges)). Test:
+`core/model-tests/features-surface/src/surface_modelling_tests.rs`
+(`a_network_runs_through_single_named_and_open_edges_beside_sketch_curves`:
+two named edges one way, an open edge and a sketch line across, given to
+the kernel in that order, the feature referring to both bodies).
+
+#### Network curves of curve features
+
+```json
+{"type": "boundary_surface",
+ "u": [{"body": "F2.b0", "edges": ["E{F2:side(c18)|F2:side(c1)}"]},
+       {"body": "F3.b0", "edges": ["E{F3:side(c18)|F3:side(c1)}"]}],
+ "v": [{"feature": "F11"}, {"feature": "F12"}]}
+```
+
+- A network's curve may be the curve of a feature that makes one, one
+  entry per curve. The feature refers to each such feature (`references`):
+  it is evaluated after it and made again when it changes. Each is read as
+  its curve's pieces in order along it (`EvalContext::feature_curve`) and
+  given to the kernel as one curve; pieces that do not join end to end
+  (within the join tolerance of their size) are refused in words ("a curve
+  of the network is not one continuous curve"), the agents' detail naming
+  the feature and its pieces. A network runs through its curves (G0), so
+  no plane goes with such a curve.
+- Refused: a `feature` beside sketch curves, edges or a point in one entry
+  (`a boundary curve is sketch curves, a body's edges, a feature's curve or
+  a point, one of them`); a feature that makes no curve (a person reads
+  that a curve of the network is a feature that makes no curve, agents
+  which feature). A loop and its guides take features' curves too ([Fill a
+  Loop through curve features](#fill-a-loop-through-curve-features)).
+- A failure of the network names a feature's curve in its agents' legend
+  as `the curve of BlendCurve1` ([A network whose curves run on past their
+  crossings](#a-network-whose-curves-run-on-past-their-crossings)).
+- Code: `core/model/src/features/boundary_surface.rs`
+  (`BoundaryCurveRef::feature`, `one_feature_curve`, `network_curve`).
+  Tests: `core/model-tests/features-surface/src/boundary_network_feature_curves_3909_tests.rs`
+  (two Blend Curves crossing two 3D sketch lines given to the kernel in the
+  order listed, the references, save and reopen, made again when a blend or
+  a line changes, the legend naming the blends, the refusals),
+  `cli.boundary_network_blend_curves_reported` (the reported design: the two
+  bodies' edges and the two blends previewed and committed as one face, the
+  blends changed, saved and reopened).
+
+#### A network whose curves run on past their crossings
+
+A network with crossing curves (`u` and `v`) does not need its curves to
+end on the outer curves of the other way. Before the surface is fitted,
+every curve one way is met with every crossing curve (within 1e-3 mm; the
+curves' extrema, their nearest points, their ends on the other curve and
+their ends together) and each open curve is cut back to its first and last
+crossing, an end kept where the crossing lies within 1e-3 mm of it; a
+closed curve stays whole. The face then runs between the outer crossings,
+through every curve; the parts of the curves beyond them are left out.
+Curves of one sketch or of several are the same.
+
+The failures say in words which kind of problem it is:
+
+- `boundary surface: a curve one way does not meet a crossing curve (every
+  curve one way must cross every curve the other way)` (`curves one way do
+  not meet crossing curves` for several pairs): both curves of each pair
+  are painted (points along them and the two nearest points). The detail
+  names each pair by number, 1 the first listed, with the kernel's names of
+  its curves, its gap and its nearest points: `curve one way 2 (c5) and
+  crossing curve 2 (c7) do not meet: 0.5 mm apart at their nearest, (20,
+  10, 5.5) and (20, 10, 5)`.
+- `boundary surface: the curves cross, but no surface runs through them`:
+  every curve meets every other, and the fit fails all the same. The
+  crossings are painted; the detail gives the fit's report (`the surface
+  fit stopped (reparametrization failed at reparametrization, contacts up
+  to 0.0001 mm apart)`), a curve whose crossings are one point, and the
+  pairs that cross more than once.
+
+The model adds after the detail which sketch's curves the numbers are:
+`(curves one way: 1 Sketch1 c1, 2 Sketch1 c2, 3 Sketch1 c3; crossing
+curves: 1 Sketch2 c1, 2 Sketch3 c1)` (a chain of edges as `edges … of
+F2.b0`, `free edges of F2.b0`, a feature's curve as `the curve of
+BlendCurve1`, a point as `the point (x, y, z)`). The message itself names
+nothing.
+
+Code: `geometry/src/surface_fills.cpp` (`meeting_of`, `between_crossings`,
+`network_surface`), `core/model/src/features/boundary_surface.rs`
+(`network_legend`). Tests: `geometry.surface_modelling`
+(`test_a_network_runs_between_the_outer_crossings_of_curves_that_run_on`:
+three lines and two arcs on a cylinder, each running on 5 mm past the outer
+curves of the other way, give one face of the cylinder between the outer
+crossings, every curve within 1e-3 mm of it there;
+`test_a_network_names_the_pair_that_does_not_meet`: the middle line lifted
+0.5 mm off its crossing with the second arc is refused with that message,
+the pair and its gap in the detail),
+`core/model-tests/features-surface/src/surface_modelling_tests.rs`
+(`a_network_failure_names_the_sketches_of_its_curves`).
+
+#### A network of arcs and straight lines
+
+A network (`u` and `v`) whose curves of one way mix arcs with straight
+lines (or other polynomial curves) is built: over a block, one way an arc
+on the front side, a line across the top and an arc on the back side;
+crossing them an arc on the left side, a line across the top and an arc on
+the right side, the arcs meeting at the corners and the lines running
+between the arcs' tops. The fit (OCCT port patch 3898, `GeomFill_Gordon`
+and `GeomFill_NetworkSurface`) brings a family to one degree and one knot
+sequence, a line counting as a curve of weights 1; where the arcs' weights
+at the crossings do not agree as the exact construction needs, every arc
+gets weight 1 at its crossings (its shape kept), so that the face runs
+through every curve and not only near it.
+
+The face is refused, with `boundary surface: the curves cross, but no
+surface runs through them`, when the fit's own report puts it more than
+1e-3 mm off a curve (the detail: `the surface fit leaves the curves by up
+to … mm`); preview, feature and reopening take the same path
+(`network_surface`).
+
+Code: `geometry/src/surface_fills.cpp` (`network_surface`),
+`third_party/vcpkg-ports/opencascade/3898-geomfill-gordon-rational-network-with-polynomial-curves-and-unequal-contact-weights.patch`.
+Tests: `geometry.port.3898` (OCCT alone: the reported network, arcs of three
+heights across lines with unequal weights at the middle crossing),
+`geometry.surface_modelling` (`test_a_network_of_arcs_and_lines_runs_through_every_curve`: the reported
+network rebuilt from its measures, one valid face, its four corners the
+block's side corners, every curve within 1e-3 mm of it, the same face with
+the crossing curves listed the other way round).
+
+#### A network meeting faces along its outer curves
+
+A network (`u`, and `v` when given) may meet faces along its outer curves
+(a strip of two Blend Curves bridging two solid lugs, tangent to each lug
+where it leaves it). The first and the last curve of `u`, and of `v` when
+there are crossing curves, take a `continuity`, `g1` (tangent) or `g2`
+(tangent, and curved as the face across the curve):
+
+```json
+{"type": "boundary_surface",
+ "u": [{"feature": "F5"}, {"feature": "F6"}],
+ "v": [{"body": "F2.b0", "edges": ["E{F2:top|F2:side(c3)}"], "face": "F2:top", "continuity": "g1"},
+       {"body": "F4.b0", "openings": [{"opening": {"faces": ["F4:side(c1)"]}, "at": [[90, 10, 10]]}], "continuity": "g2"}]}
+{"type": "boundary_surface",
+ "u": [{"sketch": "F1", "curves": ["c1"], "continuity": "g1", "to_face": {"body": "F3.b0", "face": "F3:side(c2)"}},
+       {"feature": "F7"}],
+ "v": [{"feature": "F8"}, {"feature": "F9"}]}
+```
+
+- A chain of edges meets the face beside it: its edges' one face (an open
+  edge of a surface body), or `face` where an edge lies between two (a
+  solid's edge).
+- Sketch curves and a curve feature's curve meet the face `to_face` names:
+  `body` (a solid or a surface body, of the feature's component) and
+  `face`, a face that runs along the curve (within 0.01 mm, and within the
+  face's bounds). The feature refers to that body.
+- An inner curve has no continuity and no face: the surface runs through it
+  on both sides (`an inner curve of a network has no continuity: the
+  surface runs through it on both sides; only the first and the last curve
+  of each way meet a face`). A point has none either. `g0` (the default,
+  left out) is through the curve only; a sketch curve or feature's curve
+  with `g1` or `g2` needs its face (`… meets a face with its continuity:
+  pick the face it meets`), and a face goes with `g1` or `g2` only (`a face
+  to meet goes with G1 or G2: a curve of a network with G0 runs through the
+  curve only`).
+- Instead of `to_face`, `normal_to` names a plane that the surface leaves at
+  right angles: [Leaving a plane at right
+  angles](#leaving-a-plane-at-right-angles).
+- G3 is not offered: continuity in MitCad is G0 to G2 everywhere.
+
+How the surface is made (`geometry/src/surface_fills.cpp`, "A network
+meeting faces along its outer curves"): the surface through the curves
+(Coons, Gordon, or the loft without `v`), made polynomial where it is
+rational (approximated to 1e-5 mm and measured against the surface it came
+from; one left more than 0.001 mm off is refused, the place painted:
+`the surface through the curves is not smooth enough to be brought to a face
+or a plane along an outer curve`), then corrected side by side. Where a curve
+of such a network is not continuous in its second derivative as the kernel
+writes it (an arc of 150 degrees or more, a corner, a chain of tangent curves)
+and any curve is an arc or an ellipse, every arc and ellipse of the network
+runs by its length instead, as a polynomial within 1e-8 mm, and nothing is
+approximated afterwards; other networks keep their curves' own parameters. At
+stations along each side that meets a face (about one a millimetre, 16 to
+200), the slope across the side loses its part along the face's normal
+(G1), and with `g2` the bending across is made the face's normal curvature
+in that direction. The corrections, interpolated along the side, are
+carried across the surface by quintic Hermite bases that are 0 with their
+first two derivatives at the next curve of the side's way and beyond, as an
+exact B-spline added to the surface: the surface still runs through every
+curve and is as smooth across the next curve as it was. A network without
+continuity is not corrected. Refused in words (the place painted, the curve
+and the numbers in the detail): a face that does not run along its curve;
+a crossing curve that does not leave the face as the continuity asks where
+it starts on the side (a G1 side needs the crossing curves tangent to the
+face there, a G2 side also curved as the face across, as a Blend Curve with
+Curvature ends leaving a straight edge is), which the correction would move
+off itself by more than 0.001 mm; a side left more than 0.001 rad off its
+face's tangent plane, or (G2) curved across otherwise than the face by more
+than 2 % (as Continuity Analysis's default).
+
+In the application: Boundary Surface's Type Network has an **Own
+Continuity** list, a row for each outer curve that meets a face
+(`app/COMMANDS.md`, "Boundary Surface: a network meeting faces").
+
+Code: `core/model/src/features/boundary_surface.rs`
+(`check_network_continuity`, `CurveFaceRef`, `read_face`),
+`core/model-base/src/surface_modelling.rs` (`CurveFace`,
+`BoundaryCurve::Curves`'s `face`), `core/ffi-kernel/src/kernel/surface_fills.rs`
+and `core/cpp/bridge/surface_fills.cpp` (`BoundaryData`'s `face_body` and
+`face`), `geometry/src/surface_fills.cpp` (`meeting_faces`, `meet_side`,
+`check_runs_through`, `check_met`), `app/commands/SurfaceCommands.cpp`
+(`addCurveContinuity`, `loadCurveContinuity`). Tests:
+`core/model-tests/features-surface/src/boundary_network_continuity_4571_tests.rs`
+(the report's network of two Blend Curves and two surface bodies' open
+edges, G0, G1 and G2 given the kernel, kept in the design file; feature
+curves and sketch curves outside with picked faces, a loft's last curve;
+refusals in words) and `cli.boundary_network_continuity_4571`
+(`tools/cli/tests/boundary_network_continuity_4571.json`, the real kernel:
+two walls bridged by Blend Curves, the walls' edges G1 then G2, and a strip
+whose crossing curves are sketch curves with the walls' faces picked;
+stitched, Continuity Analysis measures the strips' edges on the walls G1 or
+better, then G2; a Tangent blend refused for G2; without continuity the
+strip is G0 there); `geometry.boundary_face_long_arc` (through an arc of 159
+degrees).

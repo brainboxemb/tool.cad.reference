@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Moves a folder of a component in the browser (with `with`, several of the same list, in that order) to a place among the folders of its list; the design keeps the order. The folders stay before the rows in no folder, and nothing in a folder changes its place. One undo step that recomputes nothing. Refused: a folder the list does not have, an index past the end, the folders of components in a component linked from another file. Result: index, folders (the list's folders in their order). Its reference: model_reference {\"command\": \"reorder_folder\"}.",
+  "examples": [
+    {
+      "cmd": "reorder_folder",
+      "component": "C0",
+      "folder": "Glass",
+      "index": 0,
+      "kind": "bodies"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "reorder_folder"
+    },
+    "component": {
+      "description": "The component: its uid (C2; C0 the root) or name",
+      "type": "string"
+    },
+    "folder": {
+      "description": "The folder's name",
+      "type": "string"
+    },
+    "index": {
+      "description": "Its new place among the list's folders, counted without those moved (0: first)",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "kind": {
+      "description": "The list: the components placed in it, or its Bodies, Sketches or Construction folder",
+      "enum": [
+        "components",
+        "bodies",
+        "sketches",
+        "construction"
+      ],
+      "type": "string"
+    },
+    "with": {
+      "default": [],
+      "description": "Other folders of the list that go after it, in this order",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "component",
+    "kind",
+    "folder",
+    "index"
+  ],
+  "title": "reorder_folder",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

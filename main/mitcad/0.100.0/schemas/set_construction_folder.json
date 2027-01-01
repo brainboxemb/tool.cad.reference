@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Lists construction geometry (a plane, axis, point, coordinate system or curve feature) in a folder of its component's Construction folder in the browser (organization only), or in the Construction folder itself. Result: folder. Its reference: model_reference {\"command\": \"set_construction_folder\"}.",
+  "examples": [
+    {
+      "cmd": "set_construction_folder",
+      "folder": "Ribs",
+      "uid": "F1"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "set_construction_folder"
+    },
+    "folder": {
+      "description": "The folder's name; null or left out: the Construction folder itself",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "uid": {
+      "description": "The construction feature",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "uid"
+  ],
+  "title": "set_construction_folder",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

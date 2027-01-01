@@ -1,0 +1,45 @@
+[
+  {
+    "brief": false,
+    "command": "fold_occurrence_move",
+    "path": "Components and occurrences > Component commands and queries",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Keep as Placement: deletes a Move of components (move_occurrence) and keeps the place it gives each of them as the component's own placement, all in one undo step; nothing moves. Result: deleted (the Move), occurrences (occurrence, name, transform). Its reference: model_reference {\"command\": \"fold_occurrence_move\"}.",
+      "examples": [
+        {
+          "cmd": "fold_occurrence_move",
+          "feature": "F7"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "fold_occurrence_move"
+        },
+        "feature": {
+          "description": "The Move (move_occurrence)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "feature"
+      ],
+      "title": "fold_occurrence_move",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Refused, naming it, while another feature places a component too or a feature before the Move uses where one is (a joint, a constraint, a rigid group, a cut or geometry linked across components), and for a grounded component.",
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Component commands and queries",
+    "sections": [],
+    "text": "Components and occurrences > Component commands and queries\n\n| Command | Fields | Result |\n|---|---|---|\n| `fold_occurrence_move` | `feature` (a `move_occurrence` feature) | `deleted`: the Move; `occurrences`: each component it moved, `occurrence`, `name`, `transform` (its own placement now, rows); undo step `Keep as Placement: Move1` |\n\n#### Components and occurrences > Component commands and queries > Occurrences and placements in commands\n\n- **Keeping a Move as the placement.** `fold_occurrence_move` (the\n  application's Keep as Placement, `core/model/src/document/fold_move.rs`)\n  deletes a `move_occurrence` feature and makes the place it gives each of\n  its occurrences the occurrence's own placement, all of them or none, in\n  one undo step. Nothing moves: the features after the Move find the\n  occurrences where it put them, and a free part that a flexible occurrence\n  keeps at a place of its own stays there. The parameters the Move owned go\n  with it, as when it is deleted. Refused, with nothing changed:\n  - an occurrence another feature before the marker places too (`Lid:1 is\n    placed by Move2 too; …`: a Move, a captured position, a pattern's copy),\n    a grounded one, a part of a linked design and one posed for the session\n    (`Lid:1 is posed; reset its pose first`);\n  - a feature before the Move that uses where an occurrence is, since it\n    would see it moved (`features before Move1 use where Lid:1 is: Joint1.\n    …`): a joint, constraint set or rigid group of it, a cut that can reach\n    from one component into another, geometry linked between it and another\n    component, a pattern of components it is in. What is built inside the\n    moved component from its own geometry goes with it and does not count,\n    and neither does a suppressed feature;\n  - a Move that is suppressed, after the timeline marker or without a\n    result, one another feature refers to, and any other feature.\n",
+    "truncated": false
+  }
+]

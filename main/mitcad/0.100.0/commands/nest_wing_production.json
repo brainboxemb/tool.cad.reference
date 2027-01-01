@@ -1,0 +1,75 @@
+[
+  {
+    "brief": false,
+    "command": "nest_wing_production",
+    "path": "Wing parts",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Nests the flat parts of a Wing Structure on sheets, one nest for each material, thickness and grain, named by them; the grain runs along the sheet's width. Run again after an edit it nests the same nests again and deletes those of groups that are gone. Result: nests (each as nest_parts gives it, with name and marks) and removed (names). Its reference: model_reference {\"command\": \"nest_wing_production\"}.",
+      "examples": [
+        {
+          "cmd": "nest_wing_production",
+          "height": 300,
+          "uid": "F2",
+          "width": 1000
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "nest_wing_production"
+        },
+        "edge": {
+          "description": "Between a part and the sheet's edge; 10 mm when left out",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "height": {
+          "description": "The sheets' height, mm or an expression",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "spacing": {
+          "description": "Between parts; 6 mm when left out",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "uid": {
+          "description": "The Wing Structure, by uid (F2)",
+          "type": "string"
+        },
+        "width": {
+          "description": "The sheets' width, along the grain, mm or an expression",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "cmd",
+        "uid",
+        "width",
+        "height"
+      ],
+      "title": "nest_wing_production",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Wing parts",
+    "sections": [],
+    "text": "## Wing parts\n\n| Query | Fields | Answer |\n|---|---|---|\n| `wing_production` | `uid`, a computed Wing Structure | `structure` (its name), `parts`, `groups`, `stock`, `totals` and `left_out`, below. Nothing changes in the design |\n\n```json\n{\"query\": \"wing_production\", \"uid\": \"F2\"}\n```\n\nIt lists the bodies the structure has now, so an edit leaves no part of before:\n\n- `parts`: `mark`, `name`, `body`, `kind` (`rib`, `spar`, `joined`, `edge`,\n  `skin`, `joint`, `control`, `hinge`), `side` (`left`, `right`, seen from the\n  seat, or `both`), `panel`, `quantity` (how often the design places it),\n  `material` and `material_name` (null without one), `form`, `size` (`12 x 1\n  mm`), `thickness`, `length`, `end_angles` (radians), `grain`, `volume`,\n  `mass` (kg; null without a material), `output` (`dxf`: cut from its outline,\n  or `3d`) and `reason`, why it has no outline;\n- `groups`: the flat parts by `material`, `thickness` and `grain`, with\n  `material_name`, `marks` and `quantity`;\n- `stock`: bars, rods, tubes and blocks by `material`, `form` and `size`, with\n  `marks`, `lengths` and `total_length`;\n- `totals`: `parts`, `volume`, `mass` and `without_material`, the marks of the\n  parts whose mass is not counted;\n- `left_out`: the wing that is only the shape, and bodies that a later feature\n  used up.\n\nThe **mark** is made of the rib's or the part's key and its side, `R1-P1.3-L`,\nso it stays with its part when others come and go, and two ribs of one size\nhave two.\n\n```json\n{\"cmd\": \"export_wing_production\", \"uid\": \"F2\", \"directory\": \"wing\"}\n```\n\n`export_wing_production` writes into a folder that is there: a DXF in\nmillimeters of each flat part, with its openings and its mark as a text on the\nlayer `LABEL`; a STEP file of each other part; and `<structure> Parts.csv`, the\nlist with every part's file. `marks` takes only some of them. A file that is\nthere is written over only with `\"replace\": true`. The answer has `files`\n(`name`, `kind`, `mark`, `body`), `stale` (files that the folder's earlier list\nnames and the wing no longer has; they are not deleted) and `warnings`.\n\n```json\n{\"cmd\": \"nest_wing_production\", \"uid\": \"F2\", \"width\": 1000, \"height\": 300}\n```\n\n`nest_wing_production` nests the flat parts on sheets of `width` along the\ngrain and `height`, a [nest](manufacturing.md) for each group, with\n`spacing` and `edge` as `nest_parts` has them. Called again after an edit it\nnests the same nests again and deletes those of groups that are gone. The\nanswer: `nests`, each as `nest_parts` gives it with `name` and `marks`, and\n`removed`. One undo step.\n\n",
+    "truncated": false
+  }
+]

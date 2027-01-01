@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Places a panel on a face or a slot frame of the frame's profiles. Result: component, occurrence, part, mounts, bound, fits, adds. model_reference {\"section\": \"BUILD: profile assemblies\"} (its Commands and Placement). Its reference: model_reference {\"command\": \"build_panel\"}.",
+  "examples": [
+    {
+      "at": {
+        "occurrence": "C1",
+        "point": [
+          0,
+          0,
+          300
+        ]
+      },
+      "cmd": "build_panel",
+      "part": {
+        "source": "S3"
+      },
+      "thickness": 6
+    }
+  ],
+  "properties": {
+    "at": {
+      "additionalProperties": false,
+      "description": "Where it goes: a face or a slot frame of one of the frame's profiles; the fields are in the reference's Placement",
+      "properties": {
+        "across": {
+          "default": "middle",
+          "description": "In parallel: centered on the side picked, or on the slot picked or nearest point",
+          "enum": [
+            "middle",
+            "slot"
+          ],
+          "type": "string"
+        },
+        "direction": {
+          "description": "On an end: the new part's axis; for the first part the axis it runs along (+Z)",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "from": {
+          "default": "a",
+          "description": "What offset is measured from on a side",
+          "enum": [
+            "a",
+            "b",
+            "middle",
+            "gap"
+          ],
+          "type": "string"
+        },
+        "geometry": {
+          "description": "What was picked, a face or a frame of a placed part, or for the first part a plane, a point or a face; left out: grounded at point: a text (\"xy\", \"F4\" a plane or a joint origin) or an object: {\"mount\": \"F7:mount(end_b)\"} a placed part's frame, {\"body\": \"F7.b0\", \"face\": \"F7:end_b\"} a face, {\"body\", \"edge\"} an edge",
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "occurrence": {
+          "description": "A path from the BUILD host (uids or names); \"\" for its own geometry",
+          "type": "string"
+        },
+        "offset": {
+          "description": "On a side: the offset from `from`; on a turned end: the new part's end from the target's outer side: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "place": {
+          "default": "auto",
+          "description": "A side or an end; auto: the pick decides; parallel: along the profile picked, a long face on its side (mitcad#2201)",
+          "enum": [
+            "auto",
+            "side",
+            "end",
+            "parallel"
+          ],
+          "type": "string"
+        },
+        "point": {
+          "description": "Where it was picked, in the host's coordinates, mm. A part that lies (its direction along the plane) rests on the point's plane: its axis is half its height above the point, which the answer's lifted and axis say. To have the axis at the point, give the point that much lower, or place it on a frame or by two points (to)",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "snap": {
+          "description": "The app's least snap distance, mm",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "cmd": {
+      "const": "build_panel"
+    },
+    "faces": {
+      "description": "A sheet on a face: more faces it covers",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "geometry": {
+            "description": "The face: a text (\"xy\", \"F4\" a plane or a joint origin) or an object: {\"mount\": \"F7:mount(end_b)\"} a placed part's frame, {\"body\": \"F7.b0\", \"face\": \"F7:end_b\"} a face, {\"body\", \"edge\"} an edge",
+            "type": [
+              "string",
+              "object"
+            ]
+          },
+          "occurrence": {
+            "description": "A path from the BUILD host (uids or names)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "geometry"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "name": {
+      "description": "Its name",
+      "type": "string"
+    },
+    "parameters": {
+      "description": "Other source parameters by name: values or expressions",
+      "type": "object"
+    },
+    "part": {
+      "additionalProperties": false,
+      "description": "The panel: {\"source\": \"S<n>\", \"config\"} reuses a source of the design; {\"library\", \"component\", \"config\"} takes a component of a library installed in MitCad",
+      "properties": {
+        "component": {
+          "description": "The component's id in the library",
+          "type": "string"
+        },
+        "config": {
+          "description": "Its configuration row (a size); left out: the source's default",
+          "type": "string"
+        },
+        "library": {
+          "description": "The library's id (the installed_libraries query)",
+          "type": "string"
+        },
+        "parameters": {
+          "description": "Values of its options by name (expressions of the design's parameters); the command's own parameters win",
+          "type": "object"
+        },
+        "rev": {
+          "description": "The library's version, a tag or a commit; left out: the newest installed",
+          "type": "string"
+        },
+        "source": {
+          "description": "A source of the design",
+          "pattern": "^S[0-9]+$",
+          "type": "string"
+        },
+        "standards_region": {
+          "description": "Names it by the first standard of this region that its row has, kept with it; left out, or none of the region: the row's first standard. A part already placed keeps its own as long as it is of the same component",
+          "enum": [
+            "international",
+            "europe",
+            "north_america",
+            "japan",
+            "korea",
+            "china",
+            "india"
+          ],
+          "type": "string"
+        },
+        "url": {
+          "description": "The library's address; left out: any installed library of that id",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "thickness": {
+      "description": "Its thickness, for a part whose thickness is a parameter: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "at",
+    "part"
+  ],
+  "title": "build_panel",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "MCP runs it with part.source, a source the design has (\"S1\": the library_parts query lists them), or with part.library and part.component, a component of a library installed in MitCad (the installed_libraries query lists them; read from this computer, never fetched); a library that is not installed is refused: install it in MitCad first.",
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

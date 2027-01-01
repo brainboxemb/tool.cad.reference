@@ -1,0 +1,58 @@
+[
+  {
+    "brief": false,
+    "command": "pose_by_move",
+    "path": "Assembly poses and positions > Assembly Pose",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Poses the occurrences a move_occurrence definition moves where it would put them, for this session, without adding the Move (Pose Component). Its preview is the Move's. Result: posed (uids), names. Its reference: model_reference {\"command\": \"pose_by_move\"}.",
+      "examples": [
+        {
+          "cmd": "pose_by_move",
+          "def": {
+            "occurrences": [
+              "O1"
+            ],
+            "transform": {
+              "type": "translate_xyz",
+              "x": 0,
+              "y": 40,
+              "z": 0
+            },
+            "type": "move_occurrence"
+          }
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "pose_by_move"
+        },
+        "component": {
+          "description": "The component the Move would be in (uid or name); the active one when left out",
+          "type": "string"
+        },
+        "def": {
+          "description": "A move_occurrence feature definition: occurrences and transform",
+          "type": "object"
+        }
+      },
+      "required": [
+        "cmd",
+        "def"
+      ],
+      "title": "pose_by_move",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Assembly Pose",
+    "sections": [],
+    "text": "Assembly poses and positions > Assembly Pose\n\n| Command | Fields | Result |\n|---|---|---|\n| `pose_by_move` | `def` (a `move_occurrence` definition: `occurrences` and `transform`; required), `component` (the component the Move would be in, uid or name; the active one when left out) | `posed` (uids), `names`; Pose Component: the occurrences the definition moves, each posed where its preview puts them (as `pose_occurrence` poses it), without adding the Move; an occurrence the definition does not move is not posed. Its preview (`preview` with this command) is the Move's `add_feature` preview |\n\n### Assembly poses and positions > Assembly Pose\n\n```json\n{\"cmd\": \"pose_occurrence\", \"occurrence\": \"Arm:1\", \"by\": {\"translation\": [0, 40, 0]}}\n{\"cmd\": \"set_assembly_pose\", \"occurrence\": \"Arm:1\", \"on\": true}\n{\"cmd\": \"reset_assembly_pose\", \"occurrence\": \"Arm:1\"}\n{\"cmd\": \"pose_by_move\", \"def\": {\"type\": \"move_occurrence\", \"occurrences\": [\"O1\"], \"transform\": {\"type\": \"translate_xyz\", \"x\": 0, \"y\": 40, \"z\": 0}}}\n```\n\n- **Refusals.** `pose_occurrence` and `pose_by_move` refuse a joined\n  occurrence (`a component that joints or constraints hold is not posed:\n  drag it to move it along them`), a grounded one (`a grounded component\n  is not posed: unground it to pose it`), one of a linked design, and a\n  `by` that is not a rotation and a translation (`a pose is a rotation\n  and a translation`). Every command of this section refuses an\n  occurrence a pattern places (`a component that a pattern places moves\n  only with its pattern`). `pose_by_move` refuses a definition that is\n  not a `move_occurrence` (`Pose Component moves components: pick a\n  component, not a body`).\n\n## Movement levels of components\n\nA component placed by the step just before (an insertion or a paste\nfollowed by its placement) is still being placed: its Move or placement\nis kept. The poses (`pose_occurrence`, `set_assembly_pose`,\n`reset_assembly_pose`, `pose_by_move`, `pose_occurrences`, `undo_pose`,\n`redo_pose`) change no design and are never\nrefused by the movement; the application refuses posing at the `joints`\nlevel itself. Let It Hang writes no placement and is not limited.\n\n## The history of drag poses\n\n- **Only drags.** `pose_occurrence`, `pose_by_move`, `set_assembly_pose` and\n  `reset_assembly_pose` record nothing. What they posed otherwise since, and\n  what a joint, a grounding or a pattern holds now, a step leaves as it is;\n  a step with nothing left to move is passed over.\n",
+    "truncated": false
+  }
+]

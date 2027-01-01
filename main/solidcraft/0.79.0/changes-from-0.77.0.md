@@ -1,0 +1,207 @@
+# 0.77.0 → 0.79.0
+
+Registry comparison; not a runtime compatibility guarantee.
+
+## Added (33)
+
+- `annotation.check.audit`
+- `annotation.check.compare`
+- `annotation.datum_system.list`
+- `annotation.graphics.read`
+- `annotation.zone.save_check`
+- `body.visual_style`
+- `browser.name_order`
+- `browser.see_through`
+- `browser.toggle_bodies`
+- `canvas.check_dimensions`
+- `drawing.dimension.compare`
+- `drawing.sketch.line_weight`
+- `file.export_parts`
+- `form.prototype.edit_curve`
+- `inspect.section.curves`
+- `inspect.undercuts`
+- `inspect.value_at`
+- `measurement.add`
+- `measurement.delete`
+- `measurement.edit`
+- `measurement.list`
+- `motion.motor_check`
+- `occurrence.rename`
+- `route.guide`
+- `select.same_surface`
+- `sketch.snap.hold`
+- `tab.view.preview_selection`
+- `timeline.inspect_pick`
+- `tolerance.study.evaluate`
+- `tolerance.study.simulate`
+- `view.body_styles`
+- `view.roll_left`
+- `view.roll_right`
+
+## Removed (0)
+
+None.
+
+## Changed (159)
+
+- `annotation.check`: params
+- `annotation.frame.add`: params
+- `annotation.frame.edit`: params
+- `annotation.zone.check`: params
+- `appearance.assign`: params
+- `assembly.drag_scope`: params
+- `assembly.mass_properties`: icon
+- `body.mass`: icon
+- `browser.visibility`: params
+- `component.break_link`: params
+- `component.capture_position`: params
+- `component.from_bodies`: params
+- `component.links`: params
+- `component.mirror`: params
+- `component.physical_override`: icon
+- `component.properties`: icon
+- `component.update_links`: params
+- `construct.axis.normal_to_face`: params
+- `construct.plane.along_path`: params
+- `construct.plane.at_angle`: params
+- `construct.plane.axis_point`: params
+- `construct.plane.midplane`: params
+- `construct.plane.offset`: params
+- `construct.plane.perpendicular`: params
+- `construct.plane.square_to_line`: params
+- `construct.plane.tangent`: params
+- `construct.plane.three_points`: params
+- `construct.plane.two_edges`: params
+- `doc.open`: params
+- `doc.recover`: params
+- `drawing.center_circle.add`: params
+- `drawing.center_circle.edit`: params
+- `drawing.center_marks.from_holes`: params
+- `drawing.check`: params
+- `drawing.create`: params
+- `drawing.dimension.add`: params
+- `drawing.dimension.attach`: params
+- `drawing.dimension.edit`: params
+- `drawing.dimension.from_model`: params
+- `drawing.dimension.inspect`: params
+- `drawing.dimension.repair`: params
+- `drawing.gdt.frame.add`: params
+- `drawing.gdt.frame.edit`: params
+- `drawing.inspect`: params
+- `drawing.note.add`: params
+- `drawing.note.edit`: params
+- `drawing.scene.hit`: params
+- `drawing.set`: params
+- `drawing.sheet.add`: params
+- `drawing.sheet.set`: params
+- `drawing.sketch.inspect`: params
+- `drawing.table.edit`: params
+- `drawing.view.auxiliary`: params
+- `drawing.view.base`: params
+- `drawing.view.edit`: params
+- `drawing.view.flat`: params
+- `drawing.view.inspect`: params
+- `drawing.view.projected`: params
+- `drawing.view.snapshot`: params
+- `file.export`: params
+- `file.export_step`: params
+- `file.insert_step`: params
+- `file.new`: params
+- `form.prototype.insert_points`: params
+- `form.prototype.tool.preview`: params
+- `form.prototype.topology`: params
+- `frame.end_plate`: params
+- `frame.end_plate.inspect`: params
+- `frame.end_plate.split`: params
+- `frame.member`: params
+- `frame.profile.insert`: params
+- `frame.profile.list`: params
+- `frame.profile.properties`: params
+- `inspect.clearance`: params
+- `inspect.compare`: params
+- `inspect.measure`: params
+- `inspect.parameter_variants`: params
+- `inspect.section`: params
+- `inspect.section.list`: params
+- `inspect.section.measure`: params
+- `inspect.zebra`: params
+- `joint.create`: params
+- `joint.edit`: params
+- `joint.origin`: params
+- `joint.sweep`: params
+- `model.edges`: params
+- `model.faces`: params
+- `motion.simulate`: params
+- `motion.study`: params
+- `occurrence.copy`: params
+- `occurrence.move`: params
+- `occurrence.properties`: icon
+- `parameters.change`: params
+- `parts.insert`: params
+- `parts.library`: params
+- `render.batch`: params
+- `render.library.surface.unbind`: params
+- `route.create`: params
+- `route.edit`: params
+- `route.list`: params
+- `selection.delete`: params
+- `sketch.constraint.equal`: params
+- `sketch.construction_line`: params
+- `sketch.construction_line.angle`: params
+- `sketch.construction_line.bisector`: params
+- `sketch.construction_line.horizontal`: params
+- `sketch.construction_line.parallel`: params
+- `sketch.construction_line.perpendicular`: params
+- `sketch.construction_line.tangent_at`: params
+- `sketch.construction_line.tangent_external`: params
+- `sketch.construction_line.tangent_two`: params
+- `sketch.construction_line.vertical`: params
+- `sketch.create`: params
+- `sketch.dimension`: params
+- `sketch.edit_text`: params
+- `sketch.equation_curve`: params
+- `sketch.equation_curve.edit`: params
+- `sketch.extend`: params
+- `sketch.insert_svg`: params
+- `sketch.intersect`: params
+- `sketch.project_to_surface`: params
+- `sketch.redefine`: params
+- `sketch.slot.overall`: params
+- `sketch.spline.fit_point`: params
+- `sketch.text`: params
+- `solid.chamfer`: params
+- `solid.convert_blend`: params
+- `solid.extrude`: params
+- `solid.fillet`: params
+- `solid.hole`: params
+- `solid.mirror`: params
+- `solid.offset_face`: params
+- `solid.pattern.circular`: params
+- `solid.pattern.path`: params
+- `solid.pattern.rectangular`: params
+- `solid.rib`: params
+- `solid.sweep`: params
+- `solid.tab_slot`: params
+- `solid.thread`: params
+- `solid.web`: params
+- `surface.boundary`: params
+- `surface.extend`: params
+- `surface.extrude`: params
+- `surface.match`: params
+- `surface.patch`: params
+- `surface.sweep`: params
+- `timeline.add`: params
+- `timeline.delete`: params
+- `timeline.dependents`: params
+- `timeline.edit`: params
+- `timeline.export_script`: params
+- `timeline.inspect`: params
+- `timeline.move_many`: params
+- `timeline.redefine`: params
+- `timeline.reorder`: params
+- `timeline.reorder_many`: params
+- `timeline.suppress`: params
+- `view.normal_to`: params
+- `view.visual_style`: params
+
+Unchanged: 1112. See JSON for exact before/after values.

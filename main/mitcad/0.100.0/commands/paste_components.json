@@ -1,0 +1,50 @@
+[
+  {
+    "brief": false,
+    "command": "paste_components",
+    "path": "Components copied into another design > paste_components",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Paste New of components the copy_components query copied from another design: independent copies in the active component, at the timeline marker, with their nested components, names, placements, features and parameters, placed in the active component's coordinates as they were in the copied design's. A component placed more than once stays one component. No link. One undo step. Result: components (each component, occurrence, name), component (the active one); link_messages say what the copy does not have. Its reference: model_reference {\"command\": \"paste_components\"}.",
+      "examples": [
+        {
+          "cmd": "paste_components",
+          "copied": {
+            "design": "…",
+            "names": [
+              "Slide:1"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "paste_components"
+        },
+        "copied": {
+          "description": "The copy as the copy_components query gives it, unchanged",
+          "type": "object"
+        }
+      },
+      "required": [
+        "cmd",
+        "copied"
+      ],
+      "title": "paste_components",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "paste_components",
+    "sections": [
+      "paste_components"
+    ],
+    "text": "Components copied into another design > paste_components\n\n| Command | Fields | Result |\n| --- | --- | --- |\n| `paste_components` | `copied` (the answer of `copy_components`, unchanged) | `components` (each `component`, `occurrence`, `name`), `component` (the active one), `link_messages` (the copy's `notes`, and what else was left out); undo step `Paste New Slide` or `Paste New 2 Components` |\n\n## Mass property overrides\n\n- **Copies without the link.** `paste_new`, `paste_components` and\n  `insert_component` or a library insert with `link` false make components\n  without a link. What a link gave them is written into `mass_overrides` as\n  the copy's own, this design's own override of the same target first. The\n  override of a component that came in flat is then the component's when\n  the component holds no other bodies, else the body's when it stands for one;\n  one of several of its bodies is left out, and `link_messages` says so.\n  The same is done when the linked component is deleted and components of\n  its design stay placed, shared by a `paste_new` of it.\n\n### Commands > paste_bodies\n\n- In the application: Copy on body and component rows of the Browser and\n  on bodies and components selected in the view, Paste on the active\n  component's row or over empty space in the view, in any design window\n  ([app/COMMANDS.md](../../../../app/COMMANDS.md), \"Copy and Paste of\n  bodies between designs\"). A copy of chosen parts with their history is\n  `insert_component` with `link: false` and `parts` ([A copy of chosen\n  parts of a design](#a-copy-of-chosen-parts-of-a-design)); components with\n  their history go with\n  [`paste_components`](#components-copied-into-another-design).\n\n## Components copied into another design\n\nPaste New of components from another design: the query\n`copy_components` takes them with their history, the command\n`paste_components` makes independent copies of them. The visible bodies\nalone: [`copy_bodies`](#copy_bodies) and [`paste_bodies`](#paste_bodies).\n\n### Components copied into another design > paste_components\n\n```json\n{\"cmd\": \"paste_components\", \"copied\": {\"design\": \"…\", \"names\": [\"Slide:1\"]}}\n```\n",
+    "truncated": false
+  }
+]

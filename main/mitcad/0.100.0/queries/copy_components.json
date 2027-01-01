@@ -1,0 +1,15 @@
+[
+  {
+    "brief": false,
+    "path": "Components copied into another design > copy_components",
+    "permitted": true,
+    "purpose": "Copies components (occurrence paths) as they are now, unsaved edits included, with what is placed in them, their features, parameters and names, for the paste_components command of another design. notes say which features are left out and which components come as bodies. Nothing changes.",
+    "query": "copy_components",
+    "section": "copy_components",
+    "sections": [
+      "copy_components"
+    ],
+    "text": "Components copied into another design > copy_components\n\n| Query | Fields | Result |\n| --- | --- | --- |\n| `copy_components` | `occurrences` (occurrence paths, uids or names; one inside another chosen one comes with that one only) | `design` (the chosen components as a design file's text), `folder` (the folder of the design copied from; left out for one never saved), `names` (the chosen occurrences' names), `notes` (what the copy does not have, a line each; left out when there is nothing to say) |\n\n## Components copied into another design\n\nPaste New of components from another design: the query\n`copy_components` takes them with their history, the command\n`paste_components` makes independent copies of them. The visible bodies\nalone: [`copy_bodies`](#copy_bodies) and [`paste_bodies`](#paste_bodies).\n\n### Components copied into another design > copy_components\n\n```json\n{\"query\": \"copy_components\", \"occurrences\": [\"O1\"]}\n```\n\n### Components copied into another design > paste_components\n\n| Command | Fields | Result |\n| --- | --- | --- |\n| `paste_components` | `copied` (the answer of `copy_components`, unchanged) | `components` (each `component`, `occurrence`, `name`), `component` (the active one), `link_messages` (the copy's `notes`, and what else was left out); undo step `Paste New Slide` or `Paste New 2 Components` |\n",
+    "truncated": false
+  }
+]

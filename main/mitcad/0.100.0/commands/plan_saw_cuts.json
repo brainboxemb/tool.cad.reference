@@ -1,0 +1,165 @@
+[
+  {
+    "brief": false,
+    "command": "plan_saw_cuts",
+    "path": "Saw plans: plan_saw_cuts, saw_plan and search_saw_savings",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "A saw plan: rectangular sheet parts cut from sheets with straight cuts from edge to edge, for a table or panel saw, on the fewest sheets; then the largest useful piece is left over in one, with the least sawing (sheets ripped into strips, few cuts and fence settings). Without drawing a new plan of every visible sheet part of the design, kept in the component's Drawings folder with a page for each different sheet; with drawing that plan with the given fields changed. With drawing alone the plan is computed again from the design as it is now. Parts of each thickness and material get sheets of their own. The grain runs along a sheet's longer side. Result: drawing, name, component, count, groups (thickness, material, count, bound, optimal, used, largest_left_over, sheets with their parts, steps and notes), warnings. Its reference: model_reference {\"command\": \"plan_saw_cuts\"}.",
+      "examples": [
+        {
+          "cmd": "plan_saw_cuts",
+          "stocks": [
+            {
+              "height": 2440,
+              "width": 1220
+            }
+          ]
+        },
+        {
+          "cmd": "plan_saw_cuts",
+          "drawing": "Saw Plan 1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "plan_saw_cuts"
+        },
+        "component": {
+          "description": "The component whose Drawings folder a new plan goes to; the root when left out",
+          "type": "string"
+        },
+        "drawing": {
+          "description": "The saw plan to change, by id or name; left out, a new one",
+          "type": "string"
+        },
+        "kerf": {
+          "description": "The saw's kerf; 4 mm in a new plan: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "name": {
+          "description": "Its name",
+          "type": "string"
+        },
+        "narrow": {
+          "description": "A strip over narrower than this is warned about; 10 mm in a new plan: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "parts": {
+          "description": "The parts; null, or left out of a new plan, for every visible sheet part of the design",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "around": {
+                "description": "A part that is no rectangle is sawn as the rectangle around it",
+                "type": "boolean"
+              },
+              "body": {
+                "description": "The sheet part's body, by uid",
+                "type": "string"
+              },
+              "count": {
+                "description": "How many; as many as the design places when left out",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "grain": {
+                "description": "The part's side along the sheet's grain: its longer side, its shorter side, or either (the default)",
+                "enum": [
+                  "length",
+                  "width",
+                  "free"
+                ],
+                "type": "string"
+              },
+              "left_out": {
+                "description": "Made of other material: listed, not cut",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "body"
+            ],
+            "type": "object"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "stocks": {
+          "description": "The sheets there are; one of 1220 x 2440 when a new plan gives none",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "count": {
+                "description": "How many there are for each thickness and material; as many as needed when left out",
+                "minimum": 1,
+                "type": "integer"
+              },
+              "height": {
+                "description": "The sheet's length: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "thickness": {
+                "description": "Only for parts of this thickness: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "width": {
+                "description": "The sheet's width: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+                "type": [
+                  "number",
+                  "string"
+                ]
+              }
+            },
+            "required": [
+              "width",
+              "height"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "trim": {
+          "description": "What is trimmed off each edge of a sheet first; 0 in a new plan: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "plan_saw_cuts",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Saw plans: plan_saw_cuts, saw_plan and search_saw_savings",
+    "sections": [
+      "Saw plans: plan_saw_cuts, saw_plan and search_saw_savings"
+    ],
+    "text": "## Saw plans: plan_saw_cuts, saw_plan and search_saw_savings\n\nA saw plan is a cut sheet of another kind: rectangular sheet parts cut from\nsheets with straight cuts from edge to edge, as a table or panel saw cuts\nthem. It lies among the drawings (`kind` `cut_sheet`, `saw_plan` true) with a\npage for each different sheet. Cut sheets of outlines are laid out as before.\n\n```json\n{\"cmd\": \"plan_saw_cuts\", \"name\": \"Plywood\", \"kerf\": 4, \"trim\": 0,\n \"stocks\": [{\"width\": 1220, \"height\": 2215, \"count\": 10}],\n \"parts\": [{\"body\": \"F3.b0\", \"grain\": \"length\"}, {\"body\": \"F4.b0\", \"count\": 14},\n           {\"body\": \"F5.b0\", \"left_out\": true}]}\n{\"cmd\": \"plan_saw_cuts\", \"drawing\": \"D1\"}\n{\"cmd\": \"search_saw_savings\", \"drawing\": \"D1\", \"parameter\": \"depth\", \"from\": 600, \"to\": 610, \"step\": 1}\n{\"cmd\": \"export_saw_plan\", \"drawing\": \"D1\", \"path\": \"plan.pdf\"}\n```\n\n`plan_saw_cuts` without `drawing` makes a plan, of every visible sheet part\nwhen `parts` is left out; with it, the fields given are changed and the plan\nis computed again, with `drawing` alone from the design as it is now.\n\n| Field | Meaning | A new plan's |\n|---|---|---|\n| `stocks` | The sheets there are: `width`, `height`, `count` (for each thickness and material; as many as needed when left out), `thickness` (only for parts of it) | one of 1220 × 2440 |\n| `kerf` | What the saw takes away | 4 mm |\n| `trim` | What is sawn off each edge of a sheet first | 0 |\n| `narrow` | A strip over narrower than this is warned about | 10 mm |\n| `parts` | `body`, `count` (the design's when left out), `grain`, `left_out`, `around` | every visible sheet part |\n\n`grain` is the side of the part that runs along the sheet's longer side:\n`length`, `width` or `free`. A part `left_out` is listed, not sawn. A part\nthat is not a rectangle is refused unless `around` saws the rectangle around\nit. Lengths may be expressions with parameters. Parts of each thickness and\nmaterial get sheets of their own.\n\nThe layout takes the fewest sheets (of several sizes then the least area),\nthen leaves the largest piece over in one when it is at least a quarter of its\nsheet, then has the least sawing: few cuts and fence settings, a sheet ripped\ninto strips rather than cut across whole. The same plan always gives the same layout. `bound` is a number of\nsheets no plan can go below: `optimal` says that `count` reaches it. A part\nlarger than every sheet is refused by name.\n\nThe answer, and the query `{\"query\": \"saw_plan\", \"drawing\": \"D1\"}`: `count`,\n`groups` (`thickness`, `material`, `count`, `bound`, `optimal`, `used`,\n`largest_left_over`, `sheets` with `title`, `copies`, `parts`, `left_over`,\n`steps` and `notes`), `warnings`; the query also has the plan's fields,\n`not_in_plan` (visible sheet parts the plan does not know), `out_of_date`\n(what has changed since it was computed) and `plates_to_convert`. The query\n`saw_plan_parts` answers what a new plan would start with.\n\n`search_saw_savings` tries a parameter's values and answers `values` (`value`,\n`sheets`, `bound`, or a `problem`) and `changes`, where the number of sheets\nchanges (`last`, `sheets`, `next`, `next_sheets`). The design is as it was\nafterwards. `export_saw_plan` writes the pages as a PDF; `export_drawing`\nwrites them as PDF or SVG.\n\nCode: `core/model-drawing/src/straight_cuts.rs` (the layout),\n`core/model-drawing/src/saw_pages.rs` (the pages),\n`core/model-api/src/cut_sheets/saw.rs`. Tests: `straight_cuts_tests.rs`,\n`saw_pages_tests.rs`, `sheet_parts_detected_tests.rs`, `cli.saw_plan`.\n",
+    "truncated": false
+  }
+]

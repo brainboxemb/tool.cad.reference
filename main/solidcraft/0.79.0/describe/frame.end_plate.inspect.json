@@ -1,0 +1,418 @@
+[
+  {
+    "id": "frame.end_plate.inspect",
+    "input": {
+      "$defs": {
+        "FeatureRef": {
+          "description": "A feature by id (a whole number) or by name.",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "string"
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "$ref": "#/$defs/FeatureRef"
+        },
+        "mating_kind": {
+          "default": null,
+          "description": "The kind of mating face (its place in the reply's `mating`) to give scan lines and hole\nclearances for; none: no kind's.",
+          "format": "uint",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "feature"
+      ],
+      "title": "InspectParams",
+      "type": "object"
+    },
+    "label": "Inspect Endplate Connector",
+    "output": {
+      "$defs": {
+        "InspectCheck": {
+          "description": "One line of the type's checks; `level`: ok, info, warn or err.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "kind": {
+              "description": "A Mating Surface line about one kind of mating face: its place in the reply's `mating`.",
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "level": {
+              "type": "string"
+            },
+            "mating": {
+              "description": "A line of the Mating Surface's (not the plates' own).",
+              "type": "boolean"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "level",
+            "text"
+          ],
+          "type": "object"
+        },
+        "InspectEnd": {
+          "description": "One end of the type: its number, the end plate's body (none while the end is skipped) and\nthe face plate's (none without one).",
+          "properties": {
+            "body": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "face_body": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "number": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "turn": {
+              "description": "How far its plates are turned, in degrees (0: not).",
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "number",
+            "body",
+            "face_body",
+            "turn"
+          ],
+          "type": "object"
+        },
+        "InspectFit": {
+          "description": "A member end face that would fit the type and no Endplate Connector has yet: its body, face\nindex and a point on it, as a pick in the view gives them.",
+          "properties": {
+            "body": {
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "index": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "point": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "body",
+            "index",
+            "point"
+          ],
+          "type": "object"
+        },
+        "InspectMating": {
+          "description": "One kind of mating face, in plate mm. Verdicts: flat, root_radius, corner_radius, behind, off,\nopen or proud.",
+          "properties": {
+            "conflicts": {
+              "description": "The holes that aren't clear or shared, and what the plate runs onto.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "ends": {
+              "description": "The ends' numbers.",
+              "items": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "gap": {
+              "description": "How far the plate stands off the face.",
+              "format": "double",
+              "type": "number"
+            },
+            "holes": {
+              "description": "One per hole of the type.",
+              "items": {
+                "$ref": "#/$defs/InspectMatingHole"
+              },
+              "type": "array"
+            },
+            "label": {
+              "description": "The mating body's profile and the face's role (`I-Beam 200x200x8 flange`), else `face of <body>`.",
+              "type": "string"
+            },
+            "lines": {
+              "description": "The scan lines across the face, each way: only for the kind asked for (`mating_kind`).",
+              "items": {
+                "$ref": "#/$defs/InspectScanLine"
+              },
+              "type": "array"
+            },
+            "outline": {
+              "description": "The face's loops, outer first then its holes, per region.",
+              "items": {
+                "items": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "plate": {
+              "description": "The verdicts at a grid of points over the plate.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "taper": {
+              "description": "A tapered flange: taper washers needed.",
+              "type": "boolean"
+            },
+            "thickness": {
+              "description": "The first wall's thickness.",
+              "format": "double",
+              "type": "number"
+            },
+            "tube": {
+              "description": "A closed section: the holes go through both walls.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "label",
+            "ends",
+            "thickness",
+            "tube",
+            "taper",
+            "gap",
+            "outline",
+            "lines",
+            "holes",
+            "plate",
+            "conflicts"
+          ],
+          "type": "object"
+        },
+        "InspectMatingHole": {
+          "description": "A mating hole: its state (clear, shared, on_root, on_corner, behind, off, no_partner or\noverlap) and, when clear on the kind asked for (`mating_kind`), its clearance to the nearest\narea that isn't flat plate.",
+          "properties": {
+            "clearance": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "state": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "clearance"
+          ],
+          "type": "object"
+        },
+        "InspectRun": {
+          "description": "A run along a scan line: where it starts (0 at the line's `from`, 1 at its `to`) and its\nverdict up to the next run.",
+          "properties": {
+            "at": {
+              "format": "double",
+              "type": "number"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "verdict": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "at",
+            "verdict"
+          ],
+          "type": "object"
+        },
+        "InspectScanLine": {
+          "description": "A scan line from `from` to `to`, and its runs.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "from": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "runs": {
+              "items": {
+                "$ref": "#/$defs/InspectRun"
+              },
+              "type": "array"
+            },
+            "to": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "runs"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `frame.end_plate.inspect` returns.",
+      "properties": {
+        "beside": {
+          "description": "The faces facing the first end's plates of the nearest body in front of them (up to the\nplates' larger side away, at most 2000 mm), in plate mm: each region's outline, then its\nholes. The editor draws them beside the plate.",
+          "items": {
+            "items": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/InspectCheck"
+          },
+          "type": "array"
+        },
+        "ends": {
+          "items": {
+            "$ref": "#/$defs/InspectEnd"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "fitting": {
+          "description": "The member ends that would fit and are free (at most 256): the editor lights them.",
+          "items": {
+            "$ref": "#/$defs/InspectFit"
+          },
+          "type": "array"
+        },
+        "mark": {
+          "type": "string"
+        },
+        "mating": {
+          "description": "The kinds of mating face, most ends first (none without a Mating Surface).",
+          "items": {
+            "$ref": "#/$defs/InspectMating"
+          },
+          "type": "array"
+        },
+        "section": {
+          "description": "The section on the end face in plate mm: the outline first, then its holes.",
+          "items": {
+            "items": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "variant": {
+          "description": "The profile and the cut the type fits: `Rect Tube 40x40x3, square cut`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mark",
+        "variant",
+        "section",
+        "beside",
+        "ends",
+        "checks",
+        "fitting",
+        "mating"
+      ],
+      "title": "InspectResult",
+      "type": "object"
+    },
+    "params": "feature: id|name of an Endplate Connector, mating_kind?: the kind of mating face (its place in the reply's mating) to give scan lines and hole clearances for (default none: no kind's) \u2192 mark, variant (the profile and cut it fits), section: the profile's section where the member meets the end plate (the end face, or behind it for inward plates), in plate mm (outline first, then holes; from the first end that resolves), beside: the faces facing that end's plates of the nearest body in front of them (up to the plates' larger side away, at most 2000 mm, or the plates' thickness into them; each face only where no nearer one hides it), in plate mm (each region's outline, then its holes), ends: [{number, body, face_body, turn}] (body: the end plate's, null while the end is skipped; turn: degrees its plates are turned), checks: [{level: ok|info|warn|err, text, mating?, kind?}], fitting: [{body, index, point}] (member end faces, as the design is now, that would fit and no Endplate Connector has yet; at most 256), mating: [{label, ends, thickness, tube, taper, gap, outline, lines: [{from, to, runs: [{at, verdict}]}], holes: [{state, clearance}], plate: [verdict], conflicts}] (the kinds of mating face, most ends first, in plate mm; verdicts flat|root_radius|corner_radius|behind|off|open|proud; hole states clear|shared|on_root|on_corner|behind|off|no_partner|overlap); a check line of the Mating Surface's has mating: true, and kind when it is about one kind",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

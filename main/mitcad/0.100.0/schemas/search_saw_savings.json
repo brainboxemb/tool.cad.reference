@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Tries a length parameter's values and tells how many sheets the saw plan takes at each; the design and its undo history are as before afterwards. To take a value, set the parameter and compute the plan again. Result: values (value, sheets, bound, or problem), changes (last, sheets, next, next_sheets: the last value of each number of sheets). Its reference: model_reference {\"command\": \"search_saw_savings\"}.",
+  "examples": [
+    {
+      "cmd": "search_saw_savings",
+      "drawing": "Saw Plan 1",
+      "from": 600,
+      "parameter": "depth",
+      "step": 1,
+      "to": 610
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "search_saw_savings"
+    },
+    "drawing": {
+      "description": "The saw plan, by id or name",
+      "type": "string"
+    },
+    "from": {
+      "description": "The first value: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "parameter": {
+      "description": "The parameter's name",
+      "type": "string"
+    },
+    "step": {
+      "description": "The step between values; at most 200 values: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "to": {
+      "description": "The last value: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "parameter",
+    "from",
+    "to",
+    "step"
+  ],
+  "title": "search_saw_savings",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

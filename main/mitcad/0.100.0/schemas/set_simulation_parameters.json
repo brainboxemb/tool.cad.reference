@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sets the design's parameters a flow study lists, in place of those it has. Refused: an unknown parameter, a text, a measured one, and one an expression drives (with what drives it). One undo step that recomputes nothing. Result: parameters. Its reference: model_reference {\"command\": \"set_simulation_parameters\"}.",
+  "examples": [
+    {
+      "cmd": "set_simulation_parameters",
+      "name": "Propeller1",
+      "parameters": [
+        "Pitch",
+        "Chord"
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "set_simulation_parameters"
+    },
+    "name": {
+      "description": "The study, such as a propeller, wind turbine, fan, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study, or a static study",
+      "type": "string"
+    },
+    "parameters": {
+      "description": "The parameters by name, in the order they are shown; [] for none",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "name",
+    "parameters"
+  ],
+  "title": "set_simulation_parameters",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

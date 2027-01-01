@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Uses a print strength study's optimized infill in the design: its own print values and the wall loops chosen go into its body's print settings, and the zones become the body's Infill Zones feature (infill_zones), or replace those of the one it has. Slicer 3MF exports write the zones as modifier volumes. Needs current results of a study with infill set. One undo step. Result: feature, feature_name, replaced, body, wall_loops, zones (density in %, share, triangles). Its reference: model_reference {\"command\": \"use_simulation_infill\"}.",
+  "examples": [
+    {
+      "cmd": "use_simulation_infill",
+      "name": "PrintStrength1"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "use_simulation_infill"
+    },
+    "name": {
+      "description": "The print strength study",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "name"
+  ],
+  "title": "use_simulation_infill",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

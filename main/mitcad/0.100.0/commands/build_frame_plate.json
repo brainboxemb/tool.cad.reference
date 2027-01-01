@@ -1,0 +1,355 @@
+[
+  {
+    "brief": false,
+    "command": "build_frame_plate",
+    "path": "Frame plates",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Puts plates on the members of a steel frame (profiles and tubes cut to length), each a component of its own in its member's material that follows its members: a base plate on a free end, end plates bolted to another member's side or against its end, a splice plate over the joint of two members in line, a gusset in the corner of two. A place that has its plate has it changed. One undo step. Result: plates (component, occurrence, kind, member, end, other, name, designation, new), count, bolts, warnings (a hole near an edge, a bolt's head that does not lie flat); refusals in words (a mitered end without level, a plate inside another component, members that do not meet, a gusset longer than its member). The build_frame_plates query lists the plates and previews them. model_reference {\"section\": \"Frame plates\"}. Its reference: model_reference {\"command\": \"build_frame_plate\"}.",
+      "examples": [
+        {
+          "at": [
+            {
+              "component": "C2",
+              "end": "a"
+            }
+          ],
+          "bolt": "M12",
+          "cmd": "build_frame_plate",
+          "edge_distance": 20,
+          "holes": 4,
+          "kind": "base",
+          "overhang": [
+            40
+          ],
+          "thickness": 10
+        },
+        {
+          "at": [
+            {
+              "component": "C2",
+              "other": "C3"
+            }
+          ],
+          "cmd": "build_frame_plate",
+          "corner_cut": 10,
+          "kind": "gusset",
+          "leg1": 80,
+          "leg2": 60,
+          "thickness": "6 mm"
+        }
+      ],
+      "properties": {
+        "at": {
+          "description": "The places: a member and its end; other names the second member, which is found from the end or near when left out",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "component": {
+                "description": "The member (uid or name), or a frame plate to change",
+                "type": "string"
+              },
+              "end": {
+                "description": "Its end; left out: the one that meets the other member",
+                "enum": [
+                  "a",
+                  "b"
+                ],
+                "type": "string"
+              },
+              "near": {
+                "description": "A point near the corner or the side meant, in the design's coordinates, mm",
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "other": {
+                "description": "The other member",
+                "type": "string"
+              },
+              "other_end": {
+                "description": "The other member's end",
+                "enum": [
+                  "a",
+                  "b"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "component"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "bolt": {
+          "description": "The bolts' size (M12)",
+          "type": "string"
+        },
+        "bolts": {
+          "description": "The bolts put in the holes of an end or a splice plate: {\"screw\": \"iso4017\" (or iso4762), \"washer\", \"nut\", \"length\", \"library\", \"url\", \"rev\", \"screw_part\", \"washer_part\", \"size\"}, the hardware of Mount Component; left out: none. MCP reads only the sources the design has",
+          "type": "object"
+        },
+        "both_sides": {
+          "default": false,
+          "description": "A splice plate on the opposite side too",
+          "type": "boolean"
+        },
+        "cmd": {
+          "const": "build_frame_plate"
+        },
+        "corner": {
+          "default": "sharp",
+          "description": "Its corners",
+          "enum": [
+            "sharp",
+            "chamfer",
+            "round"
+          ],
+          "type": "string"
+        },
+        "corner_cut": {
+          "description": "The gusset's inner corner cut off, room for the members' weld: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "corner_size": {
+          "description": "The corners' chamfer or radius: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "depth": {
+          "description": "Its size the other way (a splice plate's along the members): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "direction": {
+          "default": "outward",
+          "description": "A base plate past the end, or in its last thickness's place",
+          "enum": [
+            "outward",
+            "inward"
+          ],
+          "type": "string"
+        },
+        "edge_distance": {
+          "description": "From the edges to the holes' middles; left out: twice the diameter: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "fit": {
+          "default": "normal",
+          "description": "The clearance hole's fit",
+          "enum": [
+            "fine",
+            "normal",
+            "coarse"
+          ],
+          "type": "string"
+        },
+        "hole_diameter": {
+          "description": "The holes' diameter; left out: the clearance hole of bolt: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "holes": {
+          "default": 0,
+          "description": "Its holes, in even rows along two sides",
+          "enum": [
+            0,
+            2,
+            4,
+            6,
+            8
+          ],
+          "type": "integer"
+        },
+        "kind": {
+          "description": "The plate",
+          "enum": [
+            "base",
+            "end",
+            "splice",
+            "gusset"
+          ],
+          "type": "string"
+        },
+        "leg1": {
+          "description": "A gusset's leg along the first member: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "leg2": {
+          "description": "Its leg along the other; left out: as leg1: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "level": {
+          "default": "none",
+          "description": "A base plate square to the design's up direction or parallel to plane though its member leans; the member's end is cut to it",
+          "enum": [
+            "none",
+            "up",
+            "plane"
+          ],
+          "type": "string"
+        },
+        "nose": {
+          "description": "The height of the cut tips; left out: the thickness: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "offset": {
+          "description": "A gusset's offset across the members from there: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "overhang": {
+          "description": "How far a base or end plate reaches past the section: one value, or those to -x, +x, -y and +y of the member",
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "plane": {
+          "description": "The plane of level plane, or a flat face: {\"body\", \"face\"} or a construction plane",
+          "type": "object"
+        },
+        "plane_at": {
+          "description": "The occurrence path the plane is seen in; left out: the design's own",
+          "type": "string"
+        },
+        "position": {
+          "default": "middle",
+          "description": "Where a gusset stands across the members",
+          "enum": [
+            "middle",
+            "side1",
+            "side2"
+          ],
+          "type": "string"
+        },
+        "shape": {
+          "default": "triangle",
+          "description": "A gusset's outline: clipped has its tips cut off",
+          "enum": [
+            "triangle",
+            "clipped"
+          ],
+          "type": "string"
+        },
+        "side": {
+          "description": "The member's side a splice plate lies on; left out: the one towards near, else the one that looks up",
+          "enum": [
+            "x",
+            "-x",
+            "y",
+            "-y"
+          ],
+          "type": "string"
+        },
+        "slot_direction": {
+          "default": "x",
+          "description": "The way the slots run",
+          "enum": [
+            "x",
+            "y"
+          ],
+          "type": "string"
+        },
+        "slot_length": {
+          "description": "Slots this long over all instead of round holes: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "spacing": {
+          "description": "Two gussets this far apart, middle to middle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "standards_region": {
+          "description": "Names it by the first standard of this region that its row has, kept with it; left out, or none of the region: the row's first standard. A part already placed keeps its own as long as it is of the same component",
+          "enum": [
+            "international",
+            "europe",
+            "north_america",
+            "japan",
+            "korea",
+            "china",
+            "india"
+          ],
+          "type": "string"
+        },
+        "thickness": {
+          "description": "The plate's thickness, greater than 0: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "through": {
+          "default": false,
+          "description": "The bolts go through the whole member, not only its first wall",
+          "type": "boolean"
+        },
+        "width": {
+          "description": "Its size across the member; left out: the member's section and the overhang: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "cmd",
+        "kind",
+        "at",
+        "thickness"
+      ],
+      "title": "build_frame_plate",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Frame plates",
+    "sections": [],
+    "text": "## Frame plates\n\nBase plates, end plates, splice plates and gussets of a steel frame (the\napp's Frame Plate). `build_frame_plate` puts them on profiles and tubes\ncut to length. Each plate is a BUILD part of its own: a component named\n`<member> Base Plate`, `… End Plate`, `… Splice Plate` or `… Gusset`\n(role `frame_plate`, no library source) whose body is a `frame_plate`\nfeature, joined to its member's end frame by a rigid joint, flipped. It\nis worked out from its members at every recompute, so it follows when\nthey move, turn, get longer or change size. It has its member's material\nand look.\n\n```json\n{\"cmd\": \"build_frame_plate\", \"kind\": \"base\",\n \"at\": [{\"component\": \"C2\", \"end\": \"a\"}, {\"component\": \"C3\", \"end\": \"a\"}],\n \"thickness\": 10, \"overhang\": [40], \"holes\": 4, \"bolt\": \"M12\", \"edge_distance\": 20}\n{\"cmd\": \"build_frame_plate\", \"kind\": \"end\", \"at\": [{\"component\": \"C4\", \"end\": \"b\"}],\n \"thickness\": \"8 mm\", \"overhang\": [0, 0, 40, 40], \"holes\": 4, \"bolt\": \"M10\",\n \"bolts\": {\"screw\": \"iso4017\", \"washer\": true, \"nut\": true}}\n{\"cmd\": \"build_frame_plate\", \"kind\": \"gusset\",\n \"at\": [{\"component\": \"C2\", \"other\": \"C5\", \"near\": [60, 0, 900]}],\n \"thickness\": \"6 mm\", \"leg1\": 80, \"leg2\": 60, \"corner_cut\": 10}\n```\n\n- `kind`:\n  - `base`: a plate across a member's end.\n  - `end`: a plate in the place of the member's last thickness, bolted to\n    the member the end stands against. Against that member's side the\n    bolts go through its wall too; against its end (two members in line)\n    both ends get a plate, the second one *mated*. An end that meets no\n    member is refused.\n  - `splice`: a flat plate on a side of two members in line, over their\n    joint; without holes it is one to weld.\n  - `gusset`: a plate in the corner of two members at any angle.\n- `at`: the places. `component` is the member, `end` (`a`, `b`) its end,\n  left out the one that meets the other member; `other` and `other_end`\n  the other member; `near` a point near the corner or the side meant, in\n  the design's coordinates. A gusset without `other` goes in the member's\n  corner nearest to `near` (else to `end`). A member that runs on both ways\n  past a corner has its gusset on the side of `near`. `component` may be a\n  frame plate instead: its own place. **A place that has its plate has it\n  changed**, not doubled (a base plate becomes an end plate and the other\n  way round; the other kinds stay what they are).\n- `thickness`: greater than 0.\n- `width` and `depth` (base, end: across the member along its x and y; a\n  splice plate's width across the members, its depth along them), else\n  `overhang`: one value for every side, or four, to −x, +x, −y and +y of\n  the member, so an end plate can be taller to one side. A splice plate\n  without them is as wide as the member and twice as long.\n- `corner` (`sharp`, `chamfer`, `round`) with `corner_size`.\n- `holes`: 0, 2, 4, 6 or 8, in even rows along the two sides, their\n  middles `edge_distance` from the edges (left out: twice the diameter);\n  `hole_diameter`, left out the clearance hole of `bolt` (`M12`) in `fit`\n  (`fine`, `normal`, `coarse`); `slot_length` over all and\n  `slot_direction` (`x`, `y`) for slots.\n- `direction` of a base plate: `outward` (past the end) or `inward` (the\n  member shortened by the thickness, the plate in its place).\n- `level` of a base plate: `none`, `up` (square to the design's up\n  direction) or `plane` with `plane` (a `geom_ref` to a plane or a flat\n  face, seen in the occurrence path `plane_at`): the plate is level though\n  its member leans, up to 80 degrees, and the member's end is cut to it.\n  Its miter, if it has one, goes.\n- `side` of a splice plate (`x`, `-x`, `y`, `-y` of the member's end\n  frame; left out the side towards `near`, else the one that looks up),\n  `both_sides` a plate on the opposite side too: its bolts then go through\n  everything between.\n- `through`: an end or splice plate's bolts go through the whole member,\n  not only its first wall.\n- A gusset's `leg1` and `leg2` (left out: as `leg1`) along the members\n  from their inner corner, `shape` (`triangle`, `clipped`: its tips cut\n  off square to the legs, `nose` high, left out the thickness),\n  `corner_cut` (its inner corner cut off, room for the members' weld),\n  `position` (`middle`, `side1`, `side2`) with `offset` across the\n  members, and `spacing`: two gussets, that far apart middle to middle.\n- `bolts` of an end or a splice plate: Mount Component's hardware\n  (`screw`, `washer`, `nut`, `length`, `library`, `screw_part`,\n  `washer_part`, `size`). Bolts, washers and nuts from the library are put\n  in every hole that has something behind it, each bolt long enough for\n  what it holds together, its washers, its nut and 2 mm. The length is the\n  next one the library has. Left out: no bolts. Changing the plate makes\n  its bolts anew, or takes them away.\n- `standards_region`: the region whose standards the bolts are named by, as\n  [a part's own](#the-standard-a-part-is-named-by); a plate that has bolts\n  already keeps theirs.\n\nThe answer lists the `plates` (`component`, `occurrence`, `kind`,\n`member`, `end`, `other`, `name`, `designation`, `new`), their `count`,\nthe `bolts` (components) and `warnings`; one undo step, `Base Plate\n<member>` (`Base Plate x<n>` for several).\n\n**Warnings, in words.** A hole nearer to an edge than 1.2 times its\ndiameter; a bolt's head that does not lie flat on the plate; a hole that\nmeets the member's wall; a hole with nothing behind it; a bolt too short.\n\n**Refusals, in words.** A mitered end without `level`; a plate that would\nbe inside another component of the frame; members that do not meet, or run\nin line (a gusset); a gusset longer than its member from the corner on; a\nsplice on a round member; an end with an end cap or a cope; holes that do\nnot fit on the plate or run into each other; a part that is no profile cut\nto length. `build_edit` refuses to miter an end that has a plate which is\nnot level.\n\n**Removing.** A member's record lists its plates among what it `adds`:\nthey go with it (`build_remove`), with their bolts and the holes they\nmade, and a plate goes with either of its members. A plate removed alone\ngives its member its length back. Both plates of a pair go together; a\ngusset of two goes alone.\n\n**The features.**\n\n```json\n{\"type\": \"frame_plate\", \"kind\": \"base\", \"member\": \"F7\", \"end\": \"a\",\n \"thickness\": 10, \"overhang\": [40], \"holes\": 4, \"hole_diameter\": 14, \"edge_distance\": 20}\n{\"type\": \"plate_cut\", \"member\": \"F9\", \"plate\": \"F12\", \"holes\": true}\n```\n\n`FramePlate<n>` (`frame_plate`) has the fields above, `member` and `other`\nthe members' derived parts, `links` where they are seen (by their bodies:\n`source` the member's occurrence path, `target` the plate's), `mated` for\nthe second plate of a pair and `bolt` the bolt's size. Its body `<F>.b0`\nlies flat in its component, the thickness from z = 0 up, with an\nextrusion's face names; its frames are `<F>:mount(seat)` and, for hole\n`i`, `<F>:mount(bolt<i>)` (under the bolt's head, z along the shank) and\n`<F>:mount(nut<i>)` (on the far side of what the bolt holds, z towards\nit). `PlateCut<n>` (`plate_cut`) is a feature of a member: with `level` its\nend cut to the level plate, the cut keeping the end's face name, with\n`holes` the plate's bolt holes through it.\n\n**Queries.** `build_frame_plates` lists the design's `plates`:\n`component`, `feature`, `lead` (the plate a second one goes with), `kind`,\n`member`, `end`, `other`, `other_end`, `designation` (`Plate 120 x 120 x\n10`), `size`, `area`, `holes_text`, `thickness_mm`, `fields` (the\ncommand's fields, lengths as their expressions), `given` (its `bolts`,\n`fit`, `offset`, `spacing` and `standards_region` as they were given) and\n`bolts`. With\n`input` (the fields of `build_frame_plate`) it also previews without\nchanging the design: `preview`, each place with `component`, `name`,\n`end`, `other`, `existing`, its `plates` (`outline` and `holes` as points\nin the design's coordinates, `along` the vector across the thickness,\n`size`, `thickness`, `area`), `warnings`, `hole_problems` (`text` and the\npoint `at`) and `bolts` (`size`, `length`); and `problems`, each refusal\nwith the `component` it is about and its `text`.\n\n`build_parts` gives a plate its `frame_plate` (as the query's entries) and\nits `designation`, a member its `frame_plates` (`{\"a\", \"b\"}`: the base or\nend plate there). `build_cut_list` lists the plates in `plates` with the\nend caps, equal ones in one row: `designation`, `width`, `height`,\n`thickness`, `area`, `holes` (`4 x 14 mm`), `material`, `mass`,\n`quantity`, `frame` (true for these, false for an end cap's); a member's bolt holes are in its row's machining, and a member\ncut to a level plate has `level` (`{\"a\", \"b\"}`, radians) and the length to\nsaw, its longest side. A plate goes on a cut sheet by its body like any\nother plate, with its holes.\n\nCode: `core/model/src/features/frame_plate.rs`,\n`core/model/src/features/frame_plate/shape.rs`,\n`core/model/src/features/plate_cut.rs`,\n`core/model-build/src/frame_plate.rs`; tests\n`core/model-tests/build-frames/src/frame_plate_tests.rs`, the command line\ntest `cli.build_frame_plates` and the UI test\n`tools/ui-build-frame-plate-test.sh`.\n\n",
+    "truncated": false
+  }
+]

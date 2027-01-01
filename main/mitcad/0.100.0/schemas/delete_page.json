@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Deletes a page. An agent's deletion moves its to-dos to the To-dos page. Its reference: model_reference {\"command\": \"delete_page\"}.",
+  "examples": [
+    {
+      "cmd": "delete_page",
+      "id": "N3"
+    }
+  ],
+  "properties": {
+    "author": {
+      "description": "Set by MCP to the client's name; a value given is replaced",
+      "type": "string"
+    },
+    "cmd": {
+      "const": "delete_page"
+    },
+    "id": {
+      "description": "The page (N3), as the notebook query lists it",
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "id"
+  ],
+  "title": "delete_page",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

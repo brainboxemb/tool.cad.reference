@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Nests the flat parts of a Wing Structure on sheets, one nest for each material, thickness and grain, named by them; the grain runs along the sheet's width. Run again after an edit it nests the same nests again and deletes those of groups that are gone. Result: nests (each as nest_parts gives it, with name and marks) and removed (names). Its reference: model_reference {\"command\": \"nest_wing_production\"}.",
+  "examples": [
+    {
+      "cmd": "nest_wing_production",
+      "height": 300,
+      "uid": "F2",
+      "width": 1000
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "nest_wing_production"
+    },
+    "edge": {
+      "description": "Between a part and the sheet's edge; 10 mm when left out",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "height": {
+      "description": "The sheets' height, mm or an expression",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "spacing": {
+      "description": "Between parts; 6 mm when left out",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "uid": {
+      "description": "The Wing Structure, by uid (F2)",
+      "type": "string"
+    },
+    "width": {
+      "description": "The sheets' width, along the grain, mm or an expression",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "uid",
+    "width",
+    "height"
+  ],
+  "title": "nest_wing_production",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

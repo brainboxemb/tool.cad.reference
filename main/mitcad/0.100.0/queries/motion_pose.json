@@ -1,0 +1,21 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "at": 0.5,
+      "motion": {
+        "joint": "Hinge",
+        "motion": "rz"
+      },
+      "query": "motion_pose"
+    },
+    "path": "Interference over a motion",
+    "permitted": true,
+    "purpose": "Gives where a joint driven to a value, or a motion study at a step, puts the occurrences it moves, with links, constraints and flexible occurrences following; the design stays as it is.",
+    "query": "motion_pose",
+    "section": "Interference over a motion",
+    "sections": [],
+    "text": "Interference over a motion\n\n| Query | Fields | Result |\n|---|---|---|\n| `motion_pose` | `motion` as above, `at` (the joint's value in mm or radians, or the study's step) | `at`, `placements`: `path` (an occurrence, by ids) and `transform` (4×4, row by row) of each occurrence that the motion places elsewhere there than the design does |\n\n## Joints and motion collision checks\n\nWhether bodies run into each other, or come closer than wanted, while a\njoint goes over its range or a motion study over its steps is asked with the\n`interference` query's `motion`\n([Interference over a\nmotion](construction-measure.md#interference-over-a-motion)), which also tells a clear motion's least clearance.\n`motion_pose` gives where one position of the motion puts the occurrences;\n`play_study` and `drive_joint` keep it. The motion is the playback's (motion\nlinks, constraints and flexible occurrences follow), but it goes on through\nthe contacts of contact sets. `assembly_path` ([Assembly\npaths](#assembly-paths)) stays for a body on its way into place.\n\n```json\n{\"query\": \"interference\", \"motion\": {\"joint\": \"Hinge\", \"motion\": \"rz\", \"from\": 0, \"to\": \"90 deg\"}, \"clearance\": 0.5}\n{\"query\": \"motion_pose\", \"motion\": {\"study\": \"Study1\"}, \"at\": 12.5}\n```\n\nCode: `core/model/src/document/checked_motion.rs` (`MotionPoser`). Tests:\n`core/model-tests/joints/src/interference_motion_7238_tests.rs`.\n",
+    "truncated": false
+  }
+]

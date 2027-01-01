@@ -1,0 +1,71 @@
+[
+  {
+    "brief": false,
+    "command": "delete_set",
+    "path": "Components and occurrences > Component commands and queries > Occurrences and placements in commands",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Deletes components, bodies, features and Build operations together in one undo step, or nothing when one of them cannot be deleted here. A Build part goes with its caps, screws and holes, a mounted component with its mount, a feature with the features that use it; a Build operation (an id of the build_operations query) goes with what its tool made and leaves the parts it worked on. Nothing is deleted twice. Result: delete, along (what went with them and why), stays (parts changed by it), components, features, notices. The delete_set_plan query tells the same first. model_reference {\"section\": \"Deleting Build operations\"}. Its reference: model_reference {\"command\": \"delete_set\"}.",
+      "examples": [
+        {
+          "cmd": "delete_set",
+          "components": [
+            "O4"
+          ],
+          "operations": [
+            "mount:C7"
+          ]
+        }
+      ],
+      "properties": {
+        "bodies": {
+          "description": "Bodies, taken out by a Remove Body feature",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "cmd": {
+          "const": "delete_set"
+        },
+        "components": {
+          "description": "Occurrences (path, uid or name)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "features": {
+          "description": "Features, with those that use them",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "operations": {
+          "description": "Build operations, by the ids of build_operations",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "delete_set",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Occurrences and placements in commands",
+    "sections": [],
+    "text": "#### Occurrences and placements in commands\n\n- An occurrence is given by its uid (`O3`), its name (`Plate:2`) or its\n  path from the root (`Arm:1/Pin:2` or `O1/O4`: the last one).\n- A `transform` is 3 or 4 rows of 4 numbers (a 4x4 matrix ends with `[0,\n  0, 0, 1]`), or `{\"translation\": [x, y, z], \"rotation\": {\"axis\": [x, y,\n  z], \"angle\": a}}` (both optional; the rotation about the origin comes\n  first). The same in `create_component`, `set_occurrence_transform`,\n  `copy_occurrence`, `paste_new`, `insert_component`, `insert_board` and\n  `pose_occurrence`'s `by`.\n- **A rotation's `angle`** is a number in radians or a text with an angle\n  unit (`\"90 deg\"`, `\"1.5 rad\"`, `\"45 deg * 2\"`), evaluated once to radians\n  and not kept as a parameter (it names none); a text without an angle\n  unit (`\"90\"`) or of another quantity (`\"90 mm\"`) is refused.\n  `{\"translation\": [16, 0, 76.8], \"rotation\": {\"axis\": [0, 0, 1], \"angle\":\n  \"90 deg\"}}` is the placement of `\"angle\": 1.5707963267948966`.\n- **A placement that cannot be read is refused naming its field** and\n  the form it takes, in a command array after its `commands[N]:`:\n  `transform: 3 or 4 rows of 4 numbers` (rows of another count or\n  length), `transform.translation: 3 numbers in millimeters`,\n  `transform.rotation: an object with axis and angle`,\n  `transform.rotation.axis: 3 numbers, not all zero`,\n  `transform.rotation.angle: a number in radians or an angle with its unit\n  (\"90 deg\")` (after what is wrong with a text: no angle unit, not an\n  angle, an unknown name), an unknown field by its name (``transform:\n  unknown field `scale`; …``); `pose_occurrence`'s names `by`.\n- **Placing by `set_occurrence_transform`.** Without `capture` it sets the\n  occurrence's own placement, one undo step (`Move Plate:1`); the\n  occurrences a rigid group holds with it move along by the same motion.\n  Refused: a grounded occurrence (`Plate:2 is grounded`), one a timeline\n  feature before the marker places (`Plate:2 is placed by Move1 in the\n  timeline; capture the position instead, or edit that feature`), one\n  held in a rigid group with a grounded one (`Plate:2 is in a rigid group\n  with Base:1, which is grounded`) and a part of a linked design. With\n  `capture` a grounded occurrence and a part of a linked design are\n  refused too.\n- **Keeping a Move as the placement.** `fold_occurrence_move` (the\n  application's Keep as Placement, `core/model/src/document/fold_move.rs`)\n  deletes a `move_occurrence` feature and makes the place it gives each of\n  its occurrences the occurrence's own placement, all of them or none, in\n  one undo step. Nothing moves: the features after the Move find the\n  occurrences where it put them, and a free part that a flexible occurrence\n  keeps at a place of its own stays there. The parameters the Move owned go\n  with it, as when it is deleted. Refused, with nothing changed:\n  - an occurrence another feature before the marker places too (`Lid:1 is\n    placed by Move2 too; …`: a Move, a captured position, a pattern's copy),\n    a grounded one, a part of a linked design and one posed for the session\n    (`Lid:1 is posed; reset its pose first`);\n  - a feature before the Move that uses where an occurrence is, since it\n    would see it moved (`features before Move1 use where Lid:1 is: Joint1.\n    …`): a joint, constraint set or rigid group of it, a cut that can reach\n    from one component into another, geometry linked between it and another\n    component, a pattern of components it is in. What is built inside the\n    moved component from its own geometry goes with it and does not count,\n    and neither does a suppressed feature;\n  - a Move that is suppressed, after the timeline marker or without a\n    result, one another feature refers to, and any other feature.\n- **Grounding.** `ground_occurrence` grounds an occurrence where it is\n  (joints and drags do not move it), or frees it: `Ground Plate:1`,\n  `Unground Plate:1`; nothing when it is so already. A part of a linked\n  design is grounded as the design grounds it: refused.\n- **Copies.** `copy_occurrence` and `paste_new` go into the active\n  component (`Paste Plate:2`, `Paste New Plate (1)`). A copy of a flexible\n  occurrence is flexible, with its own joint values. What the copied\n  features refer to in other components follows as [Links between\n  components](#component-links-in-copies-and-moves) says.\n- **Deleting.** `delete_occurrence` refuses a copy a Pattern at Points\n  made (`edit or delete the Pattern at Points feature to remove its\n  copies`) and an occurrence inside a linked component.\n- **What stays when a joint goes.** A joint, a rigid group or a constraint\n  set that goes with something else places nothing any more: with a component\n  it is on (`delete_occurrence`, `build_remove`), with a feature its geometry\n  is of (`delete_feature` with `dependents`), with either in `delete_set`,\n  with a mount (`build_mount_remove`), or with a member that an edit of a\n  spacing set or a timber frame takes away (`build_edit`). What it placed\n  stays where it is; the members that such an edit keeps go where it lays\n  them out.\n\n  - **With what is joined to it.** So do the components that other joints,\n    rigid groups, constraints and motion links join to what it placed, however\n    many joints away. Each takes the place it is at as its own transform, in the\n    same undo step, so that the joints that are left hold and move nothing. A\n    grounded component and a copy that a pattern places stay by themselves, and\n    nothing is followed through them.\n  - **Parts of a flexible subassembly.** A part of a flexible occurrence that a\n    joint of the assembly placed keeps its place as that occurrence's own\n    placement of it, and what is joined to that part stays with it, also when\n    the flexible occurrence is grounded.\n  - **A joint deleted itself** (its own `uid` in `delete_feature` or\n    `delete_set`) lets what it placed go back where it was placed.\n  - **A joint left broken** by an update of a linked file or a library part, or\n    by other options, keeps everything in place the same way ([Linked faces\n    followed on a reread](linked-designs.md#linked-faces-followed-on-a-reread)).\n\n  Code: `core/model/src/document/joined.rs` (`Joined`: what is joined to what),\n  `core/model/src/document/delete_set.rs` (`Document::held_sides`,\n  `DocState::hold_sides`). Tests: `delete_joined_feature_tests` and\n  `flexible_free_parts_tests` (`core/model-tests/joints`),\n  `remove_placed_on_tests` (`core/model-tests/build-frames`),\n  `cli.library_part_faces` (the first change of a component's options).\n\n\n## What deleting several features takes\n\nEvery list is in timeline order. `delete_feature` follows the same rule for\nthe feature it is given and refuses one that is protected. For features\ntogether with components, bodies and Build operations, `delete_set_plan` tells\nthe same and `delete_set` deletes them in one undo step; the application's\nDelete uses those ([Deleting Build operations](build.md#deleting-build-operations)).\n\n## Deleting Build operations\n\nWhat a Build tool made in one go is one **operation**: it can be named,\nfound at a place, and taken away again with the parts it worked on left as\nthey were before it. `build_operations` lists them, `delete_set_plan` tells\nwhat deleting a set of components, bodies, features and operations takes\nbefore anything changes, and `delete_set` deletes the set in one undo step.\n\n`delete_set` takes the same fields and answers with the same. It refuses a\nset in which something stays (`keep`), and then nothing is deleted: leave\nthose out. The application's Delete tool, its Delete key and the Delete\ncommands of its context menus send what the plan lets go.\n",
+    "truncated": false
+  }
+]

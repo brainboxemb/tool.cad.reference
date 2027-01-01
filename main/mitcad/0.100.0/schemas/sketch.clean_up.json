@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Clean Up: Remove Duplicates, Join Open Ends (tolerance, bridge only when given), Merge Regions (merge_regions) and Fit to Lines and Arcs (fit, with fit_tolerance, max_angle, keep_originals), then Check Sketch (v_carve), as one undo step. Result: changed, repair {before, after, duplicates, joined, merged, fitted, problems, kinds, unresolved, tolerated, tolerance, bridge}. Its reference: model_reference {\"command\": \"sketch.clean_up\"}.",
+  "examples": [
+    {
+      "cmd": "sketch.clean_up",
+      "sketch": "F1"
+    },
+    {
+      "cmd": "sketch.clean_up",
+      "fit": true,
+      "merge_regions": true,
+      "sketch": "F1"
+    }
+  ],
+  "oneOf": [
+    {
+      "required": [
+        "sketch"
+      ]
+    },
+    {
+      "required": [
+        "drawing_sketch"
+      ]
+    }
+  ],
+  "properties": {
+    "bridge": {
+      "description": "Wider gaps up to this are closed with lines, mm; none when left out",
+      "type": "number"
+    },
+    "cmd": {
+      "const": "sketch.clean_up"
+    },
+    "curves": {
+      "description": "Only these curves (c<n>); all the sketch's own profile curves when left out",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "drawing_sketch": {
+      "additionalProperties": false,
+      "description": "In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both",
+      "properties": {
+        "drawing": {
+          "description": "The drawing by uid or name",
+          "type": "string"
+        },
+        "sketch": {
+          "description": "The sketch's number in the view (the add_drawing_sketch result's sketch)",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "view": {
+          "description": "The view's number on the drawing",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "drawing",
+        "view",
+        "sketch"
+      ],
+      "type": "object"
+    },
+    "fit": {
+      "default": false,
+      "description": "Fit splines and polylines to lines and arcs",
+      "type": "boolean"
+    },
+    "fit_tolerance": {
+      "description": "Fit to Lines and Arcs' tolerance, mm; default 0.01",
+      "type": "number"
+    },
+    "keep_originals": {
+      "default": false,
+      "description": "Keep the fitted curves as construction geometry",
+      "type": "boolean"
+    },
+    "max_angle": {
+      "description": "Fit to Lines and Arcs' corner angle, degrees; default 30",
+      "type": "number"
+    },
+    "merge_regions": {
+      "default": false,
+      "description": "Weld overlapping closed outlines",
+      "type": "boolean"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "tolerance": {
+      "description": "Join Open Ends' tolerance, mm; default 0.05",
+      "type": "number"
+    },
+    "v_carve": {
+      "default": false,
+      "description": "Check as V-Carve takes the outlines",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "sketch.clean_up",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
